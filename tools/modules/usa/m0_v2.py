@@ -17,8 +17,8 @@ def conv(t):
 head = B[:B.index("<header class=\"top\">")]
 head = head.replace("<title>M0: sizning bakalavr rejangiz · Bakalavr dasturi · Kompas Lab</title>",
                     conv("<title>M0: AQŞga öqiş rejangiz · USA dasturi · Kompas Lab</title>"))
-head = head.replace('<meta name="description" content="Bakalavr dasturi bepul M0: 4 ta savolga javob bering va 12 daqiqada shaxsiy bahongiz, ariza rejangiz va birinchi vazifangizni oling.">',
-                    conv('<meta name="description" content="USA dasturi bepul M0: 4 ta savolga javob bering va 12 daqiqada AQŞga borish yölingiz, bahongiz, rejangiz va birinçi vazifangizni oling.">'))
+head = head.replace('<meta name="description" content="Bakalavr dasturi bepul M0: 4 ta savolga javob bering va 12 daqiqada tayyorgarlik darajangiz, ariza rejangiz va birinchi vazifangizni oling.">',
+                    conv('<meta name="description" content="USA dasturi bepul M0: 4 ta savolga javob bering va 12 daqiqada AQŞga borish yölingiz, tayyorgarlik darajangiz, rejangiz va birinçi vazifangizni oling.">'))
 head = head.replace("</style>\n</head>", """.dl-box{display:none;margin-top:10px;max-width:340px;border:1.5px solid var(--accent);border-radius:12px;padding:8px 12px;background:var(--surface);font-size:13.5px}
 .dl-box.show{display:grid;gap:2px}
 .dl-box span{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
@@ -59,7 +59,7 @@ BODY = r'''<header class="top">
   </div>
 </div>
 
-<main data-kword="Qadam" data-kyakun="Natija: yöl, baho va reja" data-yakun-meta="Sizning yölingiz, bahongiz, rejangiz va I bosqiç vazifalari">
+<main data-kword="Qadam" data-kyakun="Natija: yöl, baho va reja" data-yakun-meta="Sizning yölingiz, tayyorgarlik darajangiz, rejangiz va I bosqiç vazifalari">
 <div class="wrap">
 
   <div class="hero">
@@ -68,7 +68,7 @@ BODY = r'''<header class="top">
         <div class="crumb"><a href="index.html">Kompas Lab</a> · <a href="usa-lab.html">USA dasturi</a> · Modul 0</div>
         <span class="badge">Bepul · 12 daqiqa</span>
         <h1><span class="nb">AQŞga öqişga borish</span> <span class="nb">rejangizni</span> <span class="nb">12 daqiqada tuzamiz</span></h1>
-        <p class="lead"><span class="ln"><b>4 ta savol</b>, ~12 daqiqa.</span><span class="ln"><span class="nb">Natijada: <b>sizga oçiq yöl</b>,</span> <span class="nb"><b>bahongiz</b> va <b>bosqiçma-bosqiç rejangiz</b>.</span></span><span class="ln"><i>Parvoz uzoq, reja qisqa.</i></span></p>
+        <p class="lead"><span class="ln"><b>4 ta savol</b>, ~12 daqiqa.</span><span class="ln"><span class="nb">Natijada: <b>sizga oçiq yöl</b>,</span> <span class="nb"><b>tayyorgarlik darajangiz</b> va <b>bosqiçma-bosqiç rejangiz</b>.</span></span><span class="ln"><i>Parvoz uzoq, reja qisqa.</i></span></p>
         <div class="facts"><span class="fact"><b>4</b> savol</span><span class="fact">~<b>12</b> daqiqa</span><span class="fact">Natija: <b>yöl va reja</b></span></div>
         <p class="hint"><span class="ln">Javoblaringiz hisobingizda saqlanadi, <span class="nb">Kompas Lab jamoasi ularni köra oladi.</span></span><span class="ln">Tayyor reja <b>sizda qoladi</b>: nusxalab saqlaysiz.</span></p>
       </div>
