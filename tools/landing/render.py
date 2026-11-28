@@ -184,7 +184,7 @@ def ab_strip(lab):
     a = lab.get("point_a")
     if not a:
         return ""
-    b = f"{esc(lab['packet_title'])}: {len(lab['packet'])} ta hujjat va jadval, roʻyxati Umumiy sahifada. Hujjatlarni oʻzingiz yozasiz; dastur tuzilma va baholash mezonini beradi."
+    b = f"{esc(lab['packet_title'])}: {len(lab['packet'])} ta hujjat va jadval, roʻyxati Umumiy sahifada. Hujjatlarni oʻzingiz yozasiz: har biriga tuzilma va baholash mezoni bor."
     return f'''<div class="ab">
       <div class="ab-c"><small>Hozir</small><p>{a}</p></div>
       <div class="ab-arrow" aria-hidden="true"></div>

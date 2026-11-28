@@ -6,12 +6,13 @@
   "use strict";
   var LAB = { master: "Magistratura", bachelor: "Bakalavr", phd: "PhD", gks: "GKS", usa: "USA", daad: "DAAD", tt: "Tadbirkor Talaba", musofir: "Musofir", maktab: "Maktab", research: "Tadqiqot" };
   var SKIP = { xp: 1, done: 1, seen: 1, open: 1, lv: 1, v: 1 };
-  // M0 v2 (Magistratura, Bakalavr, USA, PhD) savollari
+  // M0 v2 (Magistratura, Bakalavr, USA, PhD, GKS) savollari
   var LABELS = {
     ans: "Javoblar", start: "Boshlash vaqti", stage: "Hozir qayerda", early: "Erta muddat rejada", date: "Ariza muddati (oʻzi kiritgan)", dateX: "Sanani bilmaydi (taxminiy qoʻyildi)", dateEst: "Taxminiy ariza sanasi",
     deg: "Daraja", field: "Soha", fieldX: "Soha: hali bilmayman", ftype: "Magistratura turi", where: "Mamlakat", grades: "Baholar",
     docs: "Hujjatlar", cv: "CV", sop: "Maqsad bayonnomasi", ref: "Tavsiya xati", tr: "Baholar qaydnomasi", lang: "Ingliz tili sertifikati",
     ach: "Yutuqlar", ess: "Insho", route: "Yoʻl (USA)", test: "SAT yoki GRE", fund: "Pul", game: "Kuchli/zaif jumla oʻyini", task: "Bepul vazifa bajarildi", res: "Natija",
+    path: "GKS yoʻli", uniSel: "Universitet tanlangan", cit: "Fuqarolik", age: "Yosh", dg: "Taʼlim sharti", gpa: "Baho sharti", hlth: "Sogʻliq", prev: "Oldingi stipendiya", leg: "Legallashtirish", plan: "Bayonot va oʻquv reja",
     model: "PhD modeli", rq: "Tadqiqot savoli", out: "Ilmiy natija", prof: "Boʻlajak rahbar bilan aloqa",
     avg: "Ball", low: "Eng zaif yoʻnalishlar (tartib raqami)", at: "Hisoblangan sana", notes: "Yozuvlar"
   };
@@ -20,7 +21,10 @@
     stage: { sch: "Maktab, litsey yoki kollej", u12: "Universitet, 1–2 kurs", u34: "Universitet, 3–4 kurs", g0: "Bitirgan, tajriba 2 yildan kam", g2: "Bitirgan, 2+ yil tajriba", s9: "9-sinf", s10: "10-sinf", s11: "11-sinf", lic: "Litsey yoki kollej", grad: "Maktabni bitirgan", uni: "Universitetda", pu4: "Bakalavr, oxirgi kurs", pb: "Bakalavr diplomi bor", pm1: "Magistraturada", pm: "Magistr diplomi bor", pw: "Magistr + 2 yildan ortiq tajriba" },
     early: { y: "Ha", n: "Yoʻq", b: "Bilmayman" },
     route: { bak: "Bakalavr", ugrad: "Global UGRAD", mag: "Magistratura", phd: "PhD", x: "Hali aniq emas" },
-    deg: { bak: "Bakalavr", mag: "Magistratura", phd: "PhD", x: "Hali aniq emas" },
+    deg: { bak: "Bakalavr", mag: "Magistratura", phd: "PhD", u: "GKS-U, bakalavriat", m: "GKS-G, magistratura", d: "GKS-G, doktorantura", x: "Hali aniq emas" },
+    path: { emb: "Elchixona yoʻli", uni: "Universitet yoʻli", x: "Hali bilmaydi" },
+    uniSel: { y: "Ha, aniq", s: "Bir nechtasini koʻryapti", n: "Hali yoʻq" },
+    elig: { 2: "Mos", 1: "Tekshirish kerak", 0: "Mos emas" },
     ftype: { taught: "Oʻquv", research: "Tadqiqot", x: "Bilmayman" },
     grades: { a: "Aʼlo", y: "Yaxshi", o: "Oʻrta", x: "Aytishi qiyin" },
     fund: { full: "Oila toʻliq toʻlaydi", part: "Oila qisman + stipendiya", sch: "Faqat toʻliq stipendiya", x: "Ota-onasi bilan gaplashmagan", oila: "Oila yoki oʻz puli", uni: "Universitet stipendiyasi", davlat: "Davlat yoki xalqaro stipendiya", a40: "Yiliga 40 000 $ dan koʻp", a15: "Yiliga 15–40 ming $", a5: "Yiliga 5–15 ming $", a0: "Yiliga 5 000 $ dan kam", stud: "Doktorlik oʻrni (studentship)", job: "Maoshli PhD lavozimi", ra: "Assistentlik", gov: "Hukumat yoki xalqaro stipendiya", self: "Oʻz hisobidan" },
@@ -41,6 +45,7 @@
   }
   function val(path, k, v) {
     var parent = path[path.length - 1];
+    if (parent === "docs" && /^(cit|age|dg|gpa|hlth|prev)$/.test(k) && VALS.elig[v] != null) return VALS.elig[v];
     if (parent === "docs" && VALS.doc[v] != null) return VALS.doc[v];
     if (parent === "game" && VALS.game[v]) return VALS.game[v];
     if (VALS[k] && VALS[k][v] != null) return VALS[k][v];

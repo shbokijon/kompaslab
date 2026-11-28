@@ -830,38 +830,32 @@
  "GKS": [
   {
    "id": "M0",
-   "title": "GKS tizimi va boshlashdan oldingi tekshiruv",
-   "meta": "bepul, 5 dars",
-   "info": "Natija: Muvofiqlik jadvali + tanlangan trek + boshlash sanasi + rozilik qaydi. ",
+   "title": "GKS rejangiz",
+   "meta": "bepul, 4 qadam",
+   "info": "Natija: sizning yoʻlingiz, tayyorgarlik darajangiz, muvofiqlik jadvali va 4 bosqichli rejangiz. ",
    "lessons": [
     {
      "num": "0.1",
-     "title": "GKS nima va kimga beriladi",
-     "content": "NIIED, dastur maqsadi, darajalar (GKS-U, GKS-G), stipendiya tarkibi mantigʻi va majburiyatlar",
+     "title": "Qaysi GKS ga va qachon topshirasiz?",
+     "content": "Daraja (GKS-U yoki GKS-G), sikl va ariza sanasi; legallashtirishga necha hafta qolgani",
      "trek": ""
     },
     {
      "num": "0.2",
-     "title": "Ikki trek va tanlov bosqichlari",
-     "content": "Elchixona va universitet treki; har bosqichda kim baholaydi",
+     "title": "Qaysi yoʻl bilan topshirasiz?",
+     "content": "Elchixona yoki universitet yoʻli, soha va universitet tanlovi",
      "trek": ""
     },
     {
      "num": "0.3",
-     "title": "Muvofiqlik tekshiruvi",
-     "content": "Fuqarolik, yosh, akademik daraja, baho talabi, sogʻliq, oldingi stipendiyalar; yoʻriqnomani band-band oʻqish",
+     "title": "Yoʻriqnoma shartlariga mos kelasizmi?",
+     "content": "Fuqarolik, yosh, taʼlim, baho, sogʻliq va oldingi stipendiya: bitta «mos emas» boʻlsa, bu siklda topshirib boʻlmaydi",
      "trek": ""
     },
     {
      "num": "0.4",
-     "title": "Trek tanlovi",
-     "content": "U, M yoki D; elchixona yoki universitet treki: 5 mezon boʻyicha",
-     "trek": ""
-    },
-    {
-     "num": "0.5",
-     "title": "Vaqt chizigʻi, toʻlov va rozilik",
-     "content": "Ariza oynasidan orqaga 8–12 oylik reja; obuna shartlari; Trek U uchun ota-ona tasdigʻi",
+     "title": "Hujjatlaringiz qay holatda?",
+     "content": "Legallashtirish, tavsiya xati, bayonot va oʻquv rejasi, til sertifikati",
      "trek": ""
     }
    ]

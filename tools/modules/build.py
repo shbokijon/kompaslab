@@ -35,7 +35,8 @@ import ui2  # noqa: E402  (2026-11-20, telefon UI)
 MODULES = {
     # Bakalavr M0 v2 (2026-11-19): tayyor sahifa src/bachelor-lab-m0.page.html (Magistratura M0 v2 andozasi)
     "bachelor-lab-m0":     dict(lab="bachelor-lab.html", site=True, raw=True),
-    "gks-lab-m0":          dict(lab="gks-lab.html", site=True, protect=True),
+    # GKS M0 v2 (2026-11-28): tayyor sahifa src/gks-lab-m0.page.html (USA M0 v2 andozasi)
+    "gks-lab-m0":          dict(lab="gks-lab.html", site=True, raw=True),
     # PhD M0 v2 (2026-11-28): tayyor sahifa src/phd-lab-m0.page.html (USA M0 v2 andozasi)
     "phd-lab-m0":          dict(lab="phd-lab.html", site=True, raw=True),
     "tadbirkor-talaba-m0": dict(lab="tadbirkor-talaba.html", site=True, protect=True),
@@ -280,7 +281,7 @@ def program_outcome(name, src):
     items = "".join(f"<li><span><b>{_ap(a)}</b></span></li>" for a, _ in lab["packet"])
     narx = lab_file.replace(".html", "-narxlar.html")
     block = (f'<section id="dastur-natija">\n    <h2>Butun dastur oxirida sizda</h2>\n'
-             f'    <p class="sub">{lab["packet_title"]}: {len(lab["packet"])} ta hujjat va jadval. Hujjatlarni oʻzingiz yozasiz, dastur tuzilma va baholash mezonini beradi. '
+             f'    <p class="sub">{lab["packet_title"]}: {len(lab["packet"])} ta hujjat va jadval. Hujjatlarni oʻzingiz yozasiz: har biriga tuzilma va baholash mezoni bor. '
              f'Bu M0 shu yoʻlning bepul birinchi qadami; qolgan bosqichlar obuna bilan ochiladi (<a href="{narx}">tariflar</a>).</p>\n'
              f'    <ul class="goal">{items}</ul>\n  </section>\n\n  ')
     return src.replace(marker, block + marker, 1)
@@ -298,6 +299,7 @@ def build(name):
     src = watermark((HERE / "src" / (name + ".src.html")).read_text(encoding="utf-8").replace("{{CSS}}", (HERE / "m0.css").read_text(encoding="utf-8")))
     src = program_outcome(name, src)
     src = ui2.apply(name, src)  # 2026-11-20: telefon UI (ui2.UI2_LABS)
+    src = ui2.apply_m0_icons(name, src)  # 2026-11-28: eski M0 (Musofir, Tadbirkor) emoji → SVG
     out = []
     if cfg.get("site"):
         for fn, html in views(name, site(name, src, cfg)).items():
