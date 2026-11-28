@@ -12,7 +12,7 @@ shuning uchun roʻyxatda yoʻq dastur oʻzgarmaydi. Belgilar faqat HTML belgilas
 """
 import re
 
-UI2_LABS = ("master-lab", "bachelor-lab")  # bachelor-lab: 2026-11-21 (Bakalavr v2)
+UI2_LABS = ("master-lab", "bachelor-lab", "gks-lab")  # bachelor-lab: 2026-11-21 (Bakalavr v2); gks-lab: 2026-11-28
 
 
 def enabled(name):
@@ -49,6 +49,9 @@ _P = {
     "scale": '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
     "hand": '<path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
     "user": '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    "calendar": '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
+    "folder": '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
+    "wrench": '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
     "building": '<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/>',
     "alert": '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
 }
@@ -61,7 +64,7 @@ _SYM = {
     "🎤": "mic", "★": "starf", "☆": "star", "⚠": "alert", "🖨": "print", "📤": "upload",
     # 2026-11-28: eski M0 lar (Musofir, Tadbirkor) uchun
     "⛔": "ban", "🛡": "shield", "🧭": "compass", "🔓": "unlock", "🗺": "map", "🧮": "calc", "📞": "phone",
-    "⚖": "scale", "🙋": "hand", "✋": "hand", "🧑": "user", "🏢": "building",
+    "⚖": "scale", "🙋": "hand", "✋": "hand", "🧑": "user", "🏢": "building", "🛠": "wrench", "🔎": "search", "🔬": "search", "🗓": "calendar", "📁": "folder",
 }
 
 

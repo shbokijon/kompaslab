@@ -60,7 +60,7 @@ MOD = dict(
 </tbody></table></div>
 <h4>Ikkinchi shaxs</h4>
 <ul><li>Tekshiruvchi: ingliz (yoki koreys) tilini yaxshi biladigan, siz bilan bir xil fikrlamaydigan odam.</li>
-<li>Unga yo'riqnoma va M7 nazorat ro'yxatini bering; u ro'yxat bo'yicha tekshiradi, matnni qayta yozmaydi.</li>
+<li>Unga yo'riqnoma va paket nazorat ro'yxatini bering; u ro'yxat bo'yicha tekshiradi, matnni qayta yozmaydi.</li>
 <li>Izohlarni yozib boring va har biriga qaror chiqaring.</li></ul>""",
              take="Xatolar filtri va ikkinchi odam: ism, nomlar, shablon qoldiqlari, sanalar, hajm, dalilsiz da'vo.",
              task="<ul><li>Tekshiruvchini tanlang va sanani belgilang. Filtrni o'zingiz bir marta o'tkazib, topilgan xatolarni yozing.</li></ul>",
@@ -70,9 +70,9 @@ MOD = dict(
              body="""<h4>Bosqichlar (muddatdan orqaga)</h4>
 <div class="tbl"><table><thead><tr><th>Muddatdan oldin</th><th>Nima tayyor bo'lishi kerak</th></tr></thead><tbody>
 <tr><td>12 hafta</td><td>Hujjatlar ro'yxati, universitet tanlovi (M1, M2)</td></tr>
-<tr><td>10 hafta</td><td>Apostil va tarjima boshlangan; tavsiya so'ralgan (M4)</td></tr>
+<tr><td>10 hafta</td><td>Apostil va tarjima boshlangan; tavsiya so'ralgan (M1)</td></tr>
 <tr><td>8 hafta</td><td>Dalillar inventari (M3); professorga xatlar (M, D)</td></tr>
-<tr><td>6 hafta</td><td>Bayonot va reja birinchi qoralamalari (M5, M6)</td></tr>
+<tr><td>6 hafta</td><td>Bayonot va reja birinchi qoralamalari (M4, M5)</td></tr>
 <tr><td>4 hafta</td><td>O'zaro tahrir; tavsiya xati olingan</td></tr>
 <tr><td>2 hafta</td><td>Yakuniy versiyalar, paket yig'ilgan, ikkinchi shaxs tekshiruvi</td></tr>
 <tr><td>3 kun</td><td>Shaxsiy muddat: onlayn ariza yuborilgan</td></tr>
@@ -102,7 +102,7 @@ MOD = dict(
     sources=STD,
     js="""window.KGTool = { init: function () {
   var inp = document.getElementById("f_dl"), out = document.getElementById("toolOut");
-  var ST = [[84, "Hujjatlar roʻyxati va universitet tanlovi (M1, M2)"], [70, "Apostil va tarjima boshlangan; tavsiya soʻralgan (M4)"], [56, "Dalillar inventari (M3); professorga xatlar"], [42, "Bayonot va reja qoralamalari (M5, M6)"], [28, "Oʻzaro tahrir; tavsiya xati olingan"], [14, "Yakuniy versiyalar, paket, ikkinchi shaxs tekshiruvi"], [3, "Shaxsiy muddat: onlayn ariza yuborilgan"]];
+  var ST = [[84, "Hujjatlar roʻyxati va universitet tanlovi (M1, M2)"], [70, "Apostil va tarjima boshlangan; tavsiya soʻralgan (M1)"], [56, "Dalillar inventari (M3); professorga xatlar"], [42, "Bayonot va reja qoralamalari (M4, M5)"], [28, "Oʻzaro tahrir; tavsiya xati olingan"], [14, "Yakuniy versiyalar, paket, ikkinchi shaxs tekshiruvi"], [3, "Shaxsiy muddat: onlayn ariza yuborilgan"]];
   var MON = ["yan", "fev", "mar", "apr", "may", "iyn", "iyl", "avg", "sen", "okt", "noy", "dek"];
   function fmt(d) { return d.getDate() + "-" + MON[d.getMonth()] + " " + d.getFullYear(); }
   function run() {

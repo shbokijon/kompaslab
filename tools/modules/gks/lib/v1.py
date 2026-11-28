@@ -69,7 +69,7 @@ MOD = dict(
 <li><b>5 ballik maktab tizimi</b>: 3.23/5.0 chegarasi o'rtacha bahoga nisbatan. Barcha fanlar bo'yicha o'rtachani transkriptdan aniq hisoblang.</li>
 <li><b>Yuqori 20 foiz</b> yo'li faqat maktab yoki universitet rasmiy ma'lumotnoma bera olsa ishlaydi.</li>
 <li><span class="trk">M</span> <span class="trk">D</span> Magistratura uchun bakalavr bahosi, doktorantura uchun yo'riqnomadagi talab bo'yicha oldingi darajalar baholari ko'riladi.</li></ul>
-<div class="box warn">Bu talab <b>minimal</b>. Chegarada bo'lish o'tishni bildiradi, ustunlikni emas. Baho past bo'lsa, buni boshqa hujjatlarda yashirmang: M3 da zaif tomonni tushuntirishni o'rganasiz.</div>
+<div class="box warn">Bu talab <b>minimal</b>. Chegarada bo'lish o'tishni bildiradi, ustunlikni emas. Baho past bo'lsa, buni boshqa hujjatlarda yashirmang: uni qanday tushuntirishni keyingi darsda ko'rasiz.</div>
 <div class="srcs">Manba: {U27}; {G26}. 31.10.2026 holatiga.</div>""",
              take="Talab: 80/100, yuqori 20 foiz yoki 2.64/4.0 (3.23/5.0) dan bittasi. Bahoni asl shkalada yozing; konvertatsiyani muassasa tasdiqlaydi.",
              task="<ul><li>Pastdagi vositada bahoingizni tekshiring.</li><li>Qaysi yo'l bilan talabga javob berasiz (80/100, 20 foiz, CGPA) va buni qaysi hujjat tasdiqlaydi? Yozing.</li></ul>",

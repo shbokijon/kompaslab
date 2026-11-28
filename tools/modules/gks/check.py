@@ -42,7 +42,7 @@ def check(n):  # n = slug, masalan "m3-u"
         if r.returncode: out.append(f"JS #{i}: {r.stderr.strip()[:200]}")
     # 3) dars tuzilmasi
     nl = len(re.findall(r'<article class="lesson"', src))
-    for tab in ("Diqqat 🔥", "Asosiy qism", "Xulosa", "Topshiriq"):
+    for tab in ("Diqqat", "Asosiy qism", "Xulosa", "Topshiriq"):
         c = src.count(f'role="tab">{tab}<')
         if c != nl: out.append(f"tab '{tab}': {c} ≠ {nl} dars")
     # 4) qobiq

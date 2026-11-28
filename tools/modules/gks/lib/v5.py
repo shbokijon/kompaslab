@@ -19,7 +19,7 @@ MOD = dict(
 <h4>Kim o'qiydi</h4>
 <p>Elchixona trekida bayonotni avval elchixona komissiyasi, keyin NIIED, so'ng universitet ko'radi; universitet trekida universitet va NIIED. Har bosqichda o'quvchi boshqa, savol bir xil: <b>bu odam Koreyada o'qishni uddalaydimi va bu stipendiyani maqsadiga ishlatadimi?</b></p>
 <h4>Bayonot va o'quv rejasi farqi</h4>
-<div class="tbl"><table><thead><tr><th>Shaxsiy bayonot</th><th>O'quv rejasi (M6)</th></tr></thead><tbody>
+<div class="tbl"><table><thead><tr><th>Shaxsiy bayonot</th><th>O'quv rejasi</th></tr></thead><tbody>
 <tr><td>Kim va nega: motivatsiya, dalil, qadriyat, Koreya tanlovi</td><td>Nima va qanday: o'qish va tadqiqot rejasi, vaqt bo'yicha</td></tr>
 <tr><td>O'tmish va hozir og'irroq</td><td>Kelajak og'irroq</td></tr></tbody></table></div>
 <p>Ikkala hujjat bir-birini takrorlamasin, lekin zid ham bo'lmasin.</p>

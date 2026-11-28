@@ -41,7 +41,7 @@ L2 = dict(t="Ilmiy portfel auditi", short="Portfel", min=40, kind="🎯 Mini-tes
     task="<ul><li>Portfel auditi jadvalini to'ldiring: element · ma'lumot · holat · sizning hissangiz.</li></ul>",
     ph="Element · ma'lumot · holat · hissa")
 
-L3 = dict(t="PhD darajasidagi CV (Core)", short="CV", min=35, kind="🛠 CV", ic="memo",
+L3 = dict(t="PhD darajasidagi CV", short="CV", min=35, kind="🛠 CV", ic="memo",
     hook="Doktorantura CV si magistratura CV sining kengaytmasi emas: unda nashrlar, usullar va ilmiy faoliyat birinchi qatorlarda turadi.",
     body="""<h4>Bo'limlar tartibi</h4>
 <ol><li><b>Ta'lim:</b> magistratura (dissertatsiya nomi, rahbar), bakalavriat; baho asl shkalada.</li>

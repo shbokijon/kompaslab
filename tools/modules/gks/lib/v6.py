@@ -67,7 +67,7 @@ MOD = dict(
 <h4>Muammo → Yechim → Yangilik → Ta'sir</h4>
 <ul><li><b>Muammo:</b> nima ishlamayapti yoki noma'lum.</li><li><b>Yechim:</b> qaysi usul bilan yondashasiz.</li>
 <li><b>Yangilik:</b> mavjud ishlardan nima bilan farq qiladi (2–3 manbaga tayangan holda).</li><li><b>Ta'sir:</b> natija kimga, qanday foyda beradi.</li></ul>
-<p><span class="trk">D</span> Doktorantura uchun 10–15 manbali qisqa adabiyotlar bazasi va bo'shliqni aniq ko'rsatish kerak; laboratoriya bilan moslik (M4) og'irroq.</p>
+<p><span class="trk">D</span> Doktorantura uchun 10–15 manbali qisqa adabiyotlar bazasi va bo'shliqni aniq ko'rsatish kerak; laboratoriya bilan moslik (M2 dagi dalil) og'irroq.</p>
 <h4><span class="trk">U</span> Bakalavriat uchun</h4>
 <p>Tadqiqot savoli talab qilinmaydi. Uning o'rniga: qaysi fanlar va ko'nikmalar sizni maqsadga olib boradi, qaysi to'garak, loyiha yoki amaliyotda qatnashmoqchisiz.</p>
 <div class="box warn">Savolni shu yerda \"yopmang\": u laboratoriya va professor bilan muloqotda o'zgarishi mumkin. Rejada buni \"dastlabki yo'nalish\" deb ko'rsatish halol.</div>""",
@@ -92,7 +92,7 @@ MOD = dict(
                    ("2026 GKS-G da doktorantura 1 yil til va 3 yil dasturdan iborat.", "t", "To'g'ri."),
                    ("Bakalavriat o'quv rejasida tadqiqot savoli majburiy.", "n", "Noto'g'ri: U uchun fanlar, ko'nikmalar va loyihalar rejasi."),
                    ("Bayonot va o'quv rejasidagi maqsadlar bir-biriga zid bo'lmasligi kerak.", "t", "To'g'ri: izchillik ishonchni oshiradi.")],
-             task="<ul><li>Bitiruvdan keyingi yo'lni 3–4 jumlada yozing.</li><li>M5 bayonotingiz bilan izchillik jadvalini to'ldiring.</li></ul>",
+             task="<ul><li>Bitiruvdan keyingi yo'lni 3–4 jumlada yozing.</li><li>Shaxsiy bayonotingiz bilan izchillik jadvalini to'ldiring.</li></ul>",
              ph="Bitiruvdan keyin: ... Izchillik: ..."),
     ],
     tool=dict(id="reja", short="Reja", h2="O'quv rejasi quruvchi", sub="Freymvork bloklari va to'liq matn. So'z hisoblagichi mo'ljal; forma chegarasi ustun.",

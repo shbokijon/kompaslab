@@ -1,5 +1,5 @@
 from _lib import les, body, lib
-from common import U27, JA, STD
+from common import U27, STD
 
 PLAN = f"""<p>O'quv rejasi (2027 GKS-U da 3-forma) Koreyada vaqtingizni qanday o'tkazishingizni ko'rsatadi. Bakalavriatda tadqiqot savoli talab qilinmaydi: komissiya aniq vaqt, aniq fanlar va bitiruvdan keyingi aniq yo'lni ko'rmoqchi. Ingliz yoki koreys tilida yoziladi.</p>
 <h4>Hozirgi holat → Bo'shliq → Strategiya → Vaqt</h4>
@@ -19,7 +19,7 @@ PLAN = f"""<p>O'quv rejasi (2027 GKS-U da 3-forma) Koreyada vaqtingizni qanday o
 </tbody></table></div>
 <h4>Bitiruvdan keyingi yo'l</h4>
 <p>Aniq soha va lavozim turini yozing va u shaxsiy bayonotdagi maqsad bilan bir xil bo'lsin. Fanlar va laboratoriyalar universitetning rasmiy o'quv rejasidan olinsin: mavjud bo'lmagan fanni yozish moslik dalilini buzadi.</p>
-<div class="srcs">Manba: {U27}; {JA}.</div>"""
+<div class="srcs">Manba: {U27}.</div>"""
 
 TIMELINE = f"""<h4>2027 GKS-U jadvali (31.10.2026 holatiga, Koreya vaqti)</h4>
 <ul><li>Elchixona treki: onlayn ariza 15.09.2026, 11:00 – 30.09.2026, 18:00; hujjatlar NIIED ga 30-oktabrgacha.</li>

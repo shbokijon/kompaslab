@@ -36,7 +36,7 @@ MOD = dict(
              body="""<h4>Yutuqlar varaqasi (Brag Sheet) tarkibi</h4>
 <ul><li>Siz kimsiz va qaysi dasturga topshiryapsiz (2–3 jumla).</li>
 <li>U bilan birga qilgan aniq ish: fan, loyiha, sana.</li>
-<li>3–5 ta tekshiriladigan yutuq (STAR, M3 dagi inventardan).</li>
+<li>3–5 ta tekshiriladigan yutuq (STAR usulida, M3 dagi dalillardan).</li>
 <li>Komissiya nimani ko'rishi muhim: masalan, mustaqil ishlash yoki tadqiqot qiziqishi.</li>
 <li>Forma, til, muddat va topshirish usuli (elektron, asl nusxa, imzo, muhr) yo'riqnomaga ko'ra.</li></ul>
 <h4>So'rash vaqti va usuli</h4>
@@ -77,7 +77,7 @@ MOD = dict(
 <li>Hech kimga pul yoki sovg'a taklif qilmang; vositachilarga \"tanish orqali\" ish hal qilish uchun murojaat qilmang.</li>
 <li>Tavsiya xati yoki professorning javobini tahrirlab, o'zgartirmang.</li>
 <li>Professorning javobini boshqa nomzodlar bilan ulashmang.</li></ul>
-<div class="box info"><b>Muloqot jurnali.</b> Har xat uchun sana, kimga, mavzu, javob va keyingi qadamni yozib boring. Bu M7 dagi nazorat jadvaliga qo'shiladi.</div>""",
+<div class="box info"><b>Muloqot jurnali.</b> Har xat uchun sana, kimga, mavzu, javob va keyingi qadamni yozib boring. Bu jurnal ariza paketi nazoratiga qo'shiladi.</div>""",
              take="Bitta eslatma, keyin to'xtash; kafolat, sovg'a va vositachi yo'q. Har xatni jurnalga yozing.",
              task="<ul><li>Muloqot jurnali shablonini tuzing va birinchi 2–3 qatorni rejalashtiring.</li></ul>",
              ph="Sana · kimga · mavzu · javob · keyingi qadam"),

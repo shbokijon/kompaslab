@@ -1,7 +1,7 @@
 from _lib import les, body, lib
 from common import G26, STD
 
-L1 = dict(t="Professor tahlili va ilmiy xat (Core)", short="Xat", min=50, kind="✍ Xat", ic="telescope",
+L1 = dict(t="Professor tahlili va ilmiy xat", short="Xat", min=50, kind="✍ Xat", ic="telescope",
     hook="Doktorantura uchun professor bilan aloqa juda muhim: u sizning kundalik rahbaringiz bo'ladi. Xatingiz uning ishini o'qiganingizni texnik darajada ko'rsatishi kerak.",
     body=f"""<h4>Professor tahlili</h4>
 <div class="tbl"><table><thead><tr><th>Nima</th><th>Qanday tekshiriladi</th></tr></thead><tbody>

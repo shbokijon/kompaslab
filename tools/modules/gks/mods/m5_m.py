@@ -36,7 +36,7 @@ MOD = dict(
     warn="Xat, bayonot va taqdimotni o'zingiz yozasiz; namunalar Kompas tuzgan o'quv materiali. Sanalar va qoidalar 2026 GKS-G yo'riqnomasidan, 31.10.2026 holatiga; 2027 GKS-G yo'riqnomasi chiqqach yangilanadi.",
     lessons=[
         PROF,
-        les(4, 3, t="Professorga dastlabki xat (Core)", short="Xat", body=body(4, 3) + "\n" + body(4, 4), kind="🎯 Mini-test",
+        les(4, 3, t="Professorga dastlabki xat", short="Xat", body=body(4, 3) + "\n" + body(4, 4), kind="🎯 Mini-test",
             quiz=[("2026 GKS-G yo'riqnomasi professor bilan oldindan aloqani majburiy qiladi.", "n", "Noto'g'ri: majburiy emas, lekin moslikni aniqlashtiradi."),
                   ("Xat professorning aniq ishiga (maqola, yil) tayanishi kerak.", "t", "To'g'ri."),
                   ("Bir xil xatni 30 ta professorga yuborish imkonni oshiradi.", "n", "Noto'g'ri: 3–5 ta shaxsiy xat."),

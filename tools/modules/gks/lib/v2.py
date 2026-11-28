@@ -1,4 +1,4 @@
-from common import U27, G26, SIK, JA, STD
+from common import U27, G26, SIK, STD
 
 MOD = dict(
     title="Universitet va dastur tanlash",
@@ -26,7 +26,7 @@ MOD = dict(
 <ul><li><b>Elchixona treki:</b> umumiy 13 o'rin, chet eldagi koreyslar 6 o'rin.</li>
 <li><b>Universitet treki:</b> umumiy 6 o'rin, R-GKS 6 o'rin.</li></ul>
 <div class="box info"><b>Qaror qoidasi.</b> Universitetni hali tanlamagan bo'lsangiz va bir nechtasini ko'rsatmoqchi bo'lsangiz, elchixona treki mantiqiyroq. Aniq universitet va (M, D uchun) professor bilan moslik dalili kuchli bo'lsa, universitet treki ko'rib chiqiladi. Ikkala yo'lga bir siklda topshirish qoidalarini o'z yo'riqnomangizdan tekshiring.</div>
-<div class="srcs">Manba: {U27}; {G26}; {JA}. 31.10.2026 holatiga.</div>""",
+<div class="srcs">Manba: {U27}; {G26}. 31.10.2026 holatiga.</div>""",
              take="Elchixona treki: elchixona → NIIED → universitet, 3 tagacha universitet. Universitet treki: universitet → NIIED, bitta universitet. Kvota raqamlari yo'lga qarab keskin farq qiladi.",
              quiz=[("Universitet trekida birinchi bosqichni Koreya elchixonasi o'tkazadi.", "n", "Noto'g'ri: universitet trekida birinchi bosqichni universitet o'tkazadi."),
                    ("2027 GKS-U da O'zbekistonning elchixona treki kvotasi jami 3 o'rin.", "t", "To'g'ri: umumiy 1, R-GKS 1, chet eldagi koreyslar 1."),
@@ -43,7 +43,7 @@ MOD = dict(
 <h4>A va B nimani bildiradi</h4>
 <p>Turlar yo'riqnoma ilovasidagi ro'yxat bilan belgilanadi; B turi asosan poytaxt hududidan tashqaridagi universitetlarni o'z ichiga oladi. Bu \"kuchli\" va \"kuchsiz\" degani emas: ko'plab B turdagi universitetlar sizning sohangizda kuchli laboratoriyaga ega bo'lishi mumkin. Tanlovni nomga emas, fakultet va dasturga qarab qiling.</p>
 <div class="box warn"><b>Har yil tekshiring.</b> Universitet qaysi turda turgani va qaysi yo'nalishlar ochiqligi ilovada har yili yangilanadi. O'tgan yilgi ro'yxatdan nusxa olmang.</div>
-<div class="srcs">Manba: {U27}; {G26}; {JA}. 31.10.2026 holatiga.</div>""",
+<div class="srcs">Manba: {U27}; {G26}. 31.10.2026 holatiga.</div>""",
              take="Elchixona trekida 3 tagacha universitet, kamida bittasi B turidan; R-GKS da faqat B turi. Turni joriy yil ilovasidan tekshiring.",
              task="<ul><li>Joriy (yoki eng so'nggi) yo'riqnoma ilovasidan sohangiz bo'yicha 6–8 universitetni yozing va har birining turini (A/B) belgilang.</li></ul>",
              ph="1) ... (A) 2) ... (B) ..."),
@@ -53,7 +53,7 @@ MOD = dict(
 <ul><li><b>Yo'riqnoma ilovasi:</b> universitetda GKS uchun ochiq yo'nalishlar, o'qitish tili, maxsus talablar.</li>
 <li><b>Fakultet sahifasi:</b> o'quv rejasi (fanlar ro'yxati), o'qitish tili, bitiruv talablari.</li>
 <li><span class="trk">U</span> 1–2-kurs fanlari: siz kuchli bo'lgan asosiy fanlar bilan bog'liqmi?</li>
-<li><span class="trk">M</span> <span class="trk">D</span> Laboratoriya va professorlar: so'nggi 3 yildagi maqolalar, loyihalar, foydalanilgan usullar. Bu M4 dagi professorga xat va M6 dagi o'quv rejasi uchun xom ashyo.</li></ul>
+<li><span class="trk">M</span> <span class="trk">D</span> Laboratoriya va professorlar: so'nggi 3 yildagi maqolalar, loyihalar, foydalanilgan usullar. Professorga xat va o'quv rejasini shu ma'lumot asosida yozasiz.</li></ul>
 <h4>Moslik dalili</h4>
 <p>Har universitet uchun bitta jumlalik dalil yozing: <i>\"Fakultetdagi X laboratoriyasi Y usulida ishlaydi; mening Z tajribam shu usulga yaqin.\"</i> Dalil tekshiriladigan bo'lishi kerak: havola, maqola nomi, fan nomi.</p>
 <div class="box info"><b>Kompas tuzgan namuna</b> (shartli): <span lang="en">The Department of Earth and Environmental Sciences offers a groundwater modelling track; my bachelor thesis used MODFLOW for a similar aquifer.</span> Bu namunada universitet nomi yo'q; o'zingiznikini haqiqiy havolalar bilan yozing.</div>

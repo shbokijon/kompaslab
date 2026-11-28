@@ -1,4 +1,4 @@
-from common import U27, G26, JA, SIK, STD
+from common import U27, G26, SIK, STD
 
 MOD = dict(
     title="Intervyu, natija va jo'nash",
@@ -20,7 +20,7 @@ MOD = dict(
 <li><b>Aniqlik:</b> nega shu soha, shu dastur, shu universitet.</li>
 <li><b>Uddalash:</b> til yili va o'qishni qanday o'tkazasiz, qiyinchilikda nima qilasiz.</li>
 <li><b>Maqsad:</b> bitiruvdan keyin bilimni qayerda ishlatasiz.</li></ul>
-<div class="box info">Intervyuga tayyorgarlikning asosi M5 va M6 hujjatlaringiz. Ularni qayta o'qing: komissiya ularni allaqachon o'qigan.</div>
+<div class="box info">Intervyuga tayyorgarlikning asosi shaxsiy bayonot va o'quv rejangiz. Ularni qayta o'qing: komissiya ularni allaqachon o'qigan.</div>
 <div class="srcs">Manba: {U27}; {G26}.</div>""",
              take="Intervyu hujjatlaringizning og'zaki tekshiruvi: muallif ekaningiz, aniqlik, uddalash va maqsad.",
              task="<ul><li>Bayonot va rejangizni qayta o'qing. Komissiya qaysi 5 joy haqida so'rashi mumkin? Ro'yxat qiling.</li></ul>",
@@ -58,7 +58,7 @@ MOD = dict(
 <li>Tanlov qilingach, o'zgartirish odatda mumkin emas.</li>
 <li><span class="trk">U</span> 2027 GKS-U ga ko'ra o'qishga kirgach mutaxassislikni o'zgartirib bo'lmaydi.</li>
 <li><span class="trk">M</span> <span class="trk">D</span> Mutaxassislik va universitetni almashtirish qoidalarini joriy GKS-G yo'riqnomasidan tekshiring.</li></ul>
-<div class="srcs">Manba: {U27}; {JA}; {G26}; {SIK}.</div>""",
+<div class="srcs">Manba: {U27}; {G26}; {SIK}.</div>""",
              take="Natija sanalarini va universitet tanlovi muddatini oldindan taqvimga qo'ying; tanlovni M2 mezonlari bilan tez qiling.",
              quiz=[("2027 GKS-U elchixona trekida universitet tanlovi 29-dekabr, 18:00 (KST) gacha bildiriladi.", "t", "To'g'ri."),
                    ("2026 GKS-G da NIIED ikkinchi bosqichida og'zaki intervyu bor.", "n", "Noto'g'ri: NIIED ikkinchi bosqichida og'zaki intervyu yo'q."),
@@ -81,7 +81,7 @@ MOD = dict(
 <h4><span class="trk">U</span> Stipendiya majburiyatlari (2027 GKS-U)</h4>
 <ul><li>Semestr davomida Koreyadan 2 haftadan ortiq chiqib ketish mumkin emas (favqulodda holatlardan tashqari); vaqtinchalik chiqish universitet rahbariyatining ruxsati bilan.</li>
 <li>O'qishga kirgach mutaxassislik o'zgartirilmaydi.</li></ul>
-<div class="srcs">Manba: {U27}; {JA}; {G26}.</div>""",
+<div class="srcs">Manba: {U27}; {G26}.</div>""",
              take="Taklifnoma → viza → tibbiy → chipta → sug'urta → moliya. Stipendiya qoidalari (chiqish, mutaxassislik) birinchi kundan amal qiladi.",
              task="<ul><li>Jo'nash oldi ro'yxatini sanalar bilan tuzing; birinchi oy uchun shaxsiy xarajat zaxirasini hisoblang.</li></ul>",
              ph="Taklifnoma: ... Viza: ... Zaxira: ..."),

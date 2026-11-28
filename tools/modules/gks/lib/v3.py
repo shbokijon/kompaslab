@@ -71,7 +71,7 @@ MOD = dict(
 <li>Traektoriya: 2–3 bosqich, har birida nima o'rgandingiz.</li>
 <li>Bo'shliq: hali nimani bilmaysiz yoki qila olmaysiz.</li>
 <li>Keyingi qadam: nega aynan Koreyadagi dastur shu bo'shliqni yopadi.</li></ol>
-<div class="box info">Bu paragraf M5 (shaxsiy bayonot) va M6 (o'quv rejasi) uchun umurtqa. Uni hozir aniq yozsangiz, keyingi hujjatlar bir-biriga zid bo'lmaydi.</div>
+<div class="box info">Shaxsiy bayonot va o'quv rejasi shu paragrafga tayanadi. Uni hozir aniq yozsangiz, keyingi hujjatlar bir-biriga zid bo'lmaydi.</div>
 <div class="box warn">\"Bolaligimdan orzu qilardim\" kabi umumiy ochilishlardan qoching. Traektoriya sanalar va dalillar bilan quriladi.</div>""",
              take="Profil izohi: bugungi nuqta → traektoriya → bo'shliq → keyingi qadam. Bu paragraf keyingi hujjatlarning umurtqasi.",
              task="<ul><li>Profil izohini 120–180 so'zda yozing. Har jumla uchun dalil bormi? Tekshiring.</li></ul>",
@@ -88,7 +88,7 @@ MOD = dict(
                items=["Har STAR yozuvida shaxsiy harakat aniq (\"men\").", "Har natija raqam, hujjat yoki mahsulot bilan tekshiriladi.",
                       "Yutuqlar tegishlilik bo'yicha saralangan.", "Hujjati yo'q da'vo olib tashlangan.",
                       "Zaif tomon fakt → tuzatish → dalil tartibida.", "Profil izohida umumiy ochilish (\"bolaligimdan\") yo'q.",
-                      "Profil izohi sanalar va dalillarga tayanadi.", "Material M5 va M6 uchun bir joyda saqlangan."]),
+                      "Profil izohi sanalar va dalillarga tayanadi.", "Material bayonot va o'quv rejasi uchun bir joyda saqlangan."]),
     art_title="Dalillar inventari va profil izohi", art_short="Inventar",
     art=[("Dalil 1", ["s1"]), ("Dalil 2", ["s2"]), ("Dalil 3", ["s3"]), ("STAR qoralamalari", ["a1"]), ("Tanlangan yutuqlar", ["a2"]),
          ("Zaif tomon izohi", ["weak", "a3"]), ("Profil izohi", ["prof", "a4"])],

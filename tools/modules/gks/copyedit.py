@@ -9,9 +9,15 @@ FIXES = json.loads(Path(__file__).with_name("copyedit.json").read_text(encoding=
 PARTS = re.compile(r'(<script\b[^>]*>[\s\S]*?</script>|<style\b[^>]*>[\s\S]*?</style>|<span\b[^>]*lang=["\x27]en["\x27][^>]*>[\s\S]*?</span>|<!--[\s\S]*?-->|<[^>]+>)', re.I)
 ATTR = re.compile(r'\b(placeholder|aria-label|title|content|alt|data-tip)="([^"]*)"')
 
+WORD = "A-Za-zʻʼ'"
+
+
 def polish_text(s):
+    # Soʻz chegarasi: "GKS da" → "GKS dasturida" almashtirishi "GKS dasturi" ichiga tushmasin
+    # (2026-11-28: avval sarlavhada "GKS dasturidasturi" chiqardi).
     for old, new in FIXES:
-        s = s.replace(old, new)
+        tail = f"(?![{WORD}])" if old[-1:].isalpha() else ""
+        s = re.sub(re.escape(old) + tail, lambda m: new, s)
     return s
 
 def polish_gks_html(s):

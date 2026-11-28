@@ -19,7 +19,7 @@ L1 = dict(t="Bakalavrdan magistraturaga", short="Pozitsiya", min=30, kind="✍ B
     task="<ul><li>Bakalavr ishlaringizni ro'yxat qiling va takrorlanuvchi mavzu yoki usulni toping.</li><li>Pozitsiya bayonini bir jumlada yozing.</li></ul>",
     ph="Takrorlanuvchi mavzu: ... Pozitsiya: Men ...")
 
-L3 = dict(t="Akademik CV (Core)", short="CV", min=40, kind="🎯 Mini-test", ic="scroll",
+L3 = dict(t="Akademik CV", short="CV", min=40, kind="🎯 Mini-test", ic="scroll",
     hook="CV komissiya ochadigan birinchi hujjatlardan biri. Ish uchun yozilgan rezyumeda ta'lim pastda, tezis umuman yo'q bo'lsa, asosiy savolga javob topilmaydi: bu odam magistraturaga tayyormi?",
     body=f"""<h4>Akademik CV va ishchi rezyume (Academic CV vs Resume)</h4>
 <div class="tbl"><table><thead><tr><th></th><th>Ishchi rezyume</th><th>Akademik CV</th></tr></thead><tbody>

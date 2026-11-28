@@ -15,7 +15,7 @@ MOD = dict(
     lessons=[
         les(1, 1, t="Hujjatlarning to'liq xaritasi"),
         les(1, 2, t="Apostil, tarjima va tasdiq"),
-        les(4, 1, t="Tavsiya xatlari (Core + GKS formasi)", short="Tavsiya", kind="🛠 Brag Sheet", ic="memo", quiz=None,
+        les(4, 1, t="Tavsiya xatlari: umumiy talablar va GKS formasi", short="Tavsiya", kind="🛠 Brag Sheet", ic="memo", quiz=None,
             body=body(4, 1) + "\n<h4>Yutuqlar varaqasi (Brag Sheet)</h4>\n" + body(4, 2).split("<h4>Yutuqlar varaqasi (Brag Sheet) tarkibi</h4>", 1)[1],
             task="<ul><li>3 ta nomzod tavsiya beruvchini 4 mezon bo'yicha (0–3) ballang va bittasini tanlang.</li><li>Tanlangan tavsiya beruvchi uchun 1 sahifalik yutuqlar varaqasini yozing.</li></ul>",
             ph="Tanlov: ... Varaqa: men ..., birga: ..., yutuqlar: 1) ... 2) ..."),
