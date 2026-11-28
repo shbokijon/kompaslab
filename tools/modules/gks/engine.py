@@ -81,7 +81,102 @@ def quiz_html(q):
     return f'<b>Mini-test: toʻgʻri yoki notoʻgʻri?</b><div class="quiz" id="quiz">{items}</div><div class="verdict" id="quizRes"></div>'
 
 
+# ── v2 (2026-11-28): Magistratura/USA v2 andozasi, kontent content_v2.py da (YANGI alifboda) ──
+import content_v2 as C2
+
+OLDMAP = {"ö": "oʻ", "Ö": "Oʻ", "ğ": "gʻ", "Ğ": "Gʻ", "ş": "sh", "Ş": "Sh", "ç": "ch", "Ç": "Ch"}
+
+
+def old(t):
+    """Yangi alifbodagi matnni manba alifbosiga (oʻ, gʻ U+02BB, sh, ch, ʼ U+02BC) oʻtkazadi; [[x]] → <i lang="en">."""
+    t = re.sub(r"\[\[(.+?)\]\]", lambda m: '<i lang="en">' + m.group(1) + "</i>", t)
+    t = t.replace("'", "ʼ")
+    return "".join(OLDMAP.get(c, c) for c in t)
+
+
+def info(summary, inner):
+    return '<details class="mv-i"><summary>%s</summary><div>%s</div></details>' % (summary, inner)
+
+
+def merge_v2(slug, M):
+    V = C2.MODULES.get(slug)
+    if not V:
+        return M
+    M = dict(M)
+    les = []
+    for L, X in zip(M["lessons"], V["lessons"]):
+        L = dict(L); L.update(X); L["v2"] = True
+        les.append(L)
+    assert len(les) == len(M["lessons"]) == len(V["lessons"])
+    M["lessons"] = les
+    for k in ("lead", "weeks", "next", "prev", "nextmod"):
+        if k in V:
+            M["v2_" + k] = V[k]
+    M["v2"] = True
+    return M
+
+
+V2_CSS = """
+/* GKS v2 (2026-11-28): qisqa dars, ⓘ, video joyi, keyingi qadam */
+.mv-i{margin-top:12px;border:1px solid var(--border);border-radius:12px;background:var(--bg);font-size:14px}
+.mv-i>summary{cursor:pointer;list-style:none;padding:9px 12px;font-weight:700;color:var(--muted)}
+.mv-i>summary::-webkit-details-marker{display:none}
+.mv-i>summary::before{content:"\\24D8";display:inline-block;margin-right:7px;color:var(--accent);font-weight:800}
+.mv-i[open]>summary{border-bottom:1px solid var(--border)}
+.mv-i>div{padding:10px 12px}
+.mv-i .box,.mv-i .tbl{margin:8px 0}
+.mv-take{font-size:16.5px;line-height:1.5}
+.mv-take ul,.mv-i ul{margin:6px 0 0;padding-left:20px}
+.mv-next{background:var(--surface);border:2px solid var(--accent);border-radius:20px;padding:20px 22px}
+.mv-next h2{margin-top:0}
+.mv-next .mv-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.mv-next .mv-k{background:var(--accent-lit);border-radius:14px;padding:12px 14px;margin:10px 0;font-size:15.5px}
+.mv-next ul.mv-lock{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.mv-next ul.mv-lock li{font-size:14.5px;color:var(--muted)}
+.mv-small{font-size:12.5px;color:var(--muted)}
+[data-kvideo]:empty{display:none}
+"""
+
+
+def lesson_v2(n, k, L, lxp):
+    lid = f"l{k}"
+    num = f"{n}.{k}"
+    tags = f'<span class="tag">~{L["min"]} daqiqa</span><span class="tag">{old(L["kind"])}</span><span class="tag xp">+{lxp} XP{" · test +30 XP" if L.get("quiz") else ""}</span>'
+    body = fix(L["body"])
+    for a, b in C2.FIXES:
+        body = body.replace(a, b)
+    extra = info("Batafsil va manbalar", body)
+    task = "<b>Topshiriq</b><ul>" + "".join(f"<li>{old(x)}</li>" for x in L["task"]) + "</ul>"
+    if L.get("quiz"):
+        task = quiz_html(L["quiz"]) + '<div style="margin-top:14px">' + task + "</div>"
+    ta = f'<textarea data-save="a{k}" placeholder="{fix(L["ph"])}"></textarea>' if L.get("ph") else ""
+    return f'''      <!-- {num} -->
+      <article class="lesson" id="{lid}">
+        <button class="l-head" type="button" aria-expanded="false">
+          <span class="l-ic">{img(L["ic"])}<span class="ok">✓</span></span>
+          <span><span class="l-n">Dars {num}</span><span class="l-t" style="display:block">{fix(L["t"])}</span>
+            <span class="l-m">{tags}</span></span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="l-body">
+          {TABS}
+          <div class="panel"><div class="hook">{old(L["hook"])}</div></div>
+          <div class="panel">
+<div data-kvideo="{lid}"></div>
+{old(L["main"])}
+{extra}
+          </div>
+          <div class="panel"><div class="take">{img(L["ic"])}<div class="mv-take">{old(L["take"])}</div></div></div>
+          <div class="panel"><div class="assign">{task}
+            {ta}</div></div>
+          <div class="l-foot"><span class="hint" data-hint></span><button class="btn btn-p" type="button" data-complete="{lid}">Darsni yakunlash · +{lxp} XP</button></div>
+        </div>
+      </article>'''
+
+
 def lesson_html(n, k, L, lxp):
+    if L.get("v2"):
+        return lesson_v2(n, k, L, lxp)
     lid = f"l{k}"
     num = f"{n}.{k}"
     tags = f'<span class="tag">⏱ {L["min"]} daqiqa</span><span class="tag">{fix(L["kind"])}</span><span class="tag xp">+{lxp} XP{" · test +30 XP" if L.get("quiz") else ""}</span>'
@@ -379,12 +474,14 @@ JS = r"""<script>
 
 
 def page(slug, M):
+    M = merge_v2(slug, M)
+    v2 = bool(M.get("v2"))
     code = code_of(slug)
     n = int(code.split("-")[0])
     trk = code.split("-")[1] if "-" in code else ""
     les = M["lessons"]
     if trk:
-        les = [dict(L, body=strip_tracks(L["body"], trk), task=strip_tracks(L["task"], trk)) for L in les]
+        les = [dict(L, body=strip_tracks(L["body"], trk), task=(strip_tracks(L["task"], trk) if isinstance(L["task"], str) else L["task"])) for L in les]
     nl = len(les)
     lxp = 120 // nl
     finxp = 250 - nl * lxp - 90
@@ -408,7 +505,8 @@ def page(slug, M):
     extra_js = ("<script>\n" + M["js"].strip() + "\n</script>\n") if M.get("js") else ""
     nxt = (f'<a class="btn btn-p" href="{M["next_href"]}">Keyingi: {fix(M["next"])} →</a>' if M.get("next_href")
            else '<a class="btn btn-p" href="dashboard.html">Mening kabinetim →</a>')
-    weeks = M["weeks"]
+    weeks = M.get("v2_weeks", M["weeks"])
+    lead = old(M["v2_lead"]) if v2 else fix(M["lead"])
     html = f'''<!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -424,6 +522,7 @@ def page(slug, M):
 <style>
 {{{{CSS}}}}
 {EXTRA_CSS}
+{V2_CSS if v2 else ""}
 .path.pn{{--pn:{pn};}}
 </style>
 </head>
@@ -440,7 +539,7 @@ def page(slug, M):
   <div class="xp-bar"><i id="xpBar"></i></div>
 </header>
 
-<main>
+<main{(' data-kv-lab="gks-lab" data-kv-mod="' + str(INDEX[slug]) + '"') if v2 else ""}>
 <div class="wrap">
 
   <div class="hero">
@@ -449,7 +548,7 @@ def page(slug, M):
         <div class="crumb"><a href="index.html">Kompas Lab</a> · <a href="gks-lab.html">GKS dasturi</a> · Modul {code}</div>
         <span class="badge" style="background:var(--accent-lit);color:var(--accent)">{PHASE[n] + " · " + (TRACKS[trk] if trk else "Umumiy oʻzak")}</span>
         <h1>{fix(M["title"])}</h1>
-        <p class="lead">{fix(M["lead"])}</p>
+        <p class="lead">{lead}</p>
         <div class="facts"><span class="fact"><b>{nl}</b> dars</span><span class="fact">~<b>{weeks}</b> hafta</span><span class="fact">{"Trek: <b>" + trk + "</b>" if trk else "Treklar: <b>U · M · D</b>"}</span><span class="fact"><b>250</b> XP</span></div>
       </div>
       {img(M["hero"], "hero-art float")}
@@ -474,6 +573,7 @@ def page(slug, M):
   <section id="darslar">
     <h2>Darslar</h2>
     <p class="sub">Har dars toʻrt qismdan iborat: Diqqat, Asosiy qism, Xulosa va Topshiriq.{"" if trk else ' <span class="trk">U</span> bakalavriat, <span class="trk">M</span> magistratura, <span class="trk">D</span> doktorantura uchun alohida qismlar belgilangan.'} Javoblaringiz hisobingizda saqlanadi, Kompas Lab jamoasi ularni koʻra oladi.</p>
+    {info('Bu modul nima qilmaydi', old(C2.NOT_DO)) if v2 else ''}
     <div class="lessons">
 
 {chr(10).join(lesson_html(n, k, L, lxp) for k, L in enumerate(les, 1))}
@@ -493,6 +593,7 @@ def page(slug, M):
   </section>
 
   <section id="artefakt">
+    {'<div data-kvideo="res"></div>' if v2 else ""}
     <h2 id="artTitle">{fix(M["art_title"])}</h2>
     <p class="sub">Darslardagi javoblar va vositadan avtomatik yigʻiladi. PDF uchun “Chop etish” → “PDF sifatida saqlash”.</p>
     <div class="artifact">
@@ -527,18 +628,20 @@ def page(slug, M):
     </div>
     <p class="srcs">Faktlar: {fix(M["sources"])}</p>
   </section>
+{('  <section id="keyingi"><div class="mv-next">' + old(M["v2_next"]) + '</div></section>') if v2 else ""}
 </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <a class="btn btn-g" href="gks-lab.html">← GKS dasturi</a>
-    {nxt}
+    {('<a class="btn btn-g" href="' + M["v2_prev"][0] + '">← ' + M["v2_prev"][1] + '</a>') if v2 else '<a class="btn btn-g" href="gks-lab.html">← GKS dasturi</a>'}
+    {('<a class="btn btn-p" href="' + M["v2_nextmod"][0] + '">' + M["v2_nextmod"][1] + ' →</a>') if v2 else nxt}
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status"><img id="toastImg" src="img/3d/bulb.webp" width="160" height="160" alt=""><span id="toastT"></span></div>
 <script src="js/sfx.js"></script>
+{'<script src="js/module-video.js" defer></script>' if v2 else ""}
 {extra_js}{js}
 </body>
 </html>

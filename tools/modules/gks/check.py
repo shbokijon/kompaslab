@@ -46,7 +46,7 @@ def check(n):  # n = slug, masalan "m3-u"
         c = src.count(f'role="tab">{tab}<')
         if c != nl: out.append(f"tab '{tab}': {c} ≠ {nl} dars")
     # 4) qobiq
-    if "<main>" not in src: out.append("<main> yoʻq")
+    if not re.search(r"<main[ >]", src): out.append("<main> yoʻq")
     # 5) imlo (koʻrinadigan matn: script/style tashqarisi)
     p = P(); p.feed(src); txt = "".join(p.text)
     if "'" in txt: out.append("ASCII apostrof matnda: " + repr(txt[max(0, txt.index("'") - 30):txt.index("'") + 30]))

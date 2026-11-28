@@ -46,6 +46,26 @@
   .top,.hero,.map,section:not(#artefakt),footer,.toast,.artifact .row,.noprint{display:none!important;}
   body{background:#fff;} .artifact{border:none;padding:0;} .paper{border:none;padding:0;font-size:11pt;}
 }
+
+/* GKS v2 (2026-11-28): qisqa dars, ⓘ, video joyi, keyingi qadam */
+.mv-i{margin-top:12px;border:1px solid var(--border);border-radius:12px;background:var(--bg);font-size:14px}
+.mv-i>summary{cursor:pointer;list-style:none;padding:9px 12px;font-weight:700;color:var(--muted)}
+.mv-i>summary::-webkit-details-marker{display:none}
+.mv-i>summary::before{content:"\24D8";display:inline-block;margin-right:7px;color:var(--accent);font-weight:800}
+.mv-i[open]>summary{border-bottom:1px solid var(--border)}
+.mv-i>div{padding:10px 12px}
+.mv-i .box,.mv-i .tbl{margin:8px 0}
+.mv-take{font-size:16.5px;line-height:1.5}
+.mv-take ul,.mv-i ul{margin:6px 0 0;padding-left:20px}
+.mv-next{background:var(--surface);border:2px solid var(--accent);border-radius:20px;padding:20px 22px}
+.mv-next h2{margin-top:0}
+.mv-next .mv-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.mv-next .mv-k{background:var(--accent-lit);border-radius:14px;padding:12px 14px;margin:10px 0;font-size:15.5px}
+.mv-next ul.mv-lock{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.mv-next ul.mv-lock li{font-size:14.5px;color:var(--muted)}
+.mv-small{font-size:12.5px;color:var(--muted)}
+[data-kvideo]:empty{display:none}
+
 .path.pn{--pn:7;}
 </style>
 </head>
@@ -62,7 +82,7 @@
   <div class="xp-bar"><i id="xpBar"></i></div>
 </header>
 
-<main>
+<main data-kv-lab="gks-lab" data-kv-mod="1">
 <div class="wrap">
 
   <div class="hero">
@@ -71,8 +91,8 @@
         <div class="crumb"><a href="index.html">Kompas Lab</a> · <a href="gks-lab.html">GKS dasturi</a> · Modul 1</div>
         <span class="badge" style="background:var(--accent-lit);color:var(--accent)">Faza I · Umumiy oʻzak</span>
         <h1>Hujjatlarni tayyorlash va tekshirish</h1>
-        <p class="lead">GKS arizasi bitta insho emas, bir nechta turdagi hujjatlar toʻplami. Bu modulda yoʻriqnomadagi har hujjatni bitta jadvalga tushirasiz, legallashtirish zanjirini rejalaysiz, tavsiya xatini tashkil qilasiz va til strategiyasini tanlaysiz. Uch trek uchun umumiy.</p>
-        <div class="facts"><span class="fact"><b>4</b> dars</span><span class="fact">~<b>2–3</b> hafta</span><span class="fact">Treklar: <b>U · M · D</b></span><span class="fact"><b>250</b> XP</span></div>
+        <p class="lead">Sizning GKS arizangiz bir nechta turdagi hujjatdan iborat. Bu modulda ularni bitta jadvalga tushirasiz, apostil zanjirini rejalaysiz, tavsiya beruvchini tanlaysiz va til rejasini tuzasiz. Uch trek uchun umumiy.</p>
+        <div class="facts"><span class="fact"><b>4</b> dars</span><span class="fact">~<b>1–2</b> hafta</span><span class="fact">Treklar: <b>U · M · D</b></span><span class="fact"><b>250</b> XP</span></div>
       </div>
       <img class="hero-art float" src="img/3d/scroll.webp" width="160" height="160" alt="" loading="lazy">
     </div>
@@ -96,6 +116,9 @@
   <section id="darslar">
     <h2>Darslar</h2>
     <p class="sub">Har dars toʻrt qismdan iborat: Diqqat, Asosiy qism, Xulosa va Topshiriq. <span class="trk">U</span> bakalavriat, <span class="trk">M</span> magistratura, <span class="trk">D</span> doktorantura uchun alohida qismlar belgilangan. Javoblaringiz hisobingizda saqlanadi, Kompas Lab jamoasi ularni koʻra oladi.</p>
+    <details class="mv-i"><summary>Bu modul nima qilmaydi</summary><div><ul><li>Hujjatlaringizni siz uchun toʻldirmaydi va tekshirmaydi.</li>
+<li>Tavsiya xatini yozib bermaydi.</li>
+<li>Yoʻriqnomaning oʻrnini bosmaydi. Faktlar 31.10.2026 holatiga; topshirishdan oldin oʻz siklingiz yoʻriqnomasini oʻqing.</li></ul></div></details>
     <div class="lessons">
 
       <!-- 1.1 -->
@@ -103,14 +126,19 @@
         <button class="l-head" type="button" aria-expanded="false">
           <span class="l-ic"><img src="img/3d/scroll.webp" width="160" height="160" alt="" loading="lazy"><span class="ok">✓</span></span>
           <span><span class="l-n">Dars 1.1</span><span class="l-t" style="display:block">Kerakli hujjatlarning toʻliq roʻyxati</span>
-            <span class="l-m"><span class="tag">⏱ 35 daqiqa</span><span class="tag">🎯 Qisqa test</span><span class="tag xp">+30 XP · test +30 XP</span></span></span>
+            <span class="l-m"><span class="tag">~10 daqiqa</span><span class="tag">Jadval</span><span class="tag xp">+30 XP · test +30 XP</span></span></span>
           <span class="chev">▾</span>
         </button>
         <div class="l-body">
           <div class="tabs" role="tablist"><button class="tab" role="tab">Diqqat<i class="seen"></i></button><button class="tab" role="tab">Asosiy qism<i class="seen"></i></button><button class="tab" role="tab">Xulosa<i class="seen"></i></button><button class="tab" role="tab">Topshiriq<i class="seen"></i></button></div>
-          <div class="panel"><div class="hook">Bitta yetishmagan hujjat yoki notoʻgʻri formatdagi nusxa arizani mazmuni oʻqilmasdan toʻxtatishi mumkin. Shuning uchun birinchi ish insho emas, hujjatlar xaritasi.</div></div>
+          <div class="panel"><div class="hook">Ariza vaqtida yuborildi, lekin attestatga apostil qoʻyilmagan edi. Bunday ariza mazmuni oʻqilmasdan qaytarilishi mumkin. <b>Bu darsda</b> yoʻriqnomadagi har hujjatni bitta jadvalga tushirasiz.</div></div>
           <div class="panel">
-<p>GKS yoʻriqnomasi hujjatlarni ikki guruhga ajratadi: <b>siz toʻldiradigan formalar</b> (ariza, shaxsiy bayonot, oʻquv rejasi, tavsiya xati, kelishuv, tibbiy anketa, maʼlumotlarga rozilik) va <b>rasmiy guvohnomalar</b> (fuqarolik, diplom yoki attestat, transkript). Formalar apostilsiz topshiriladi; guvohnomalar esa apostil yoki konsullik tasdigʻi bilan.</p>
+<div data-kvideo="l1"></div>
+<p>GKS hujjatlari ikki guruhga boʻlinadi:</p>
+<ol><li><b>Formalar</b>: ariza, shaxsiy bayonot, oʻquv rejasi, tavsiya xati, GKS kelishuvi, tibbiy anketa, maʼlumotlarga rozilik. Ularni siz toʻldirasiz, apostilsiz topshiriladi.</li>
+<li><b>Rasmiy guvohnomalar</b>: fuqarolik, diplom yoki attestat, transkript. Ular apostil yoki konsullik tasdigʻi bilan topshiriladi.</li></ol>
+<p>Hamma hujjatni bitta jadvalda yuriting: nomi, kim beradi, holati, muddati, nusxa soni. Jadval yoʻriqnomadagi roʻyxat bilan bandma-band mos boʻlsin.</p>
+<details class="mv-i"><summary>Batafsil va manbalar</summary><div><p>GKS yoʻriqnomasi hujjatlarni ikki guruhga ajratadi: <b>siz toʻldiradigan formalar</b> (ariza, shaxsiy bayonot, oʻquv rejasi, tavsiya xati, kelishuv, tibbiy anketa, maʼlumotlarga rozilik) va <b>rasmiy guvohnomalar</b> (fuqarolik, diplom yoki attestat, transkript). Formalar apostilsiz topshiriladi; guvohnomalar esa apostil yoki konsullik tasdigʻi bilan.</p>
 <h4><span class="trk">U</span> 2027 GKS-U roʻyxati</h4>
 <div class="tbl"><table><thead><tr><th>№</th><th>Hujjat</th><th>Izoh</th></tr></thead><tbody>
 <tr><td>1–7</td><td>Formalar: ariza (faqat ingliz tilida), shaxsiy bayonot, oʻquv rejasi, tavsiya xati, GKS kelishuvi, tibbiy anketa, maʼlumotlarga rozilik</td><td>Yoʻriqnoma ilovasidagi shablon</td></tr>
@@ -123,11 +151,11 @@
 </tbody></table></div>
 <h4><span class="trk">M</span> <span class="trk">D</span> 2026 GKS-G roʻyxati</h4>
 <p>Magistratura va doktorantura uchun 1–10-formalar hamma nomzodga majburiy: ariza, shaxsiy bayonot, oʻquv rejasi, bitta tavsiya xati, GKS kelishuvi, tibbiy anketa, maʼlumotlarga rozilik va boshqalar. Ularga fuqarolik, oilaviy aloqa, bakalavr (D uchun magistr ham) diplomi va transkripti qoʻshiladi. Aniq raqamlash va tartib har yili oʻzgarishi mumkin, shuning uchun jadvalni yoʻriqnomaning oʻzidan koʻchiring.</p>
-<div class="box info"><b>Bitta haqiqat manbai.</b> Hujjatlar roʻyxatini xotirada emas, jadvalda yuriting: hujjat nomi, kim beradi, holati, muddat, nechta nusxa. Jadval yoʻriqnomadagi roʻyxat bilan bandma-band mos kelishi kerak.</div>
-<div class="srcs">Manba: <a href="https://www.mofa.go.kr/ca-en/brd/m_5231/view.do?seq=761813" target="_blank" rel="noopener">2027 GKS-U eʼloni va yoʻriqnomasi (Koreya TIV sayti, 10.09.2026)</a>; <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a>. 31.10.2026 holatiga.</div>
+<div class="box info"><b>Hamma hujjat bitta jadvalda.</b> Jadvalda yozing: hujjat nomi, kim beradi, holati, muddat, nechta nusxa. Jadval yoʻriqnomadagi roʻyxat bilan bandma-band mos kelishi kerak.</div>
+<div class="srcs">Manba: <a href="https://www.mofa.go.kr/ca-en/brd/m_5231/view.do?seq=761813" target="_blank" rel="noopener">2027 GKS-U eʼloni va yoʻriqnomasi (Koreya TIV sayti, 10.09.2026)</a>; <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a>. 31.10.2026 holatiga.</div></div></details>
           </div>
-          <div class="panel"><div class="take"><img src="img/3d/scroll.webp" width="160" height="160" alt="" loading="lazy"><p>GKS toʻplami ikki qismdan iborat: oʻzingiz toʻldiradigan formalar (apostilsiz) va rasmiy guvohnomalar (apostil bilan). Roʻyxatni yoʻriqnomadan bandma-band jadvalga koʻchiring.</p></div></div>
-          <div class="panel"><div class="assign"><b>Qisqa test: toʻgʻri yoki notoʻgʻri?</b><div class="quiz" id="quiz"><div class="qz" data-a="n"><p>“GKS formalari (ariza, shaxsiy bayonot, oʻquv rejasi) ham apostil qilinadi.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Notoʻgʻri: yoʻriqnomaga koʻra toʻldiriladigan formalar apostil talab qilmaydi; rasmiy guvohnomalar talab qiladi.</div></div><div class="qz" data-a="t"><p>“2027 GKS-U dasturida ariza formasi faqat ingliz tilida toʻldiriladi.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Toʻgʻri: 1-forma inglizcha boʻlishi kerak.</div></div><div class="qz" data-a="n"><p>“Mukofot va sertifikatlardan xohlagancha qoʻshish mumkin.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Notoʻgʻri: 2027 GKS-U dasturida ixtiyoriy, beshtagacha.</div></div><div class="qz" data-a="n"><p>“Hujjatlar roʻyxati har yili bir xil boʻladi, eski yoʻriqnoma yetarli.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Notoʻgʻri: roʻyxat va raqamlash har sikl yangi yoʻriqnomadan olinadi.</div></div></div><div class="verdict" id="quizRes"></div><div style="margin-top:14px"><ul><li>Oʻz treking (U, M yoki D) yoʻriqnomasidagi hujjatlar roʻyxatini toʻliq koʻchiring.</li><li>Har hujjat yoniga: kim beradi, hozir bormi, qachongacha tayyor boʻladi.</li></ul></div>
+          <div class="panel"><div class="take"><img src="img/3d/scroll.webp" width="160" height="160" alt="" loading="lazy"><div class="mv-take"><b>Formalar</b> apostilsiz, <b>guvohnomalar</b> apostil bilan. Roʻyxatni yoʻriqnomadan bandma-band koʻchiring.</div></div></div>
+          <div class="panel"><div class="assign"><b>Qisqa test: toʻgʻri yoki notoʻgʻri?</b><div class="quiz" id="quiz"><div class="qz" data-a="n"><p>“GKS formalari (ariza, shaxsiy bayonot, oʻquv rejasi) ham apostil qilinadi.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Notoʻgʻri: yoʻriqnomaga koʻra toʻldiriladigan formalar apostil talab qilmaydi; rasmiy guvohnomalar talab qiladi.</div></div><div class="qz" data-a="t"><p>“2027 GKS-U dasturida ariza formasi faqat ingliz tilida toʻldiriladi.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Toʻgʻri: 1-forma inglizcha boʻlishi kerak.</div></div><div class="qz" data-a="n"><p>“Mukofot va sertifikatlardan xohlagancha qoʻshish mumkin.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Notoʻgʻri: 2027 GKS-U dasturida ixtiyoriy, beshtagacha.</div></div><div class="qz" data-a="n"><p>“Hujjatlar roʻyxati har yili bir xil boʻladi, eski yoʻriqnoma yetarli.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Notoʻgʻri: roʻyxat va raqamlash har sikl yangi yoʻriqnomadan olinadi.</div></div></div><div class="verdict" id="quizRes"></div><div style="margin-top:14px"><b>Topshiriq</b><ul><li>Oʻz trekingiz yoʻriqnomasidagi hujjatlar roʻyxatini jadvalga koʻchiring.</li><li>Har hujjat yoniga kim berishini, hozir bor-yoʻqligini va qachon tayyor boʻlishini yozing.</li></ul></div>
             <textarea data-save="a1" placeholder="1) Ariza formasi: oʻzim, ... 2) Attestat: maktab, ..."></textarea></div></div>
           <div class="l-foot"><span class="hint" data-hint></span><button class="btn btn-p" type="button" data-complete="l1">Darsni yakunlash · +30 XP</button></div>
         </div>
@@ -137,14 +165,22 @@
         <button class="l-head" type="button" aria-expanded="false">
           <span class="l-ic"><img src="img/3d/shield.webp" width="160" height="160" alt="" loading="lazy"><span class="ok">✓</span></span>
           <span><span class="l-n">Dars 1.2</span><span class="l-t" style="display:block">Apostil, tarjima va tasdiq</span>
-            <span class="l-m"><span class="tag">⏱ 35 daqiqa</span><span class="tag">🛠 Yoʻl xaritasi</span><span class="tag xp">+30 XP</span></span></span>
+            <span class="l-m"><span class="tag">~12 daqiqa</span><span class="tag">Yoʻl xaritasi</span><span class="tag xp">+30 XP</span></span></span>
           <span class="chev">▾</span>
         </button>
         <div class="l-body">
           <div class="tabs" role="tablist"><button class="tab" role="tab">Diqqat<i class="seen"></i></button><button class="tab" role="tab">Asosiy qism<i class="seen"></i></button><button class="tab" role="tab">Xulosa<i class="seen"></i></button><button class="tab" role="tab">Topshiriq<i class="seen"></i></button></div>
-          <div class="panel"><div class="hook">Notarial tasdiqlangan oddiy nusxa yetarli deb oʻylash jiddiy xatolardan biri. GKS yoʻriqnomasi oddiy va notarial nusxani qabul qilmaydi.</div></div>
+          <div class="panel"><div class="hook">Diplomning notarial nusxasi tayyor, lekin GKS yoʻriqnomasi oddiy va notarial nusxani qabul qilmaydi. Buni muddatga bir hafta qolganda bilsangiz, apostilga vaqt yetmasligi mumkin. <b>Bu darsda</b> har guvohnoma uchun tayyorlash zanjirini tuzasiz.</div></div>
           <div class="panel">
-<h4>Yoʻriqnoma nima deydi</h4>
+<div data-kvideo="l2"></div>
+<div class="tbl"><table><thead><tr><th>Qadam</th><th>Nima qilinadi</th><th>Xavf</th></tr></thead><tbody>
+<tr><td>1. Asl hujjat</td><td>Ism pasport bilan harfma-harf mosligini tekshiring</td><td>Transliteratsiya farqi</td></tr>
+<tr><td>2. Tarjima</td><td>Ingliz tiliga tasdiqlangan tarjima: fan nomi, baho shkalasi, daraja nomi</td><td>Fan va daraja nomi xato</td></tr>
+<tr><td>3. Apostil</td><td>my.gov.uz yoki Davlat xizmatlari markazi</td><td>Kech boshlash</td></tr>
+<tr><td>4. Nusxa</td><td>Nechta asl va nusxa kerakligini yoʻriqnomadan aniqlang</td><td>Asl oʻrniga nusxa yuborish</td></tr>
+</tbody></table></div>
+<p>Apostilning oʻzi tez, undan oldingi qadamlar haftalab choʻzilishi mumkin. <b>Ariza oynasidan kamida 2 oy oldin</b> boshlang.</p>
+<details class="mv-i"><summary>Batafsil va manbalar</summary><div><h4>Yoʻriqnoma nima deydi</h4>
 <ul><li>Rasmiy guvohnomalar <b>apostil</b> yoki Koreya elchixonasining <b>konsullik tasdigʻi</b> bilan topshiriladi. Oʻzbekiston Apostil konvensiyasi aʼzosi, shuning uchun odatda apostil ishlatiladi.</li>
 <li>Apostil qoʻyilgan hujjatning oddiy nusxasi yoki notarial nusxasi <b>qabul qilinmaydi</b>.</li>
 <li>Ingliz yoki koreys tilida boʻlmagan hujjatga <b>tasdiqlangan tarjima</b> qoʻshiladi va asl yoki tarjimaga apostil (konsullik tasdigʻi) qoʻyiladi.</li>
@@ -160,10 +196,10 @@
 <tr><td>4. Nusxa</td><td>Nechta asl va nusxa kerakligini yoʻriqnomadan aniqlang</td><td>Asl oʻrniga nusxa yuborish</td></tr>
 </tbody></table></div>
 <div class="box warn"><b>Vaqtni teskari hisoblang.</b> Apostilning oʻzi tez, lekin undan oldingi qadamlar (universitetdan transkript olish, tarjima, xatoni tuzatish) haftalab choʻziladi. Ariza oynasidan kamida 2 oy oldin boshlang.</div>
-<div class="srcs">Manba: <a href="https://www.mofa.go.kr/ca-en/brd/m_5231/view.do?seq=761813" target="_blank" rel="noopener">2027 GKS-U eʼloni va yoʻriqnomasi (Koreya TIV sayti, 10.09.2026)</a>; <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a>; <a href="https://gov.uz/oz/advice/72/document/2620" target="_blank" rel="noopener">gov.uz: rasmiy hujjatlarga apostil qoʻyish</a> (31.10.2026 da tekshirildi). Yigʻim miqdori va muddat oʻzgarishi mumkin.</div>
+<div class="srcs">Manba: <a href="https://www.mofa.go.kr/ca-en/brd/m_5231/view.do?seq=761813" target="_blank" rel="noopener">2027 GKS-U eʼloni va yoʻriqnomasi (Koreya TIV sayti, 10.09.2026)</a>; <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a>; <a href="https://gov.uz/oz/advice/72/document/2620" target="_blank" rel="noopener">gov.uz: rasmiy hujjatlarga apostil qoʻyish</a> (31.10.2026 da tekshirildi). Yigʻim miqdori va muddat oʻzgarishi mumkin.</div></div></details>
           </div>
-          <div class="panel"><div class="take"><img src="img/3d/shield.webp" width="160" height="160" alt="" loading="lazy"><p>Guvohnomalar apostil yoki konsullik tasdigʻi bilan; oddiy va notarial nusxa oʻtmaydi. Tarjimani oʻzingiz tekshiring va legallashtirishni ariza oynasidan kamida 2 oy oldin boshlang.</p></div></div>
-          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>Har rasmiy hujjat uchun zanjir yozing: asl → tarjima → apostil → nusxa soni.</li><li>Har qadamga sana qoʻying va ism transliteratsiyasi pasport bilan mosligini tekshiring.</li></ul>
+          <div class="panel"><div class="take"><img src="img/3d/shield.webp" width="160" height="160" alt="" loading="lazy"><div class="mv-take">Har guvohnoma: asl → tarjima → <b>apostil</b>. Oddiy va notarial nusxa oʻtmaydi.</div></div></div>
+          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>Har rasmiy hujjat uchun zanjir yozing: asl → tarjima → apostil → nusxa soni.</li><li>Har qadamga sana qoʻying.</li></ul>
             <textarea data-save="a2" placeholder="Attestat: asl bor → tarjima 10-noyabrgacha → apostil 20-noyabrgacha → 1 asl ..."></textarea></div></div>
           <div class="l-foot"><span class="hint" data-hint></span><button class="btn btn-p" type="button" data-complete="l2">Darsni yakunlash · +30 XP</button></div>
         </div>
@@ -173,14 +209,21 @@
         <button class="l-head" type="button" aria-expanded="false">
           <span class="l-ic"><img src="img/3d/memo.webp" width="160" height="160" alt="" loading="lazy"><span class="ok">✓</span></span>
           <span><span class="l-n">Dars 1.3</span><span class="l-t" style="display:block">Tavsiya xatlari: umumiy talablar va GKS formasi</span>
-            <span class="l-m"><span class="tag">⏱ 30 daqiqa</span><span class="tag">🛠 Yutuqlar varaqasi (Brag Sheet)</span><span class="tag xp">+30 XP</span></span></span>
+            <span class="l-m"><span class="tag">~12 daqiqa</span><span class="tag">Yutuqlar varaqasi</span><span class="tag xp">+30 XP</span></span></span>
           <span class="chev">▾</span>
         </button>
         <div class="l-body">
           <div class="tabs" role="tablist"><button class="tab" role="tab">Diqqat<i class="seen"></i></button><button class="tab" role="tab">Asosiy qism<i class="seen"></i></button><button class="tab" role="tab">Xulosa<i class="seen"></i></button><button class="tab" role="tab">Topshiriq<i class="seen"></i></button></div>
-          <div class="panel"><div class="hook">GKS dasturida tavsiya xati bitta. Ikkinchi imkoniyat yoʻq: kim yozishi xat matnidan ham muhimroq boʻlishi mumkin.</div></div>
+          <div class="panel"><div class="hook">GKS dasturida tavsiya xati bitta. Uni sizni kam taniydigan dekan yozsa, xat umumiy chiqadi va komissiyaga sizning ishingiz koʻrinmaydi. <b>Bu darsda</b> tavsiya beruvchini tanlab, unga yutuqlar varaqasini (<i lang="en">brag sheet</i>) tayyorlaysiz.</div></div>
           <div class="panel">
-<h4>Yoʻriqnomada</h4>
+<div data-kvideo="l3"></div>
+<p>Tavsiya beruvchini toʻrt savol bilan tekshiring:</p>
+<ol><li><b>Yaqinlik</b>: sizni qancha vaqt va qaysi ishda kuzatgan?</li>
+<li><b>Aniq dalil</b>: sizning bitta aniq ishingizni misol qila oladimi?</li>
+<li><b>Tegishlilik</b>: uning fani sizning yoʻnalishingizga yaqinmi?</li>
+<li><b>Ishonchlilik</b>: forma va muddatga rioya qila oladimi?</li></ol>
+<p>Ariza oynasidan <b>6–8 hafta oldin</b> soʻrashni boshlang. Rozilik olgach, varaqa, forma va muddatni bitta xatda yuboring.</p>
+<details class="mv-i"><summary>Batafsil va manbalar</summary><div><h4>Yoʻriqnomada</h4>
 <ul><li><span class="trk">U</span> 2027 GKS-U: <b>bitta</b> tavsiya xati, ariza muddatidan oldingi bir yil ichida berilgan; akademik qobiliyatni baholay oladigan shaxsdan (direktor, oʻqituvchi).</li>
 <li><span class="trk">M</span> <span class="trk">D</span> 2026 GKS-G: <b>bitta</b> tavsiya xati (forma boʻyicha). Elchixona trekida skaner nusxasi yuklanadi, asl nusxa ikkinchi bosqichda topshiriladi. Universitet trekida xat sanasi ariza muddatidan oldingi bir yil ichida boʻlishi kerak. Tavsiya beruvchi professor, kafedra mudiri yoki boshqa tegishli shaxs (afzal, oʻz universitetingizdan).</li></ul>
 <h4>Kimni tanlash</h4>
@@ -205,10 +248,10 @@
 <li>Rozilik olgach, varaqani, formani va muddatni bitta xatda yuboring.</li>
 <li>Muddatdan 10 kun oldin muloyim eslatma.</li>
 <li>Natijadan qatʼi nazar, rahmat xati.</li></ol>
-<div class="box info">Varaqada faqat fakt. Tayyor matn, baholovchi sifatlar yoki "mendan eng yaxshi oʻquvchi" kabi daʼvolarni bermang: baho tavsiya beruvchining oʻzidan chiqishi kerak.</div>
+<div class="box info">Varaqada faqat fakt. Tayyor matn, baholovchi sifatlar yoki "mendan eng yaxshi oʻquvchi" kabi daʼvolarni bermang: baho tavsiya beruvchining oʻzidan chiqishi kerak.</div></div></details>
           </div>
-          <div class="panel"><div class="take"><img src="img/3d/memo.webp" width="160" height="160" alt="" loading="lazy"><p>GKS dasturida bitta tavsiya xati; sanasi muddatdan oldingi bir yil ichida. Tavsiya beruvchini lavozim emas, yaqinlik va aniq dalil boʻyicha tanlang.</p></div></div>
-          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>3 ta nomzod tavsiya beruvchini 4 mezon boʻyicha (0–3) ballang va bittasini tanlang.</li><li>Tanlangan tavsiya beruvchi uchun 1 sahifalik yutuqlar varaqasini yozing.</li></ul>
+          <div class="panel"><div class="take"><img src="img/3d/memo.webp" width="160" height="160" alt="" loading="lazy"><div class="mv-take">Tavsiya beruvchini lavozimiga qarab tanlamang. Sizni yaqindan biladigan va <b>aniq misol</b> keltira oladigan odamni tanlang.</div></div></div>
+          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>3 ta nomzodni toʻrt savol boʻyicha 0–3 ball bilan baholang.</li><li>Eng yuqori ball olganiga 1 sahifalik yutuqlar varaqasini yozing.</li></ul>
             <textarea data-save="a3" placeholder="Tanlov: ... Varaqa: men ..., birga: ..., yutuqlar: 1) ... 2) ..."></textarea></div></div>
           <div class="l-foot"><span class="hint" data-hint></span><button class="btn btn-p" type="button" data-complete="l3">Darsni yakunlash · +30 XP</button></div>
         </div>
@@ -218,14 +261,21 @@
         <button class="l-head" type="button" aria-expanded="false">
           <span class="l-ic"><img src="img/3d/books.webp" width="160" height="160" alt="" loading="lazy"><span class="ok">✓</span></span>
           <span><span class="l-n">Dars 1.4</span><span class="l-t" style="display:block">Til strategiyasi: TOPIK va ingliz tili</span>
-            <span class="l-m"><span class="tag">⏱ 30 daqiqa</span><span class="tag">🗺 Til rejasi</span><span class="tag xp">+30 XP</span></span></span>
+            <span class="l-m"><span class="tag">~10 daqiqa</span><span class="tag">Til rejasi</span><span class="tag xp">+30 XP</span></span></span>
           <span class="chev">▾</span>
         </button>
         <div class="l-body">
           <div class="tabs" role="tablist"><button class="tab" role="tab">Diqqat<i class="seen"></i></button><button class="tab" role="tab">Asosiy qism<i class="seen"></i></button><button class="tab" role="tab">Xulosa<i class="seen"></i></button><button class="tab" role="tab">Topshiriq<i class="seen"></i></button></div>
-          <div class="panel"><div class="hook">Koreys tilini bilmaslik GKS ga toʻsiq emas: stipendiya bir yillik til kursini oʻz ichiga oladi. Lekin TOPIK ballga va oʻqish rejasiga bevosita taʼsir qiladi.</div></div>
+          <div class="panel"><div class="hook">Koreys tilini bilmasangiz ham GKS ga topshira olasiz: stipendiyaga bir yillik til kursi kiradi. TOPIK esa ball qoʻshadi va til yilini qisqartirishi mumkin. <b>Bu darsda</b> qaysi tilga kuch berishni hal qilasiz.</div></div>
           <div class="panel">
-<h4>TOPIK nima beradi</h4>
+<div data-kvideo="l4"></div>
+<div class="tbl"><table><thead><tr><th>Holatingiz</th><th>Sizga</th></tr></thead><tbody>
+<tr><td>Ariza oynasigacha 6 oydan koʻp vaqt bor</td><td>TOPIK 3 ni nishon qiling</td></tr>
+<tr><td>STEM, ingliz tilidagi dastur, ingliz tili kuchli</td><td>IELTS yoki TOEFL ni mustahkamlang, koreys tilini til yilida</td></tr>
+<tr><td>Ikkalasi ham yoʻq, vaqt kam</td><td>Bitta tilni tanlang</td></tr>
+</tbody></table></div>
+<p>Ariza kuni sertifikat <b>amal qilishini</b> tekshiring.</p>
+<details class="mv-i"><summary>Batafsil va manbalar</summary><div><h4>TOPIK nima beradi</h4>
 <ul><li><span class="trk">U</span> 2027 GKS-U: TOPIK 3-daraja umumiy ballga 3 foiz, 4-daraja 4 foiz, 5 va undan yuqori 5 foiz qoʻshimcha ball beradi.</li>
 <li><span class="trk">M</span> <span class="trk">D</span> 2026 GKS-G: TOPIK 3 va undan yuqori qoʻshimcha ball beradi; foiz va jadvalni oʻz siklingiz yoʻriqnomasidan oʻqing (2026 matnida izoh va jadval bir-biriga toʻliq mos emas).</li>
 <li>TOPIK 5 yoki 6 boʻlsa, til kursidan ozod boʻlib, darhol daraja dasturiga kirasiz. Til kursining birinchi 6 oyida 5–6 darajani olsa, qolgan 6 oydan ozod qilinadi.</li></ul>
@@ -238,10 +288,10 @@
 <tr><td>Ikkalasi ham yoʻq, vaqt kam</td><td>Bitta tilni tanlang; ikkala tilga yarimta kuch bermang</td></tr>
 </tbody></table></div>
 <div class="box info">Sertifikatlarning amal qilish muddati bor. Ariza kunida sertifikat amalda boʻlishini tekshiring; TOPIK imtihon sanalari <a href="https://www.topik.go.kr" target="_blank" rel="noopener">TOPIK rasmiy sayti</a> da eʼlon qilinadi.</div>
-<div class="srcs">Manba: <a href="https://www.mofa.go.kr/ca-en/brd/m_5231/view.do?seq=761813" target="_blank" rel="noopener">2027 GKS-U eʼloni va yoʻriqnomasi (Koreya TIV sayti, 10.09.2026)</a>; <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a>. 31.10.2026 holatiga.</div>
+<div class="srcs">Manba: <a href="https://www.mofa.go.kr/ca-en/brd/m_5231/view.do?seq=761813" target="_blank" rel="noopener">2027 GKS-U eʼloni va yoʻriqnomasi (Koreya TIV sayti, 10.09.2026)</a>; <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a>. 31.10.2026 holatiga.</div></div></details>
           </div>
-          <div class="panel"><div class="take"><img src="img/3d/books.webp" width="160" height="160" alt="" loading="lazy"><p>TOPIK ixtiyoriy, lekin ball va til yiliga taʼsir qiladi. Bitta tilni tanlab, unga sana qoʻying.</p></div></div>
-          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>Joriy koreys va ingliz tili darajangizni yozing.</li><li>Maqsad sertifikat, imtihon sanasi va oylik rejani tuzing.</li></ul>
+          <div class="panel"><div class="take"><img src="img/3d/books.webp" width="160" height="160" alt="" loading="lazy"><div class="mv-take">Bitta tilni tanlang va unga <b>imtihon sanasini</b> qoʻying.</div></div></div>
+          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>Joriy koreys va ingliz tili darajangizni yozing.</li><li>Maqsad sertifikat va imtihon sanasini belgilang.</li></ul>
             <textarea data-save="a4" placeholder="Hozir: TOPIK yoʻq, IELTS 6.0. Maqsad: ... Imtihon: ... Reja: ..."></textarea></div></div>
           <div class="l-foot"><span class="hint" data-hint></span><button class="btn btn-p" type="button" data-complete="l4">Darsni yakunlash · +30 XP</button></div>
         </div>
@@ -280,6 +330,7 @@
   </section>
 
   <section id="artefakt">
+    <div data-kvideo="res"></div>
     <h2 id="artTitle">Hujjatlar nazorat jadvali</h2>
     <p class="sub">Darslardagi javoblar va vositadan avtomatik yigʻiladi. PDF uchun “Chop etish” → “PDF sifatida saqlash”.</p>
     <div class="artifact">
@@ -309,23 +360,30 @@
     <h2>Modul pasporti</h2>
     <div class="pass">
       <div><b>Darslar</b>4 ta</div>
-      <div><b>Vaqt</b>~2–3 hafta (haftasiga 4–6 soat)</div>
+      <div><b>Vaqt</b>~1–2 hafta (haftasiga 4–6 soat)</div>
       <div><b>Natija</b>Hujjatlar nazorat jadvali</div>
     </div>
     <p class="srcs">Faktlar: <a href="https://www.mofa.go.kr/ca-en/brd/m_5231/view.do?seq=761813" target="_blank" rel="noopener">2027 GKS-U eʼloni va yoʻriqnomasi (Koreya TIV sayti, 10.09.2026)</a>; <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a>; <a href="https://www.studyinkorea.go.kr" target="_blank" rel="noopener">Study in Korea (NIIED rasmiy portali)</a>. Faktlar 31.10.2026 holatiga; har sikl yangi yoʻriqnoma bilan qayta tekshiring. Koreyscha va inglizcha matn farq qilsa, koreyscha versiya ustun.</p>
   </section>
+  <section id="keyingi"><div class="mv-next"><h2>Keyingi qadam</h2>
+<div class="mv-k"><b>Sizda tayyor:</b> hujjatlar nazorat jadvali. Bu jadval M2 da universitet tanlovini tekshirishda kerak boʻladi.</div>
+<p>M2 da 3 ta universitetni tanlab, har biriga moslik dalilini yozasiz. Universitet tanlovi tavsiya beruvchi va til rejangizga ham taʼsir qiladi.</p>
+<ul class="mv-lock"><li>2.1 GKS universitetlari tizimi</li><li>2.2 Saralangan roʻyxat</li><li>2.3 Ilmiy moslik</li><li>2.4 Koʻp uchraydigan xatolar</li></ul>
+<div class="mv-row"><a class="btn btn-p" href="gks-lab-o.html?m=m2">M2 ga oʻtish →</a></div>
+<p class="mv-small">M1 va M2 bitta bosqichda: “1 ta bosqich” tarifida ikkalasi ham ochiq.</p></div></section>
 </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <a class="btn btn-g" href="gks-lab.html">← GKS dasturi</a>
-    <a class="btn btn-p" href="gks-lab-m2.html">Keyingi: M2 Universitet va dastur tanlash →</a>
+    <a class="btn btn-g" href="gks-lab-m0.html">← M0</a>
+    <a class="btn btn-p" href="gks-lab-o.html?m=m2">M2 →</a>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status"><img id="toastImg" src="img/3d/bulb.webp" width="160" height="160" alt=""><span id="toastT"></span></div>
 <script src="js/sfx.js"></script>
+<script src="js/module-video.js" defer></script>
 <script>
 (function () {
   var KEY = "kompas_gks_m1_v1", MOD = "1", LXP = 30, NL = 4, FINXP = 40;
