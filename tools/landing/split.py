@@ -109,7 +109,11 @@ def phase_tabs(sec):
                f'<small>{p.group(1)}</small><b>{p.group(2)}</b><span>{p.group(3)}</span></button>')
         sec = sec.replace(p.group(0), btn, 1)
     sec = re.sub(r'<div class="phases([^"]*)">', r'<div class="phases\1 kl-ph" role="group" aria-label="Bosqichlar">', sec, count=1)
-    hint = '<p class="kl-ph-hint">Bosqichni tanlang: uning modullari pastda chiqadi. Modulni bossangiz, darslar roʻyxati ochiladi; har dars izohi modul sahifasida.</p>'
+    # GKS (2026-11-29): kartalar bosqich emas, trek ("bosqich" faqat toʻlov fazasi maʼnosida)
+    if any(text(p.group(1)).upper().startswith("TREK") for p in phs):
+        hint = '<p class="kl-ph-hint">Umumiy oʻzak yoki trekingizni tanlang: modullari pastda chiqadi. Modulni bossangiz, darslar roʻyxati ochiladi.</p>'
+    else:
+        hint = '<p class="kl-ph-hint">Bosqichni tanlang: uning modullari pastda chiqadi. Modulni bossangiz, darslar roʻyxati ochiladi; har dars izohi modul sahifasida.</p>'
     sec = re.sub(r'(<div class="phases[^"]* kl-ph"[^>]*>.*?</div>)', lambda m: m.group(1) + "\n    " + hint, sec, count=1, flags=re.S)
     # Modullar konteyneriga id (aria-controls uchun): birinchi .mods yoki trk-h oldidan
     sec = re.sub(r'(<p class="kl-ph-hint">.*?</p>\s*)', r'\1<div id="kl-ph-mods" class="kl-ph-body">', sec, count=1, flags=re.S)
@@ -159,7 +163,8 @@ def modules(dastur):
 HUMOR = {
     "hub": "Birinchi qism bepul. Yoqmasa, yopib ketaverasiz, xafa boʻlmaymiz 🙂",
     "dastur": "Qulfli modullarni koʻrib xafa boʻlmang: kaliti narxlar sahifasida 🔑",
-    "narxlar": "Hamyoningizni hozircha yopib qoʻying: birinchi qism bepul 👛",
+    # Narxlar sahifasida hazil yoʻq (2026-11-29, kompas-kayfiyat: toʻlov mavzusida hazil ishlatilmaydi)
+    "narxlar": "",
     "savollar": "Savolingiz shu yerda yoʻqmi? Telegramga yozing. Admin bir kun jim qolsa, tirikmikan deb yana bir yozing 🌚",
 }
 
@@ -436,7 +441,7 @@ def split(root, f, src):
 
     # ── 4. Narxlar ──
     h2, sub, sec = strip_head(B["narx"])
-    main = page_head([("index.html", "Kompas Lab"), (stem + ".html", esc(lab_name)), (None, "Narxlar")], h2 or "Narxlar", sub, "money") + f'\n<p class="km-note km-fun">{HUMOR["narxlar"]}</p>\n' + sec
+    main = page_head([("index.html", "Kompas Lab"), (stem + ".html", esc(lab_name)), (None, "Narxlar")], h2 or "Narxlar", sub, "money") + (f'\n<p class="km-note km-fun">{HUMOR["narxlar"]}</p>\n' if HUMOR["narxlar"] else "\n") + sec
     made.append(emit(stem + "-narxlar.html", "narxlar", f"Narxlar · {lab_name} | Kompas Lab", f"{lab_name} narxlari: oylik va 6 oylik obuna. M0 bepul.", main, own=("narx",)))
 
     # ── 5. Savollar ──

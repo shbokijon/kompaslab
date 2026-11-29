@@ -34,12 +34,12 @@ PROBLEMS = {
     ("money", "Pul qayerdan kelishi chalkash", "Stipendiya va grant shartlari bir-biriga oʻxshamaydi.", "Rasmiy taqqoslash", "Moliyalashtirish yoʻllarini rasmiy manbadan solishtirasiz."),
   ]),
 "gks-lab": dict(
-  h1=h("GKS yoʻriqnomasi uzun.", "Bitta xato hujjat arizani toʻxtatishi mumkin."),
-  lead="Avval toʻlovsiz muvofiqligingizni tekshirasiz. Keyin trek tanlab, hujjatlarni oʻzingiz tayyorlaysiz.",
+  h1=h("GKS yoʻriqnomasi uzun.", "Bitta xato hujjat butun arizani toʻxtatadi."),
+  lead="Bepul M0 da shartlarga mos kelishingizni va trekingizni aniqlaysiz. Keyin hujjatlarni oʻzingiz tayyorlaysiz, biz har qadamni rasmiy yoʻriqnoma bilan koʻrsatamiz.",
   probs=[
-    ("✅", "Mos kelasizmi, nomaʼlum", "Yosh va baho shartlari har trekda boshqacha.", "Bepul tekshiruv", "Muvofiqlikni birinchi qismda, toʻlovdan oldin rasmiy yoʻriqnoma boʻyicha tekshirasiz."),
-    ("compass", "Qaysi trek sizniki", "Har trekning oʻz talabi bor.", "Bitta trek", "Holatingizga mos trekni tanlab, faqat oʻsha talablar bilan ishlaysiz."),
-    ("scroll", "Hujjat va tasdiq xatosi", "Apostil yoki tarjimadagi kichik xato arizani qaytarishi mumkin.", "Bitta jadval", "Hamma hujjat holati va muddati bilan bitta jadvalda turadi."),
+    ("📋", "Shartlarga mos kelasizmi?", "Yosh va baho shartlari har trekda boshqacha.", "Bepul tekshiruv", "Shartlarni bepul M0 da, toʻlovdan oldin rasmiy yoʻriqnoma boʻyicha tekshirasiz. Bitta shart mos kelmasa, toʻlov tugmasi chiqmaydi."),
+    ("compass", "Qaysi trek sizniki?", "Bakalavr, Magistratura va PhD trekining talabi har xil.", "Bitta trek", "Darajangizga mos trekni tanlab, faqat oʻsha talablar bilan ishlaysiz."),
+    ("scroll", "Hujjat va tasdiq xatosi", "Apostil yoki tarjimadagi kichik xato arizani qaytaradi.", "Bitta jadval", "Sizning har hujjatingiz holati va muddati bilan bitta jadvalda turadi."),
     ("🎤", "Intervyudan qoʻrqasiz", "Komissiya nima soʻrashini bilmaysiz.", "Mashq", "Oʻz bayonotingiz va oʻquv rejangiz asosida intervyu mashq qilasiz."),
   ]),
 "usa-lab": dict(

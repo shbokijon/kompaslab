@@ -47,6 +47,28 @@
   body{background:#fff;} .artifact{border:none;padding:0;} .paper{border:none;padding:0;font-size:11pt;}
 }
 
+/* GKS v2 (2026-11-28): qisqa dars, ⓘ, video joyi, keyingi qadam */
+.mv-i{margin-top:12px;border:1px solid var(--border);border-radius:12px;background:var(--bg);font-size:14px}
+.mv-i>summary{cursor:pointer;list-style:none;padding:9px 12px;font-weight:700;color:var(--muted)}
+.mv-i>summary::-webkit-details-marker{display:none}
+.mv-i>summary::before{content:"\24D8";display:inline-block;margin-right:7px;color:var(--accent);font-weight:800}
+.mv-i[open]>summary{border-bottom:1px solid var(--border)}
+.mv-i>div{padding:10px 12px}
+.mv-i .box,.mv-i .tbl{margin:8px 0}
+.mv-take{font-size:16.5px;line-height:1.5}
+.mv-take ul,.mv-i ul{margin:6px 0 0;padding-left:20px}
+.mv-next{background:var(--surface);border:2px solid var(--accent);border-radius:20px;padding:20px 22px}
+.mv-next h2{margin-top:0}
+.mv-next .mv-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.mv-next .mv-k{background:var(--accent-lit);border-radius:14px;padding:12px 14px;margin:10px 0;font-size:15.5px}
+.mv-next ul.mv-lock{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.mv-next ul.mv-lock li{font-size:14.5px;color:var(--muted)}
+.mv-small{font-size:12.5px;color:var(--muted)}
+.mv-next details.mv-trk{border:1px solid var(--border);border-radius:14px;padding:10px 14px;margin:8px 0;background:var(--bg)}
+.mv-next details.mv-trk>summary{cursor:pointer;font-weight:700}
+.mv-next details.mv-mine{border:2px solid var(--accent)}
+[data-kvideo]:empty{display:none}
+
 .path.pn{--pn:7;}
 </style>
 </head>
@@ -63,16 +85,16 @@
   <div class="xp-bar"><i id="xpBar"></i></div>
 </header>
 
-<main>
+<main data-kv-lab="gks-lab" data-kv-mod="2">
 <div class="wrap">
 
   <div class="hero">
     <div class="hero-g">
       <div>
         <div class="crumb"><a href="index.html">Kompas Lab</a> · <a href="gks-lab.html">GKS dasturi</a> · Modul 2</div>
-        <span class="badge" style="background:var(--accent-lit);color:var(--accent)">Faza I · Umumiy oʻzak</span>
+        <span class="badge" style="background:var(--accent-lit);color:var(--accent)">I bosqich · Umumiy oʻzak</span>
         <h1>Universitet va dastur tanlash</h1>
-        <p class="lead">GKS dasturida universitet tanlovi qoidalar bilan cheklangan: qaysi yoʻl, nechta universitet, qaysi turdan. Bu modulda shu qoidalar ichida oʻzingizga mos 3 ta tanlovni dalil bilan asoslaysiz. Uch trek uchun umumiy; M3 dan boshlab oʻz trekingizga oʻtasiz.</p>
+        <p class="lead">Sizning universitet tanlovingiz GKS qoidalari bilan cheklangan: qaysi yoʻl, nechta universitet, qaysi turdan. Bu modulda shu qoidalar ichida 3 ta tanlov qilib, har birini dalil bilan asoslaysiz. Uch trek uchun umumiy; M3 dan boshlab oʻz trekingizga oʻtasiz.</p>
         <div class="facts"><span class="fact"><b>4</b> dars</span><span class="fact">~<b>2–3</b> hafta</span><span class="fact">Treklar: <b>U · M · D</b></span><span class="fact"><b>250</b> XP</span></div>
       </div>
       <img class="hero-art float" src="img/3d/telescope.webp" width="160" height="160" alt="" loading="lazy">
@@ -82,7 +104,7 @@
   <nav class="map" aria-label="Modul xaritasi">
     <div class="map-h"><b>Sizning yoʻlingiz</b><span id="mapN">0 / 7 qadam</span></div>
     <div class="path pn">
-      <a class="node" href="#l1" data-node="l1"><span class="dot">2.1</span>Tizim</a><a class="node" href="#l2" data-node="l2"><span class="dot">2.2</span>Roʻyxat</a><a class="node" href="#l3" data-node="l3"><span class="dot">2.3</span>Moslik</a><a class="node" href="#l4" data-node="l4"><span class="dot">2.4</span>Filtr</a><a class="node" href="#tanlov" data-node="tool"><span class="dot">🛠</span>Tanlov</a><a class="node" href="#check" data-node="ck"><span class="dot">✅</span>Nazorat</a><a class="node" href="#artefakt" data-node="fin"><span class="dot">✓</span>Tanlov</a>
+      <a class="node" href="#l1" data-node="l1"><span class="dot">2.1</span>Tizim</a><a class="node" href="#l2" data-node="l2"><span class="dot">2.2</span>Roʻyxat</a><a class="node" href="#l3" data-node="l3"><span class="dot">2.3</span>Moslik</a><a class="node" href="#l4" data-node="l4"><span class="dot">2.4</span>Xatolar</a><a class="node" href="#tanlov" data-node="tool"><span class="dot">🛠</span>Tanlov</a><a class="node" href="#check" data-node="ck"><span class="dot">✅</span>Nazorat</a><a class="node" href="#artefakt" data-node="fin"><span class="dot">✓</span>Tanlov</a>
     </div>
   </nav>
 
@@ -96,8 +118,10 @@
 
   <section id="darslar">
     <h2>Darslar</h2>
-    <p class="sub">Har dars toʻrt qismdan iborat: Diqqat, Asosiy qism, Xulosa va Topshiriq. <span class="trk">U</span> bakalavriat, <span class="trk">M</span> magistratura, <span class="trk">D</span> doktorantura uchun alohida qismlar belgilangan. Javoblaringiz hisobingizda saqlanadi, Kompas Lab jamoasi ularni koʻra oladi.</p>
-    
+    <p class="sub">Har dars toʻrt qismdan iborat: Diqqat, Asosiy qism, Xulosa va Topshiriq. <span class="trk">U</span> Bakalavr, <span class="trk">M</span> Magistratura, <span class="trk">D</span> PhD treki uchun alohida qismlar belgilangan. Javoblaringiz hisobingizda saqlanadi, Kompas Lab jamoasi ularni koʻra oladi.</p>
+    <details class="mv-i"><summary>Bu modul nima qilmaydi</summary><div><ul><li>Hujjatlaringizni siz uchun toʻldirmaydi va tekshirmaydi.</li>
+<li>Tavsiya xatini yozib bermaydi.</li>
+<li>Yoʻriqnomaning oʻrnini bosmaydi. Faktlar 31.10.2026 holatiga; topshirishdan oldin oʻz siklingiz yoʻriqnomasini oʻqing.</li></ul></div></details>
     <div class="lessons">
 
       <!-- 2.1 -->
@@ -105,14 +129,21 @@
         <button class="l-head" type="button" aria-expanded="false">
           <span class="l-ic"><img src="img/3d/compass.webp" width="160" height="160" alt="" loading="lazy"><span class="ok">✓</span></span>
           <span><span class="l-n">Dars 2.1</span><span class="l-t" style="display:block">GKS universitetlari tizimi</span>
-            <span class="l-m"><span class="tag">⏱ 35 daqiqa</span><span class="tag">🎯 Qisqa test</span><span class="tag xp">+30 XP · test +30 XP</span></span></span>
+            <span class="l-m"><span class="tag">~10 daqiqa</span><span class="tag">Yoʻl tanlovi</span><span class="tag xp">+30 XP · test +30 XP</span></span></span>
           <span class="chev">▾</span>
         </button>
         <div class="l-body">
           <div class="tabs" role="tablist"><button class="tab" role="tab">Diqqat<i class="seen"></i></button><button class="tab" role="tab">Asosiy qism<i class="seen"></i></button><button class="tab" role="tab">Xulosa<i class="seen"></i></button><button class="tab" role="tab">Topshiriq<i class="seen"></i></button></div>
-          <div class="panel"><div class="hook">Ikki ariza yoʻli turlicha ishlaydi: elchixona trekida avval Oʻzbekistondagi boshqa nomzodlar qatorida baholanasiz, universitet trekida esa bitta universitetning barcha nomzodlari bilan. Yoʻlni tanlash keyingi barcha qarorlarni belgilaydi.</div></div>
+          <div class="panel"><div class="hook">Nomzod 3 ta universitet tanladi, lekin uchalasi ham A turidan edi. Elchixona yoʻlida kamida bittasi B turidan boʻlishi kerak, shuning uchun bunday tanlov qoidaga mos kelmaydi. <b>Bu darsda</b> ikki ariza yoʻli va A/B turlarini oʻrganasiz.</div></div>
           <div class="panel">
-<h4>Bosqichlar</h4>
+<div data-kvideo="l1"></div>
+<div class="tbl"><table><thead><tr><th></th><th>Elchixona yoʻli</th><th>Universitet yoʻli</th></tr></thead><tbody>
+<tr><td>Birinchi baholovchi</td><td>Koreya elchixonasi</td><td>Universitet</td></tr>
+<tr><td>Universitetlar</td><td>3 tagacha, kamida bittasi B turidan</td><td>Bitta universitet, bitta yoʻnalish</td></tr>
+<tr><td>Kimga qulay</td><td>Universitet tanlovi hali ochiq boʻlsa</td><td>Universitet (M va D trekida professor ham) aniq boʻlsa</td></tr>
+</tbody></table></div>
+<p>B turiga asosan poytaxt hududidan tashqaridagi universitetlar kiradi. Tanlovni fakultet va dastur mazmuniga qarab qiling. Tur roʻyxatini <b>har yili</b> yangi yoʻriqnoma ilovasidan oling.</p>
+<details class="mv-i"><summary>Batafsil va manbalar</summary><div><h4>Bosqichlar</h4>
 <div class="tbl"><table><thead><tr><th></th><th>Elchixona treki</th><th>Universitet treki</th></tr></thead><tbody>
 <tr><td>1-bosqich</td><td>Koreya elchixonasi</td><td>Universitet</td></tr>
 <tr><td>2-bosqich</td><td>NIIED</td><td>NIIED (yakuniy eʼlon)</td></tr>
@@ -134,10 +165,10 @@
 <h4>A va B nimani bildiradi</h4>
 <p>Turlar yoʻriqnoma ilovasidagi roʻyxat bilan belgilanadi; B turi asosan poytaxt hududidan tashqaridagi universitetlarni oʻz ichiga oladi. Bu "kuchli" va "kuchsiz" degani emas: koʻplab B turdagi universitetlar sizning sohangizda kuchli laboratoriyaga ega boʻlishi mumkin. Tanlovni nomga emas, fakultet va dasturga qarab qiling.</p>
 <div class="box warn"><b>Har yil tekshiring.</b> Universitet qaysi turda turgani va qaysi yoʻnalishlar ochiqligi ilovada har yili yangilanadi. Oʻtgan yilgi roʻyxatdan nusxa olmang.</div>
-<div class="srcs">Manba: <a href="https://www.mofa.go.kr/ca-en/brd/m_5231/view.do?seq=761813" target="_blank" rel="noopener">2027 GKS-U eʼloni va yoʻriqnomasi (Koreya TIV sayti, 10.09.2026)</a>; <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a>. 31.10.2026 holatiga.</div>
+<div class="srcs">Manba: <a href="https://www.mofa.go.kr/ca-en/brd/m_5231/view.do?seq=761813" target="_blank" rel="noopener">2027 GKS-U eʼloni va yoʻriqnomasi (Koreya TIV sayti, 10.09.2026)</a>; <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a>. 31.10.2026 holatiga.</div></div></details>
           </div>
-          <div class="panel"><div class="take"><img src="img/3d/compass.webp" width="160" height="160" alt="" loading="lazy"><p>Elchixona treki: elchixona → NIIED → universitet, 3 tagacha universitet. Universitet treki: universitet → NIIED, bitta universitet. Kvota raqamlari yoʻlga qarab keskin farq qiladi.</p></div></div>
-          <div class="panel"><div class="assign"><b>Qisqa test: toʻgʻri yoki notoʻgʻri?</b><div class="quiz" id="quiz"><div class="qz" data-a="n"><p>“Universitet trekida birinchi bosqichni Koreya elchixonasi oʻtkazadi.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Notoʻgʻri: universitet trekida birinchi bosqichni universitet oʻtkazadi.</div></div><div class="qz" data-a="t"><p>“2027 GKS-U dasturida Oʻzbekistonning elchixona treki kvotasi jami 3 oʻrin.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Toʻgʻri: umumiy 1, R-GKS 1, chet eldagi koreyslar 1.</div></div><div class="qz" data-a="t"><p>“Elchixona trekida 3 tagacha universitet tanlanadi.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Toʻgʻri: 2027 GKS-U va 2026 GKS-G dasturida shunday.</div></div><div class="qz" data-a="n"><p>“2027 GKS-U universitet trekida mamlakatlar boʻyicha kvota bor.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Notoʻgʻri: universitet treki uchun mamlakat kvotasi berilmagan.</div></div></div><div class="verdict" id="quizRes"></div><div style="margin-top:14px"><ul><li>Ikki yoʻlni oʻz holatingizga qoʻyib solishtiring va bittasini tanlang.</li><li>Joriy (yoki eng soʻnggi) yoʻriqnoma ilovasidan sohangiz boʻyicha 6–8 universitetni yozing va har birining turini (A/B) belgilang.</li></ul></div>
+          <div class="panel"><div class="take"><img src="img/3d/compass.webp" width="160" height="160" alt="" loading="lazy"><div class="mv-take">Avval <b>yoʻlni</b> tanlang, keyin universitetlarni shu yoʻl qoidasi bilan saralang.</div></div></div>
+          <div class="panel"><div class="assign"><b>Qisqa test: toʻgʻri yoki notoʻgʻri?</b><div class="quiz" id="quiz"><div class="qz" data-a="n"><p>“Universitet trekida birinchi bosqichni Koreya elchixonasi oʻtkazadi.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Notoʻgʻri: universitet trekida birinchi bosqichni universitet oʻtkazadi.</div></div><div class="qz" data-a="t"><p>“2027 GKS-U dasturida Oʻzbekistonning elchixona treki kvotasi jami 3 oʻrin.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Toʻgʻri: umumiy 1, R-GKS 1, chet eldagi koreyslar 1.</div></div><div class="qz" data-a="t"><p>“Elchixona trekida 3 tagacha universitet tanlanadi.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Toʻgʻri: 2027 GKS-U va 2026 GKS-G dasturida shunday.</div></div><div class="qz" data-a="n"><p>“2027 GKS-U universitet trekida mamlakatlar boʻyicha kvota bor.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Notoʻgʻri: universitet treki uchun mamlakat kvotasi berilmagan.</div></div></div><div class="verdict" id="quizRes"></div><div style="margin-top:14px"><b>Topshiriq</b><ul><li>Ikki yoʻldan birini tanlang va sababini bir jumlada yozing.</li><li>Yoʻriqnoma ilovasidan sohangiz boʻyicha 6–8 universitetni yozing, har birining turini (A yoki B) belgilang.</li></ul></div>
             <textarea data-save="a1" placeholder="Yoʻl: ... Sabab: ... Universitetlar: 1) ... (A) 2) ... (B)"></textarea></div></div>
           <div class="l-foot"><span class="hint" data-hint></span><button class="btn btn-p" type="button" data-complete="l1">Darsni yakunlash · +30 XP</button></div>
         </div>
@@ -147,14 +178,22 @@
         <button class="l-head" type="button" aria-expanded="false">
           <span class="l-ic"><img src="img/3d/chart.webp" width="160" height="160" alt="" loading="lazy"><span class="ok">✓</span></span>
           <span><span class="l-n">Dars 2.2</span><span class="l-t" style="display:block">Saralangan roʻyxat</span>
-            <span class="l-m"><span class="tag">⏱ 35 daqiqa</span><span class="tag">🛠 Matritsa</span><span class="tag xp">+30 XP</span></span></span>
+            <span class="l-m"><span class="tag">~12 daqiqa</span><span class="tag">Baholash jadvali</span><span class="tag xp">+30 XP</span></span></span>
           <span class="chev">▾</span>
         </button>
         <div class="l-body">
           <div class="tabs" role="tablist"><button class="tab" role="tab">Diqqat<i class="seen"></i></button><button class="tab" role="tab">Asosiy qism<i class="seen"></i></button><button class="tab" role="tab">Xulosa<i class="seen"></i></button><button class="tab" role="tab">Topshiriq<i class="seen"></i></button></div>
-          <div class="panel"><div class="hook">Uchta oʻrinni bir xil xavfdagi universitetlarga sarflash tanlovni keragidan ortiq toraytiradi. Saralangan roʻyxat (Shortlist) xavfni taqsimlaydi.</div></div>
+          <div class="panel"><div class="hook">Ikki nomzod bir xil universitetni tanladi: biri reytingga qarab, ikkinchisi dastur fanlari va oʻqitish tiliga qarab. Bayonotda nega aynan shu universitet ekanini faqat ikkinchisi dalil bilan yoza oladi. <b>Bu darsda</b> roʻyxatingizni 5 mezon bilan baholab, 3 tasini qoldirasiz.</div></div>
           <div class="panel">
-<h4>Baholash mezoni (Rubric)</h4>
+<div data-kvideo="l2"></div>
+<p>Har universitetni 5 mezon boʻyicha baholang:</p>
+<ol><li><b>Ilmiy moslik</b> (0–3): dastur yoki laboratoriya sizning tajribangizga bogʻliqmi?</li>
+<li><b>Til</b> (0–2): oʻqitish tili va sertifikatingiz mos keladimi?</li>
+<li><b>Qoida</b> (0 yoki 2): turi va yoʻl qoidasiga mos keladimi? 0 boʻlsa, universitet roʻyxatdan chiqadi.</li>
+<li><b>Hayot</b> (0–1): shahar, xarajat va iqlim sizga toʻgʻri keladimi?</li>
+<li><b>Dalil</b> (0–2): mosligingizni bitta tekshiriladigan jumlada ayta olasizmi?</li></ol>
+<p>Ball teng boʻlsa, ilmiy moslik ustun. Bu jadval Kompas tahlili; rasmiy baholash mezonlari yoʻriqnomada.</p>
+<details class="mv-i"><summary>Batafsil va manbalar</summary><div><h4>Baholash mezoni (Rubric)</h4>
 <div class="tbl"><table><thead><tr><th>Mezon</th><th>Savol</th><th>Ball</th></tr></thead><tbody>
 <tr><td>Ilmiy moslik</td><td>Dastur yoki laboratoriya mening tajribamga bevosita bogʻliqmi?</td><td>0–3</td></tr>
 <tr><td>Til</td><td>Oʻqitish tili va mening sertifikatim mosmi?</td><td>0–2</td></tr>
@@ -175,10 +214,10 @@
 <ul><li><span class="trk">U</span> 2027 GKS-U dasturida Oʻzbekiston elchixona trekida 3 oʻrin, universitet trekida mamlakat kvotasi yoʻq. Bu universitet trekining (masalan UIC, fan va muhandislik) ahamiyatini oshiradi, lekin u yerda butun dunyodan nomzodlar bilan bellashasiz.</li>
 <li><span class="trk">M</span> <span class="trk">D</span> 2026 GKS-G dasturida elchixona treki umumiy kvotasi 13, universitet treki umumiy 6 va R-GKS 6. Ikki yoʻlni ham koʻrib chiqing.</li>
 <li>Kvota kichik boʻlsa, hujjat sifati va moslik dalili ogʻirroq vazn oladi. Tayyorgarlikni shunga moslang, umidni emas.</li></ul>
-<div class="srcs">Manba: <a href="https://www.mofa.go.kr/ca-en/brd/m_5231/view.do?seq=761813" target="_blank" rel="noopener">2027 GKS-U eʼloni va yoʻriqnomasi (Koreya TIV sayti, 10.09.2026)</a>; <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a>. 31.10.2026 holatiga.</div>
+<div class="srcs">Manba: <a href="https://www.mofa.go.kr/ca-en/brd/m_5231/view.do?seq=761813" target="_blank" rel="noopener">2027 GKS-U eʼloni va yoʻriqnomasi (Koreya TIV sayti, 10.09.2026)</a>; <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a>. 31.10.2026 holatiga.</div></div></details>
           </div>
-          <div class="panel"><div class="take"><img src="img/3d/chart.webp" width="160" height="160" alt="" loading="lazy"><p>Har universitetni bir xil mezon bilan ballang; qoidaga zid tanlov chiqadi, qolganlari orasida xavfni taqsimlang.</p></div></div>
-          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>6–8 universitetni jadval boʻyicha ballang va eng yaxshi 3 tasini tanlang.</li><li>Uchtasining kamida bittasi B turidanmi? Tekshiring.</li></ul>
+          <div class="panel"><div class="take"><img src="img/3d/chart.webp" width="160" height="160" alt="" loading="lazy"><div class="mv-take">Qoida mezonidan 0 olgan universitet chiqadi. Qolganidan <b>ilmiy mosligi kuchli</b> 3 tasini oling, kamida bittasi B turidan.</div></div></div>
+          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>6–8 universitetni 5 mezon boʻyicha baholang.</li><li>Eng yuqori ball olgan 3 tasini yozing va kamida bittasi B turidan ekanini tekshiring.</li></ul>
             <textarea data-save="a2" placeholder="1) ... 9/10 (B) 2) ... 3) ..."></textarea></div></div>
           <div class="l-foot"><span class="hint" data-hint></span><button class="btn btn-p" type="button" data-complete="l2">Darsni yakunlash · +30 XP</button></div>
         </div>
@@ -188,14 +227,20 @@
         <button class="l-head" type="button" aria-expanded="false">
           <span class="l-ic"><img src="img/3d/books.webp" width="160" height="160" alt="" loading="lazy"><span class="ok">✓</span></span>
           <span><span class="l-n">Dars 2.3</span><span class="l-t" style="display:block">Ilmiy moslik</span>
-            <span class="l-m"><span class="tag">⏱ 40 daqiqa</span><span class="tag">🔎 Tadqiqot</span><span class="tag xp">+30 XP</span></span></span>
+            <span class="l-m"><span class="tag">~12 daqiqa</span><span class="tag">Moslik dalili</span><span class="tag xp">+30 XP</span></span></span>
           <span class="chev">▾</span>
         </button>
         <div class="l-body">
           <div class="tabs" role="tablist"><button class="tab" role="tab">Diqqat<i class="seen"></i></button><button class="tab" role="tab">Asosiy qism<i class="seen"></i></button><button class="tab" role="tab">Xulosa<i class="seen"></i></button><button class="tab" role="tab">Topshiriq<i class="seen"></i></button></div>
-          <div class="panel"><div class="hook">Universitet nomi komissiyaga hech narsa demaydi. "Nega aynan shu dastur?" savoliga javob fakultet sahifasida, oʻquv rejasida va laboratoriyalarda yotadi.</div></div>
+          <div class="panel"><div class="hook">“Bu universitet kuchli, shuning uchun tanladim” jumlasini istalgan nomzod yoza oladi. Fakultetdagi aniq fan yoki laboratoriyani nomlagan jumlani esa dasturni oʻqigan odamgina yozadi. <b>Bu darsda</b> har tanlovingizga bitta tekshiriladigan moslik dalilini yozasiz.</div></div>
           <div class="panel">
-<h4>Nimani oʻqiysiz</h4>
+<div data-kvideo="l3"></div>
+<p>Har universitet uchun uchta manbani oʻqing:</p>
+<ol><li><b>Yoʻriqnoma ilovasi</b>: GKS uchun ochiq yoʻnalishlar, oʻqitish tili, maxsus talablar.</li>
+<li><b>Fakultet sahifasi</b>: fanlar roʻyxati, bitiruv talablari.</li>
+<li><b>Treklar boʻyicha</b>: U trekida 1–2-kurs fanlari; M va D trekida laboratoriya va professorlarning soʻnggi 3 yildagi maqolalari.</li></ol>
+<p>Keyin bitta jumla yozing: <b>“Fakultetdagi X laboratoriyasi (yoki fani) Y bilan shugʻullanadi; mening Z tajribam shunga yaqin.”</b> Jumlada havola, fan yoki maqola nomi boʻlsin.</p>
+<details class="mv-i"><summary>Batafsil va manbalar</summary><div><h4>Nimani oʻqiysiz</h4>
 <ul><li><b>Yoʻriqnoma ilovasi:</b> universitetda GKS uchun ochiq yoʻnalishlar, oʻqitish tili, maxsus talablar.</li>
 <li><b>Fakultet sahifasi:</b> oʻquv rejasi (fanlar roʻyxati), oʻqitish tili, bitiruv talablari.</li>
 <li><span class="trk">U</span> 1–2-kurs fanlari: siz kuchli boʻlgan asosiy fanlar bilan bogʻliqmi?</li>
@@ -204,10 +249,10 @@
 <p>Har universitet uchun bitta jumlalik dalil yozing: <i>"Fakultetdagi X laboratoriyasi Y usulida ishlaydi; mening Z tajribam shu usulga yaqin."</i> Dalil tekshiriladigan boʻlishi kerak: havola, maqola nomi, fan nomi.</p>
 <div class="box info"><b>Kompas tuzgan namuna</b> (shartli): <span lang="en">The Department of Earth and Environmental Sciences offers a groundwater modelling track; my bachelor thesis used MODFLOW for a similar aquifer.</span> Bu namunada universitet nomi yoʻq; oʻzingiznikini haqiqiy havolalar bilan yozing.</div>
 <div class="box warn">Sharhlar va forumlardagi "eng yaxshi universitet" roʻyxatlariga tayanmang. Birlamchi manba: yoʻriqnoma ilovasi va universitetning rasmiy sahifasi.</div>
-<div class="srcs">Manba: <a href="https://www.studyinkorea.go.kr" target="_blank" rel="noopener">Study in Korea (NIIED rasmiy portali)</a>; <a href="https://www.mofa.go.kr/ca-en/brd/m_5231/view.do?seq=761813" target="_blank" rel="noopener">2027 GKS-U eʼloni va yoʻriqnomasi (Koreya TIV sayti, 10.09.2026)</a>; <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a>.</div>
+<div class="srcs">Manba: <a href="https://www.studyinkorea.go.kr" target="_blank" rel="noopener">Study in Korea (NIIED rasmiy portali)</a>; <a href="https://www.mofa.go.kr/ca-en/brd/m_5231/view.do?seq=761813" target="_blank" rel="noopener">2027 GKS-U eʼloni va yoʻriqnomasi (Koreya TIV sayti, 10.09.2026)</a>; <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a>.</div></div></details>
           </div>
-          <div class="panel"><div class="take"><img src="img/3d/books.webp" width="160" height="160" alt="" loading="lazy"><p>Tanlov fakultet, dastur va (M, D uchun) laboratoriya darajasida qilinadi. Har universitet uchun tekshiriladigan bitta moslik dalili yozing.</p></div></div>
-          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>Saralangan 6–8 universitetdan har biri uchun: dastur nomi, oʻqitish tili, bitta moslik dalili va havola.</li></ul>
+          <div class="panel"><div class="take"><img src="img/3d/books.webp" width="160" height="160" alt="" loading="lazy"><div class="mv-take">Moslik dalili <b>tekshiriladigan</b> boʻlsin: havola, fan yoki maqola nomi bilan.</div></div></div>
+          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>Uch tanlovingizning har biri uchun uchta manbani oʻqing.</li><li>Har biriga bitta jumlalik moslik dalilini havolasi bilan yozing.</li></ul>
             <textarea data-save="a3" placeholder="Universitet · dastur · til · dalil · havola"></textarea></div></div>
           <div class="l-foot"><span class="hint" data-hint></span><button class="btn btn-p" type="button" data-complete="l3">Darsni yakunlash · +30 XP</button></div>
         </div>
@@ -217,14 +262,24 @@
         <button class="l-head" type="button" aria-expanded="false">
           <span class="l-ic"><img src="img/3d/shield.webp" width="160" height="160" alt="" loading="lazy"><span class="ok">✓</span></span>
           <span><span class="l-n">Dars 2.4</span><span class="l-t" style="display:block">Koʻp uchraydigan xatolar</span>
-            <span class="l-m"><span class="tag">⏱ 25 daqiqa</span><span class="tag">🔍 Filtr</span><span class="tag xp">+30 XP</span></span></span>
+            <span class="l-m"><span class="tag">~10 daqiqa</span><span class="tag">Filtr</span><span class="tag xp">+30 XP</span></span></span>
           <span class="chev">▾</span>
         </button>
         <div class="l-body">
           <div class="tabs" role="tablist"><button class="tab" role="tab">Diqqat<i class="seen"></i></button><button class="tab" role="tab">Asosiy qism<i class="seen"></i></button><button class="tab" role="tab">Xulosa<i class="seen"></i></button><button class="tab" role="tab">Topshiriq<i class="seen"></i></button></div>
-          <div class="panel"><div class="hook">Komissiya bir xil xatoni yuzlab arizada koʻradi. Ular sizning arizangizni oʻqishni shu xato bilan toʻxtatmasligi kerak.</div></div>
+          <div class="panel"><div class="hook">Bayonotdagi universitet nomi almashtirilgan, lekin bir jumlada eski universitet nomi qolib ketgan. Bitta shunday xato arizaning qolgan mazmuniga ham ishonchni kamaytiradi. <b>Bu darsda</b> uch tanlovingizni 6 ta xato boʻyicha tekshirasiz.</div></div>
           <div class="panel">
-<p>Kuchli nomzodlar ham koʻpincha mazmun emas, takrorlanadigan oddiy xatolar sababli yoʻqotadi. Universitet tanlovi va hujjatlarni boshlashdan oldin shu filtrni bilib oling: keyingi modullarda har hujjat undan oʻtadi.</p>
+<div data-kvideo="l4"></div>
+<div class="tbl"><table><thead><tr><th>Xato</th><th>Tuzatish</th></tr></thead><tbody>
+<tr><td>Shablon matn</td><td>Har tanlovga alohida moslik dalili (2.3)</td></tr>
+<tr><td>Mubolagʻa</td><td>Sifat oʻrniga fakt yozing</td></tr>
+<tr><td>Dalilsiz daʼvo</td><td>Har raqam yoniga hujjat</td></tr>
+<tr><td>Format xatosi</td><td>Forma shablonida yozing, hajmni yoʻriqnoma bilan solishtiring</td></tr>
+<tr><td>Kech hujjat</td><td>M1 jadvalidagi sanalarga amal qiling</td></tr>
+<tr><td>Yoʻnalish uzilishi</td><td>Diplom, dastur va maqsad bir-biriga ulansin</td></tr>
+</tbody></table></div>
+<p>Jadval Kompas tahlili: NIIED rad sabablari roʻyxatini eʼlon qilmaydi. Har band yoʻriqnoma talabiga bogʻliq.</p>
+<details class="mv-i"><summary>Batafsil va manbalar</summary><div><p>Kuchli nomzodlar ham koʻpincha mazmun emas, takrorlanadigan oddiy xatolar sababli yoʻqotadi. Universitet tanlovi va hujjatlarni boshlashdan oldin shu filtrni bilib oling: keyingi modullarda har hujjat undan oʻtadi.</p>
 <div class="tbl"><table><thead><tr><th>Xato</th><th>Qanday koʻrinadi</th><th>Tuzatish</th></tr></thead><tbody>
 <tr><td><b>Shablon matn</b></td><td>Boshqa universitet nomi qolgan, "[University name]" kabi qavslar, hamma universitetga bir xil jumla</td><td>Har tanlov uchun alohida moslik dalili (2.3)</td></tr>
 <tr><td><b>Mubolagʻa</b></td><td>"Eng iqtidorli", "mamlakatimni oʻzgartiraman"</td><td>Umumiy taʼriflarni aniq dalillar bilan almashtirish</td></tr>
@@ -234,10 +289,10 @@
 <tr><td><b>Mos kelmaydigan yoʻnalish</b></td><td>Diplom sohasi, tanlangan dastur va bayonotdagi maqsad bir-biriga ulanmaydi</td><td>Yoʻnalish almashinuvini asoslash yoki boshqa dastur</td></tr>
 </tbody></table></div>
 <div class="box warn">Bu jadval Kompas tahlili: NIIED rad sabablari roʻyxatini eʼlon qilmaydi. Lekin har band yoʻriqnoma talablariga (forma, muddat, apostil, haqiqiylik) bevosita bogʻliq.</div>
-<div class="srcs">Manba: <a href="https://www.mofa.go.kr/ca-en/brd/m_5231/view.do?seq=761813" target="_blank" rel="noopener">2027 GKS-U eʼloni va yoʻriqnomasi (Koreya TIV sayti, 10.09.2026)</a>; <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a>.</div>
+<div class="srcs">Manba: <a href="https://www.mofa.go.kr/ca-en/brd/m_5231/view.do?seq=761813" target="_blank" rel="noopener">2027 GKS-U eʼloni va yoʻriqnomasi (Koreya TIV sayti, 10.09.2026)</a>; <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a>.</div></div></details>
           </div>
-          <div class="panel"><div class="take"><img src="img/3d/shield.webp" width="160" height="160" alt="" loading="lazy"><p>Olti xato: shablon, mubolagʻa, dalilsiz daʼvo, format, kechikish, mos kelmaydigan yoʻnalish. Har hujjat shu filtrdan oʻtadi.</p></div></div>
-          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>Saralangan uchta tanlovingizni filtrdan oʻtkazing: qaysi xato xavfi bor va uni qanday oldini olasiz?</li></ul>
+          <div class="panel"><div class="take"><img src="img/3d/shield.webp" width="160" height="160" alt="" loading="lazy"><div class="mv-take">Har hujjat topshirishdan oldin <b>6 xato filtridan</b> oʻtadi.</div></div></div>
+          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>Uch tanlovingizni filtrdan oʻtkazing: har biri uchun bitta xavf va uning oldini olish yoʻlini yozing.</li></ul>
             <textarea data-save="a4" placeholder="Tanlov 1: xavf ... oldini olish ..."></textarea></div></div>
           <div class="l-foot"><span class="hint" data-hint></span><button class="btn btn-p" type="button" data-complete="l4">Darsni yakunlash · +30 XP</button></div>
         </div>
@@ -252,7 +307,7 @@
     <div class="tool">
       <div class="tool-h"><img src="img/3d/telescope.webp" width="160" height="160" alt="" loading="lazy"><div><h3>3 ta tanlov</h3><span>yoʻl + 3 universitet · +30 XP</span></div></div>
       
-      <div class="fld"><label for="f_yol">Ariza yoʻli</label><select id="f_yol" data-save="yol"><option value="">— tanlang —</option><option value="Elchixona treki">Elchixona treki</option><option value="Universitet treki">Universitet treki</option></select></div><div class="fld"><label for="f_u1">1-tanlov <small>universitet · dastur · dalil · havola</small></label><textarea id="f_u1" data-save="u1" placeholder="Universitet, dastur, moslik dalili, havola"></textarea></div><div class="fld"><label for="f_u1t">1-tanlov turi</label><select id="f_u1t" data-save="u1t"><option value="">— tanlang —</option><option value="A">A</option><option value="B">B</option></select></div><div class="fld"><label for="f_u2">2-tanlov</label><textarea id="f_u2" data-save="u2" placeholder="Universitet treki boʻlsa, boʻsh qoldiring"></textarea></div><div class="fld"><label for="f_u2t">2-tanlov turi</label><select id="f_u2t" data-save="u2t"><option value="">— tanlang —</option><option value="A">A</option><option value="B">B</option></select></div><div class="fld"><label for="f_u3">3-tanlov</label><textarea id="f_u3" data-save="u3" placeholder=""></textarea></div><div class="fld"><label for="f_u3t">3-tanlov turi</label><select id="f_u3t" data-save="u3t"><option value="">— tanlang —</option><option value="A">A</option><option value="B">B</option></select></div><div class="fld"><label for="f_xavf">Xavf izohi <small>kvota va taqsimot</small></label><textarea id="f_xavf" data-save="xavf" placeholder="Qaysi tanlov eng ishonchli va nega ..."></textarea></div>
+      <div class="fld"><label for="f_yol">Ariza yoʻli</label><select id="f_yol" data-save="yol"><option value="">Tanlang</option><option value="Elchixona treki">Elchixona treki</option><option value="Universitet treki">Universitet treki</option></select></div><div class="fld"><label for="f_u1">1-tanlov <small>universitet · dastur · dalil · havola</small></label><textarea id="f_u1" data-save="u1" placeholder="Universitet, dastur, moslik dalili, havola"></textarea></div><div class="fld"><label for="f_u1t">1-tanlov turi</label><select id="f_u1t" data-save="u1t"><option value="">Tanlang</option><option value="A">A</option><option value="B">B</option></select></div><div class="fld"><label for="f_u2">2-tanlov</label><textarea id="f_u2" data-save="u2" placeholder="Universitet treki boʻlsa, boʻsh qoldiring"></textarea></div><div class="fld"><label for="f_u2t">2-tanlov turi</label><select id="f_u2t" data-save="u2t"><option value="">Tanlang</option><option value="A">A</option><option value="B">B</option></select></div><div class="fld"><label for="f_u3">3-tanlov</label><textarea id="f_u3" data-save="u3" placeholder=""></textarea></div><div class="fld"><label for="f_u3t">3-tanlov turi</label><select id="f_u3t" data-save="u3t"><option value="">Tanlang</option><option value="A">A</option><option value="B">B</option></select></div><div class="fld"><label for="f_xavf">Xavf izohi <small>kvota va taqsimot</small></label><textarea id="f_xavf" data-save="xavf" placeholder="Qaysi tanlov eng ishonchli va nega ..."></textarea></div>
       <div id="toolOut" class="out" hidden></div>
       <button class="btn btn-p" type="button" id="toolBtn" data-min="5" style="margin-top:14px">Tanlovni saqlash · +30 XP</button>
     </div>
@@ -276,7 +331,7 @@
   </section>
 
   <section id="artefakt">
-    
+    <div data-kvideo="res"></div>
     <h2 id="artTitle">Universitet tanlovi va moslik dalilnomasi</h2>
     <p class="sub">Darslardagi javoblar va vositadan avtomatik yigʻiladi. PDF uchun “Chop etish” → “PDF sifatida saqlash”.</p>
     <div class="artifact">
@@ -311,20 +366,40 @@
     </div>
     <p class="srcs">Faktlar: <a href="https://www.mofa.go.kr/ca-en/brd/m_5231/view.do?seq=761813" target="_blank" rel="noopener">2027 GKS-U eʼloni va yoʻriqnomasi (Koreya TIV sayti, 10.09.2026)</a>; <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a>; <a href="https://www.studyinkorea.go.kr" target="_blank" rel="noopener">Study in Korea (NIIED rasmiy portali)</a>. Faktlar 31.10.2026 holatiga; har sikl yangi yoʻriqnoma bilan qayta tekshiring. Koreyscha va inglizcha matn farq qilsa, koreyscha versiya ustun.</p>
   </section>
-
+  <section id="keyingi"><div class="mv-next"><h2>Keyingi qadam</h2>
+<div class="mv-k"><b>Sizda tayyor:</b> hujjatlar nazorat jadvali (M1) va universitet tanlovingiz (M2<span data-ucount></span>). I bosqich shu bilan tugadi.</div>
+<p>II bosqichda trekingizning M3 moduli ochiladi. Unda tanlagan universitetlaringizga mos keladigan dalillaringizni yigʻasiz.</p>
+<p data-mine hidden><b>M0 dagi javobingiz boʻyicha sizning trekingiz ochiq turibdi.</b></p>
+<details class="mv-trk" data-trk="u"><summary>Trek U: Bakalavr · M3-U Nomzod profili</summary>
+<ul class="mv-lock"><li>3.1 Potensial qanday isbotlanadi?</li><li>3.2 Qiziqishning kelib chiqishi</li><li>3.3 Baholarni taqdim etish</li><li>3.4 Zaif tomonlarni boshqarish</li></ul>
+<div class="mv-row"><a class="btn btn-p" href="gks-lab-o.html?m=m3-u">M3-U ga oʻtish →</a></div></details>
+<details class="mv-trk" data-trk="m"><summary>Trek M: Magistratura · M3-M Maqsad va tajriba</summary>
+<ul class="mv-lock"><li>3.1 Bakalavrdan magistraturaga</li><li>3.2 Dalillar inventari</li><li>3.3 Akademik CV</li><li>3.4 Yoʻnalish oʻzgarishini asoslash</li></ul>
+<div class="mv-row"><a class="btn btn-p" href="gks-lab-o.html?m=m3-m">M3-M ga oʻtish →</a></div></details>
+<details class="mv-trk" data-trk="d"><summary>Trek D: PhD · M3-D Ilmiy yoʻnalish</summary>
+<ul class="mv-lock"><li>3.1 PhD nomzodi nimani taklif qiladi?</li><li>3.2 Ilmiy portfel auditi</li><li>3.3 PhD darajasidagi CV</li><li>3.4 Magistrlik ishidan doktorlik yoʻnalishiga</li></ul>
+<div class="mv-row"><a class="btn btn-p" href="gks-lab-o.html?m=m3-d">M3-D ga oʻtish →</a></div></details>
+<p class="mv-small">“1 ta bosqich” tarifida II bosqich yangi toʻlov bilan 30 kunga ochiladi. “Toʻliq dastur”da hamma modul ochiq.</p>
+<script>(function(){
+function ucount(){var n=(window.KG&&KG.S&&KG.S.notes)||{};if(!window.KG){try{n=(JSON.parse(localStorage.getItem("kompas_gks_m2_v1")||"{}").notes)||{};}catch(e){}}
+var c=0;["u1","u2","u3"].forEach(function(k){if(n[k]&&String(n[k]).trim())c++;});var el=document.querySelector("#keyingi [data-ucount]");if(el)el.textContent=c?": "+c+" / 3 ta yozilgan":"";}
+try{var a=JSON.parse(localStorage.getItem("kompas_gks_m0_v1")||"{}");var d=(a.ans||{}).deg;var el=d&&document.querySelector("#keyingi [data-trk="+JSON.stringify(d)+"]");
+if(el){el.classList.add("mv-mine");el.setAttribute("open","");var m=document.querySelector("#keyingi [data-mine]");if(m)m.hidden=false;}}catch(e){}
+ucount();document.addEventListener("input",function(){setTimeout(ucount,500);});document.addEventListener("change",function(){setTimeout(ucount,500);});
+})();</script></div></section>
 </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <a class="btn btn-g" href="gks-lab.html">← GKS dasturi</a>
-    <a class="btn btn-p" href="gks-lab-dastur.html">Keyingi: trekingizning M3 moduli →</a>
+    <a class="btn btn-g" href="gks-lab-o.html?m=m1">← M1</a>
+    <a class="btn btn-p" href="#keyingi">Trekingiz: M3 →</a>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status"><img id="toastImg" src="img/3d/bulb.webp" width="160" height="160" alt=""><span id="toastT"></span></div>
 <script src="js/sfx.js"></script>
-
+<script src="js/module-video.js" defer></script>
 <script>
 window.KGTool = { check: function () {
   var n = window.KG && KG.S.notes;

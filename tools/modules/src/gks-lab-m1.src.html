@@ -64,6 +64,9 @@
 .mv-next ul.mv-lock{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
 .mv-next ul.mv-lock li{font-size:14.5px;color:var(--muted)}
 .mv-small{font-size:12.5px;color:var(--muted)}
+.mv-next details.mv-trk{border:1px solid var(--border);border-radius:14px;padding:10px 14px;margin:8px 0;background:var(--bg)}
+.mv-next details.mv-trk>summary{cursor:pointer;font-weight:700}
+.mv-next details.mv-mine{border:2px solid var(--accent)}
 [data-kvideo]:empty{display:none}
 
 .path.pn{--pn:7;}
@@ -89,7 +92,7 @@
     <div class="hero-g">
       <div>
         <div class="crumb"><a href="index.html">Kompas Lab</a> · <a href="gks-lab.html">GKS dasturi</a> · Modul 1</div>
-        <span class="badge" style="background:var(--accent-lit);color:var(--accent)">Faza I · Umumiy oʻzak</span>
+        <span class="badge" style="background:var(--accent-lit);color:var(--accent)">I bosqich · Umumiy oʻzak</span>
         <h1>Hujjatlarni tayyorlash va tekshirish</h1>
         <p class="lead">Sizning GKS arizangiz bir nechta turdagi hujjatdan iborat. Bu modulda ularni bitta jadvalga tushirasiz, apostil zanjirini rejalaysiz, tavsiya beruvchini tanlaysiz va til rejasini tuzasiz. Uch trek uchun umumiy.</p>
         <div class="facts"><span class="fact"><b>4</b> dars</span><span class="fact">~<b>1–2</b> hafta</span><span class="fact">Treklar: <b>U · M · D</b></span><span class="fact"><b>250</b> XP</span></div>
@@ -115,7 +118,7 @@
 
   <section id="darslar">
     <h2>Darslar</h2>
-    <p class="sub">Har dars toʻrt qismdan iborat: Diqqat, Asosiy qism, Xulosa va Topshiriq. <span class="trk">U</span> bakalavriat, <span class="trk">M</span> magistratura, <span class="trk">D</span> doktorantura uchun alohida qismlar belgilangan. Javoblaringiz hisobingizda saqlanadi, Kompas Lab jamoasi ularni koʻra oladi.</p>
+    <p class="sub">Har dars toʻrt qismdan iborat: Diqqat, Asosiy qism, Xulosa va Topshiriq. <span class="trk">U</span> Bakalavr, <span class="trk">M</span> Magistratura, <span class="trk">D</span> PhD treki uchun alohida qismlar belgilangan. Javoblaringiz hisobingizda saqlanadi, Kompas Lab jamoasi ularni koʻra oladi.</p>
     <details class="mv-i"><summary>Bu modul nima qilmaydi</summary><div><ul><li>Hujjatlaringizni siz uchun toʻldirmaydi va tekshirmaydi.</li>
 <li>Tavsiya xatini yozib bermaydi.</li>
 <li>Yoʻriqnomaning oʻrnini bosmaydi. Faktlar 31.10.2026 holatiga; topshirishdan oldin oʻz siklingiz yoʻriqnomasini oʻqing.</li></ul></div></details>
@@ -306,7 +309,7 @@
     <div class="tool">
       <div class="tool-h"><img src="img/3d/scroll.webp" width="160" height="160" alt="" loading="lazy"><div><h3>Nazorat jadvali</h3><span>5 maydon · +30 XP</span></div></div>
       
-      <div class="fld"><label for="f_trek">Trekingiz</label><select id="f_trek" data-save="trek"><option value="">— tanlang —</option><option value="U: bakalavriat (GKS-U)">U: bakalavriat (GKS-U)</option><option value="M: magistratura (GKS-G)">M: magistratura (GKS-G)</option><option value="D: doktorantura (GKS-G)">D: doktorantura (GKS-G)</option></select></div><div class="fld"><label for="f_docs">Hujjatlar roʻyxati <small>hujjat · kim beradi · holat · muddat · nusxa</small></label><textarea id="f_docs" data-save="docs" placeholder="Ariza formasi · oʻzim · boshlanmagan · 1-dekabr · 1"></textarea></div><div class="fld"><label for="f_leg">Legallashtirish rejasi</label><textarea id="f_leg" data-save="leg" placeholder="Attestat: tarjima → apostil (my.gov.uz) → ..."></textarea></div><div class="fld"><label for="f_rec">Tavsiya beruvchi va soʻrash sanasi</label><textarea id="f_rec" data-save="rec" placeholder="Ism, lavozim, nega u, sana"></textarea></div><div class="fld"><label for="f_lang">Til rejasi</label><textarea id="f_lang" data-save="lang" placeholder="TOPIK 3: ... sana; IELTS: ..."></textarea></div>
+      <div class="fld"><label for="f_trek">Trekingiz</label><select id="f_trek" data-save="trek"><option value="">Tanlang</option><option value="U: bakalavriat (GKS-U)">U: bakalavriat (GKS-U)</option><option value="M: magistratura (GKS-G)">M: magistratura (GKS-G)</option><option value="D: doktorantura (GKS-G)">D: doktorantura (GKS-G)</option></select></div><div class="fld"><label for="f_docs">Hujjatlar roʻyxati <small>hujjat · kim beradi · holat · muddat · nusxa</small></label><textarea id="f_docs" data-save="docs" placeholder="Ariza formasi · oʻzim · boshlanmagan · 1-dekabr · 1"></textarea></div><div class="fld"><label for="f_leg">Legallashtirish rejasi</label><textarea id="f_leg" data-save="leg" placeholder="Attestat: tarjima → apostil (my.gov.uz) → ..."></textarea></div><div class="fld"><label for="f_rec">Tavsiya beruvchi va soʻrash sanasi</label><textarea id="f_rec" data-save="rec" placeholder="Ism, lavozim, nega u, sana"></textarea></div><div class="fld"><label for="f_lang">Til rejasi</label><textarea id="f_lang" data-save="lang" placeholder="TOPIK 3: ... sana; IELTS: ..."></textarea></div>
       <div id="toolOut" class="out" hidden></div>
       <button class="btn btn-p" type="button" id="toolBtn" data-min="4" style="margin-top:14px">Jadvalni saqlash · +30 XP</button>
     </div>

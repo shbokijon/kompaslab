@@ -20,8 +20,8 @@ SRC = HERE.parent / "src"
 SLUGS = ["m1", "m2", "m3-u", "m4-u", "m5-u", "m3-m", "m4-m", "m5-m", "m3-d", "m4-d", "m5-d"]
 # Bazadagi modul tartibi (modules.order_index, paid_pages.module_index): M0 = 0, keyin SLUGS tartibida 1..11
 INDEX = {s: i + 1 for i, s in enumerate(SLUGS)}
-TRACKS = {"U": "Trek U · bakalavriat", "M": "Trek M · magistratura", "D": "Trek D · doktorantura"}
-PHASE = {1: "Faza I", 2: "Faza I", 3: "Faza II", 4: "Faza III", 5: "Faza IV"}
+TRACKS = {"U": "Trek U · Bakalavr", "M": "Trek M · Magistratura", "D": "Trek D · PhD"}
+PHASE = {1: "I bosqich", 2: "I bosqich", 3: "II bosqich", 4: "III bosqich", 5: "IV bosqich"}
 
 
 def code_of(slug):
@@ -134,6 +134,9 @@ V2_CSS = """
 .mv-next ul.mv-lock{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
 .mv-next ul.mv-lock li{font-size:14.5px;color:var(--muted)}
 .mv-small{font-size:12.5px;color:var(--muted)}
+.mv-next details.mv-trk{border:1px solid var(--border);border-radius:14px;padding:10px 14px;margin:8px 0;background:var(--bg)}
+.mv-next details.mv-trk>summary{cursor:pointer;font-weight:700}
+.mv-next details.mv-mine{border:2px solid var(--accent)}
 [data-kvideo]:empty{display:none}
 """
 
@@ -218,7 +221,7 @@ def field_html(f):
         return f'<div class="fld"><label for="f_{key}">{label}{small}</label><textarea id="f_{key}" data-save="{key}"{wc} placeholder="{ph}"></textarea>{meter}</div>'
     if f.get("type") == "select":
         opts = "".join(f'<option value="{fix(o)}">{fix(o)}</option>' for o in f["opts"])
-        return f'<div class="fld"><label for="f_{key}">{label}{small}</label><select id="f_{key}" data-save="{key}"><option value="">— tanlang —</option>{opts}</select></div>'
+        return f'<div class="fld"><label for="f_{key}">{label}{small}</label><select id="f_{key}" data-save="{key}"><option value="">Tanlang</option>{opts}</select></div>'
     typ = f.get("type", "text")
     return f'<div class="fld"><label for="f_{key}">{label}{small}</label><input id="f_{key}" type="{typ}" data-save="{key}" placeholder="{ph}"></div>'
 
@@ -572,7 +575,7 @@ def page(slug, M):
 
   <section id="darslar">
     <h2>Darslar</h2>
-    <p class="sub">Har dars toʻrt qismdan iborat: Diqqat, Asosiy qism, Xulosa va Topshiriq.{"" if trk else ' <span class="trk">U</span> bakalavriat, <span class="trk">M</span> magistratura, <span class="trk">D</span> doktorantura uchun alohida qismlar belgilangan.'} Javoblaringiz hisobingizda saqlanadi, Kompas Lab jamoasi ularni koʻra oladi.</p>
+    <p class="sub">Har dars toʻrt qismdan iborat: Diqqat, Asosiy qism, Xulosa va Topshiriq.{"" if trk else ' <span class="trk">U</span> Bakalavr, <span class="trk">M</span> Magistratura, <span class="trk">D</span> PhD treki uchun alohida qismlar belgilangan.'} Javoblaringiz hisobingizda saqlanadi, Kompas Lab jamoasi ularni koʻra oladi.</p>
     {info('Bu modul nima qilmaydi', old(C2.NOT_DO)) if v2 else ''}
     <div class="lessons">
 

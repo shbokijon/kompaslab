@@ -21,7 +21,7 @@
     stage: { sch: "Maktab, litsey yoki kollej", u12: "Universitet, 1–2 kurs", u34: "Universitet, 3–4 kurs", g0: "Bitirgan, tajriba 2 yildan kam", g2: "Bitirgan, 2+ yil tajriba", s9: "9-sinf", s10: "10-sinf", s11: "11-sinf", lic: "Litsey yoki kollej", grad: "Maktabni bitirgan", uni: "Universitetda", pu4: "Bakalavr, oxirgi kurs", pb: "Bakalavr diplomi bor", pm1: "Magistraturada", pm: "Magistr diplomi bor", pw: "Magistr + 2 yildan ortiq tajriba" },
     early: { y: "Ha", n: "Yoʻq", b: "Bilmayman" },
     route: { bak: "Bakalavr", ugrad: "Global UGRAD", mag: "Magistratura", phd: "PhD", x: "Hali aniq emas" },
-    deg: { bak: "Bakalavr", mag: "Magistratura", phd: "PhD", u: "GKS-U, bakalavriat", m: "GKS-G, magistratura", d: "GKS-G, doktorantura", x: "Hali aniq emas" },
+    deg: { bak: "Bakalavr", mag: "Magistratura", phd: "PhD", u: "GKS-U, Bakalavr treki", m: "GKS-G, Magistratura treki", d: "GKS-G, PhD treki", x: "Hali aniq emas" },
     path: { emb: "Elchixona yoʻli", uni: "Universitet yoʻli", x: "Hali bilmaydi" },
     uniSel: { y: "Ha, aniq", s: "Bir nechtasini koʻryapti", n: "Hali yoʻq" },
     elig: { 2: "Mos", 1: "Tekshirish kerak", 0: "Mos emas" },

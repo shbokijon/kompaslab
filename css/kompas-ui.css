@@ -71,6 +71,12 @@ html:active-view-transition-type(prev)::view-transition-new(root){animation:kl-i
 .kl-pagehead + section{padding-top:28px;}
 .kl-pagehead .kl-head-row{display:flex;gap:24px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;}
 .kl-pagehead .kl-head-art{width:92px;height:92px;flex:none;}
+/* 2026-11-29 (GKS tahlili): telefonda 3D ikonka sarlavha ustida kichik, alohida qator boʻsh joy qoldirmaydi */
+@media(max-width:640px){.kl-pagehead .kl-head-row{gap:8px 16px;}.kl-pagehead .kl-head-art{width:48px;height:48px;order:-1;}}
+/* Modul belgisi "M3-U" kabi uzun boʻlsa ikki qatorga boʻlinmaydi */
+.mod-n{white-space:nowrap;min-width:44px;width:auto !important;padding:0 7px;}
+details.mod summary{grid-template-columns:auto minmax(0,1fr) auto !important;}
+@media(max-width:640px){details.mod summary{grid-template-columns:auto minmax(0,1fr) !important;}}
 
 /* ── "Yoʻl": modul va dars bekatlari ──────────────────────────── */
 .kl-route{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:10px;}
@@ -609,12 +615,9 @@ html[data-theme="dark"] .tprog i b{background:var(--ko-accent)}
 html[data-theme="dark"] .tl li.free .k{background:var(--ko-accent)}
 html[data-theme="dark"][data-theme="dark"] .cta .btn-p{color:#c4e2d7}
 html[data-theme="dark"][data-theme="dark"] .cta .btn-p:hover{background:#25342c}
-html[data-theme="dark"] .fld input:focus,html[data-theme="dark"] .fld select:focus{background:#131313}
-html[data-theme="dark"] .srcs a{color:#99b6d8}
-html[data-theme="dark"] .st3.n{background:#1a1223;color:#ab8ad3}
-html[data-theme="dark"] .decide .chip[aria-pressed="true"]{background:#131313;border-color:#333333}
 html[data-theme="dark"] .src .kl-info summary b{color:var(--muted,#b1bdb8)}
 html[data-theme="dark"] .legal h2{color:var(--green,#b9d4c9)}
+html[data-theme="dark"] .fld input:focus,html[data-theme="dark"] .fld select:focus{background:#131313}
 html[data-theme="dark"] .card3 .b{background:var(--ko-accent)}
 html[data-theme="dark"] .fct a{color:#99b6d8}
 html[data-theme="dark"] .meter-t i{background:#131313}
@@ -638,6 +641,7 @@ html[data-theme="dark"] .pf-msg.ok{color:#b9d4c9}
 html[data-theme="dark"] .pf-msg.err{color:#d8a997}
 html[data-theme="dark"] .pf-note{color:var(--muted,#b1bdb8)}
 html[data-theme="dark"] .pf-load{color:var(--muted,#b1bdb8)}
+html[data-theme="dark"] .srcs a{color:#99b6d8}
 html[data-theme="dark"] .yn button[aria-pressed="true"]{background:var(--ko-accent)}
 html[data-theme="dark"] .tv-card{background:#131313}
 html[data-theme="dark"] .tv-plan:has(input:checked){background:#1d1c18}
