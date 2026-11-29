@@ -381,5 +381,7 @@ const MS = (() => {
   // Menyu belgisi sahifa ochilishida
   setTimeout(() => { supabase.rpc('kompas_admin_msg_overview').then(({ data }) => { const p = $('pMsg'); if (p && data) p.textContent = (data.cards || 0) + (data.checkouts7 || 0) }) }, 1500)
 
-  return { open, go, qsend, qcopy, qmark, tpl, prev, go2, hf, job, adm, unb }
+  function preset(t) { tab = t }
+
+  return { open, preset, go, qsend, qcopy, qmark, tpl, prev, go2, hf, job, adm, unb }
 })()

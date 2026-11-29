@@ -74,6 +74,18 @@ body{font-family:'Outfit','IBM Plex Sans',sans-serif;background:var(--bg);color:
 
 /* KPI */
 .kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:20px;}
+.td-card{margin-bottom:14px}
+.td-note{font-size:11px;color:var(--muted)}
+.td-list{display:flex;flex-direction:column}
+.td-row{display:flex;align-items:center;gap:12px;padding:12px 20px;border-top:1px solid var(--border);font-size:13.5px}
+.td-row:first-child{border-top:0}
+.td-n{font:700 20px 'JetBrains Mono','IBM Plex Sans',monospace;min-width:34px;text-align:center}
+.td-row.hot .td-n{color:var(--accent2,#c4622d)}
+.td-t{flex:1;line-height:1.45}.td-t small{display:block;color:var(--muted);font-size:11.5px}
+.td-empty{padding:16px 20px;font-size:13px;color:var(--muted)}
+@media(max-width:1200px) and (min-width:901px){.kpi-row{grid-template-columns:repeat(6,1fr)}.kpi-row>.kpi{grid-column:span 2}.kpi-row>.kpi:nth-child(n+4){grid-column:span 3}}
+@media(max-width:900px){.kpi-row>.kpi:nth-child(5):last-child{grid-column:1/-1}}
+@media(max-width:640px){.td-row{padding:10px 14px;gap:10px}.td-row .btn{padding:6px 10px}}
 .kpi{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;position:relative;overflow:hidden;}
 .kpi::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:14px 14px 0 0;}
 .kpi:nth-child(1)::after{background:var(--accent);}
@@ -292,44 +304,45 @@ body{font-family:'Outfit','IBM Plex Sans',sans-serif;background:var(--bg);color:
     <span class="sb-badge">ADMIN</span>
   </a>
   <nav class="sb-nav">
-    <div class="sb-grp">Asosiy</div>
+    <div class="sb-grp">Har kuni</div>
     <button class="sb-item active" onclick="nav('overview',this)">
       <span class="sb-icon">📊</span><span class="sb-label">Umumiy holat</span>
     </button>
-    <button class="sb-item" onclick="nav('lessons',this)">
-      <span class="sb-icon">🎬</span><span class="sb-label">Darslar</span>
+    <button class="sb-item" id="msNav" onclick="nav('announce',this)">
+      <span class="sb-icon">💬</span><span class="sb-label">Xabarlar</span>
+      <span class="sb-pill sp-red" id="pMsg">—</span>
     </button>
     <button class="sb-item" onclick="nav('regs',this)">
       <span class="sb-icon">👥</span><span class="sb-label">Foydalanuvchilar</span>
       <span class="sb-pill sp-gray" id="pRegs">—</span>
     </button>
-    <button class="sb-item" onclick="nav('labs',this)">
-      <span class="sb-icon">🧭</span><span class="sb-label">Lablar va narxlar</span>
-    </button>
     <button class="sb-item" onclick="nav('payments',this)">
       <span class="sb-icon">💳</span><span class="sb-label">Toʻlovlar</span>
       <span class="sb-pill sp-red" id="pPending">—</span>
     </button>
-    <div class="sb-grp">Boshqaruv</div>
+    <button class="sb-item" onclick="nav('analytics',this)">
+      <span class="sb-icon">📈</span><span class="sb-label">Analitika</span>
+    </button>
+    <div class="sb-grp">Kontent</div>
+    <button class="sb-item" onclick="nav('labs',this)">
+      <span class="sb-icon">🧭</span><span class="sb-label">Dasturlar va narxlar</span>
+    </button>
+    <button class="sb-item" onclick="nav('lessons',this)">
+      <span class="sb-icon">🎬</span><span class="sb-label">Darslar</span>
+    </button>
+    <button class="sb-item" id="vdNav" onclick="nav('videos',this)">
+      <span class="sb-icon">🎬</span><span class="sb-label">Videolar</span>
+    </button>
     <button class="sb-item" id="wsNav" onclick="nav('website',this)">
       <span class="sb-icon">🖥️</span><span class="sb-label">Vebsayt</span>
     </button>
     <button class="sb-item" id="lkNav" onclick="nav('look',this)">
       <span class="sb-icon">🎨</span><span class="sb-label">Dizayn</span>
     </button>
-    <button class="sb-item" id="vdNav" onclick="nav('videos',this)">
-      <span class="sb-icon">🎬</span><span class="sb-label">Videolar</span>
-    </button>
+    <div class="sb-grp">Tizim</div>
     <button class="sb-item" onclick="nav('waitlist',this)">
       <span class="sb-icon">🔔</span><span class="sb-label">Kutish roʻyxati</span>
       <span class="sb-pill sp-gray" id="pWait">—</span>
-    </button>
-    <button class="sb-item" id="msNav" onclick="nav('announce',this)">
-      <span class="sb-icon">💬</span><span class="sb-label">Xabarlar</span>
-      <span class="sb-pill sp-red" id="pMsg">—</span>
-    </button>
-    <button class="sb-item" onclick="nav('analytics',this)">
-      <span class="sb-icon">📈</span><span class="sb-label">Analitika</span>
     </button>
     <button class="sb-item" id="sysNav" onclick="nav('system',this)">
       <span class="sb-icon">🩺</span><span class="sb-label">Tizim</span>
@@ -342,7 +355,7 @@ body{font-family:'Outfit','IBM Plex Sans',sans-serif;background:var(--bg);color:
       <span class="sb-icon">🎓</span><span class="sb-label">Talaba koʻrinishi</span>
     </a>
     <a class="sb-item" href="master-lab-m0.html">
-      <span class="sb-icon">🧭</span><span class="sb-label">Master Lab M0</span>
+      <span class="sb-icon">🧭</span><span class="sb-label">Magistratura M0</span>
     </a>
   </nav>
   <div class="sb-foot">
@@ -364,12 +377,12 @@ body{font-family:'Outfit','IBM Plex Sans',sans-serif;background:var(--bg);color:
   <div class="tb">
     <button class="burger" type="button" aria-label="Menyu" onclick="document.body.classList.toggle('sb-open')">☰</button>
     <div class="tb-l">
-      <h1 id="pgTitle">Admin Dashboard</h1>
+      <h1 id="pgTitle">Umumiy holat</h1>
       <p id="pgDate">Yuklanmoqda...</p>
     </div>
     <div class="tb-r">
       <button class="btn bs" onclick="reload()" aria-label="Yangilash">🔄<span class="tx"> Yangilash</span></button>
-      <button class="btn bp" onclick="openMdl('lesson')" aria-label="Dars qoʻshish">+<span class="tx"> Dars qoʻshish</span></button>
+      <button class="btn bp" id="tbAdd" style="display:none" onclick="openMdl('lesson')" aria-label="Dars qoʻshish">+<span class="tx"> Dars qoʻshish</span></button>
     </div>
   </div>
 
@@ -377,12 +390,16 @@ body{font-family:'Outfit','IBM Plex Sans',sans-serif;background:var(--bg);color:
 
     <!-- OVERVIEW -->
     <div class="sec on" id="sec-overview">
+      <div class="card td-card" id="tdCard">
+        <div class="ch"><h2>Bugungi ishlar</h2><span class="td-note">Test hisoblari hisobga kirmaydi</span></div>
+        <div id="tdList" class="td-list"><div class="td-empty">Yuklanmoqda…</div></div>
+      </div>
       <div class="kpi-row">
-        <div class="kpi"><div class="kpi-ico">👥</div><div class="kpi-val" id="kS">—</div><div class="kpi-lbl">Jami talabalar</div><div class="kpi-sub ku">↑ Bu hafta</div></div>
-        <div class="kpi"><div class="kpi-ico">✅</div><div class="kpi-val" id="kA">—</div><div class="kpi-lbl">Faol talabalar</div><div class="kpi-sub kn">Bugun online</div></div>
-        <div class="kpi"><div class="kpi-ico">💰</div><div class="kpi-val" id="kR">—</div><div class="kpi-lbl">Bu oy daromad</div><div class="kpi-sub ku">↑ Oʻtgan oydan</div></div>
-        <div class="kpi"><div class="kpi-ico">📊</div><div class="kpi-val" id="kP">—</div><div class="kpi-lbl">Oʻrtacha jarayon (M0)</div><div class="kpi-sub kn">Barcha talabalar</div></div>
-        <div class="kpi"><div class="kpi-ico">⚠️</div><div class="kpi-val" id="kPend">—</div><div class="kpi-lbl">Tasdiq kutmoqda</div><div class="kpi-sub kd">Toʻlovlar</div></div>
+        <div class="kpi"><div class="kpi-ico">👥</div><div class="kpi-val" id="kS">—</div><div class="kpi-lbl">Talabalar</div><div class="kpi-sub kn" id="kSs">—</div></div>
+        <div class="kpi"><div class="kpi-ico">✅</div><div class="kpi-val" id="kA">—</div><div class="kpi-lbl">Faol obunachilar</div><div class="kpi-sub kn">Toʻlagan, muddati tugamagan</div></div>
+        <div class="kpi"><div class="kpi-ico">💰</div><div class="kpi-val" id="kR">—</div><div class="kpi-lbl">Shu oy daromad</div><div class="kpi-sub kn" id="kRs">—</div></div>
+        <div class="kpi"><div class="kpi-ico">📊</div><div class="kpi-val" id="kP">—</div><div class="kpi-lbl">M0 ni tugatgan</div><div class="kpi-sub kn">Oxirgi 7 kun</div></div>
+        <div class="kpi"><div class="kpi-ico">⚠️</div><div class="kpi-val" id="kPend">—</div><div class="kpi-lbl">Qoʻlda tasdiq kutmoqda</div><div class="kpi-sub kn">Click boʻlmagan toʻlovlar</div></div>
       </div>
       <div class="twin">
         <!-- Students table -->
@@ -422,7 +439,7 @@ body{font-family:'Outfit','IBM Plex Sans',sans-serif;background:var(--bg);color:
             </div>
           </div>
           <div class="card">
-            <div class="ch"><h2>⚡ Faoliyat lenti</h2><span style="font-size:11px;color:var(--muted)">Real-time</span></div>
+            <div class="ch"><h2>⚡ Oxirgi voqealar</h2></div>
             <div class="al" id="actFeed"></div>
           </div>
         </div>
@@ -646,7 +663,7 @@ body{font-family:'Outfit','IBM Plex Sans',sans-serif;background:var(--bg);color:
         <div class="mb" id="pubStats" style="font-size:13px;color:var(--muted)">Yuklanmoqda...</div>
       </div>
       <div class="card">
-        <div class="ch"><h2>🧭 Lablar va narxlar</h2></div>
+        <div class="ch"><h2>🧭 Dasturlar va narxlar</h2></div>
         <div class="mb" style="font-size:12.5px;color:var(--muted);padding-bottom:0;line-height:1.6">
           Oʻzgartirib “Saqlash”ni bosing: sayt sahifa keyingi ochilganda yangilanadi, deploy kerak emas.<br>
           <b>Narxlar</b>: bosh sahifa, narxlar sahifasi, Lab narx sahifalari va toʻlov sahifasi. 6 oylik boʻsh boʻlsa, bu tarif saytda koʻrsatilmaydi.<br>
@@ -940,8 +957,9 @@ async function init() {
   document.body.style.display = ''
 
   // Monitoring sidebar faqat toʻliq Admin uchun; serverdagi RPC baribir mustaqil tekshiradi.
+  // 2026-11-29: tekshiruv va kurs xaritasi parallel yuklanadi.
   const systemNav = document.getElementById('sysNav')
-  const { data: systemAdmin, error: systemErr } = await supabase.rpc('fn_is_admin')
+  const [{ data: systemAdmin, error: systemErr }] = await Promise.all([supabase.rpc('fn_is_admin'), loadCourseMap()])
   if (systemNav && (systemErr || systemAdmin !== true)) systemNav.style.display = 'none'
 
   // Sidebar admin nomi
@@ -950,13 +968,10 @@ async function init() {
   document.getElementById('sbName').textContent = profile?.full_name || name
   document.getElementById('sbAv').textContent   = name[0]?.toUpperCase() || 'A'
 
-  // Kurs xaritasini yuklash
-  await loadCourseMap()
-
-  // Barcha maʼlumotlarni yuklash
+  // Barcha maʼlumotlarni yuklash: bosh sahifa birinchi, qolganlari keyin (menyu belgilari uchun)
+  loadToday()
   await loadAll()
-  loadWaitlist().catch(() => {})
-  loadRegs().catch(() => {})
+  setTimeout(() => { loadWaitlist().catch(() => {}); loadRegs().catch(() => {}) }, 400)
 
   // Auth kuzatish
   onAuthChange(ev => { if (ev === 'SIGNED_OUT') window.location.href = APP_CONFIG.routes.login })
@@ -1628,7 +1643,7 @@ async function saveStudent() {
       .single()
 
     if (!profile) {
-      toast('⚠️ Bu email ro\'yxatdan o\'tmagan. Avval talaba register bo\'lishi kerak.')
+      toast('⚠️ Bu email roʻyxatdan oʻtmagan. Avval talaba roʻyxatdan oʻtishi kerak.')
       closeMdl('student')
       return
     }
@@ -1831,25 +1846,43 @@ async function loadSdActivity(userId) {
 //  7. KPI KARTALAR
 // ════════════════════════════════════════════════════════
 function renderKPIs() {
-  const total    = _allStudents.length
-  const active   = _allStudents.filter(s => s.payStatus === 'paid').length
+  // Talabalar soni va M0 ni RPC beradi (test hisoblarisiz): loadToday(). Bu yerda faqat toʻlovlar.
   const pending  = _allPayments.filter(needsAction).length
-  const revenue  = _allPayments
-    .filter(isRevenue)
-    .reduce((sum, p) => sum + (p.amount || 0), 0)
-
-  document.getElementById('kS').textContent    = total
-  document.getElementById('kA').textContent    = active
-  document.getElementById('kR').textContent    = revenue >= 1000000
-    ? (revenue / 1000000).toFixed(1) + 'M'
-    : formatMoney(revenue)
+  const rev = _allPayments.filter(isRevenue)
+  const now = new Date(), mon = (d) => { const x = new Date(d); return x.getFullYear() === now.getFullYear() && x.getMonth() === now.getMonth() }
+  const month = rev.filter(p => mon(p.created_at)).reduce((sum, p) => sum + (p.amount || 0), 0)
+  const total = rev.reduce((sum, p) => sum + (p.amount || 0), 0)
+  const fmt = (v) => v >= 1000000 ? (v / 1000000).toFixed(1) + 'M' : formatMoney(v)
+  document.getElementById('kR').textContent = fmt(month)
+  document.getElementById('kRs').textContent = 'Jami: ' + fmt(total) + ' soʻm'
   document.getElementById('kPend').textContent = pending
-    document.getElementById('pPending').textContent  = pending || '—'
+  document.getElementById('pPending').textContent = pending || '—'
+}
 
-  // Oʻrtacha jarayon: M0 boshlagan talabalar boʻyicha (id boʻyicha takrorsiz)
-  const seenP = {}; _allStudents.forEach(x => { seenP[x.id] = Math.max(seenP[x.id] || 0, x.progress || 0) })
-  const pv = Object.values(seenP).filter(v => v > 0)
-  document.getElementById('kP').textContent = pv.length ? Math.round(pv.reduce((a, b) => a + b, 0) / pv.length) + '%' : '—'
+// Bosh sahifa: "Bugungi ishlar" va talabalar soni (kompas_admin_msg_overview, test hisoblarisiz)
+async function loadToday() {
+  const list = document.getElementById('tdList')
+  try {
+    const { data: o, error } = await supabase.rpc('kompas_admin_msg_overview')
+    if (error) throw error
+    document.getElementById('kS').textContent = o.students
+    document.getElementById('kSs').textContent = '+' + (o.new7 || 0) + ' oxirgi 7 kunda'
+    document.getElementById('kA').textContent = o.paid
+    document.getElementById('kP').textContent = o.m0_done7
+    const pm = document.getElementById('pMsg'); if (pm) pm.textContent = (o.cards || 0) + (o.checkouts7 || 0) || '—'
+    const go = (tab) => `MS.preset('${tab}');nav('announce',document.getElementById('msNav'))`
+    const rows = []
+    if (o.checkouts7) rows.push([o.checkouts7, 'kishi toʻlov sahifasini ochib, toʻlamagan', 'Oxirgi 7 kun. Ularga birinchi navbatda yozing.', 'Koʻrish', go('checkouts'), true])
+    if (o.cards) rows.push([o.cards, 'ta murojaat kartasi qaroringizni kutyapti', 'A yoki B matnni tanlang, yoki oʻtkazib yuboring.', 'Navbat', go('queue'), true])
+    if (o.mail_failed) rows.push([o.mail_failed, 'ta email yuborilmadi', '5 marta urinildi. Xabarlar → Tarix da sababi bor.', 'Tarix', go('history'), true])
+    if (o.new7) rows.push([o.new7, 'kishi oxirgi 7 kunda roʻyxatdan oʻtdi', 'M0 ni boshlagan-boshlamaganini Foydalanuvchilar boʻlimida koʻrasiz.', 'Koʻrish', "nav('regs',null)", false])
+    if (o.no_email) rows.push([o.no_email, 'kishi emailini tasdiqlamagan', 'Ularga email bormaydi. Telegram yoki telefon qoladi.', '', '', false])
+    list.innerHTML = rows.length ? rows.map(([n, t, sub, btn, act, hot]) => `<div class="td-row${hot ? ' hot' : ''}"><div class="td-n">${n}</div>
+      <div class="td-t">${t}<small>${sub}</small></div>${btn ? `<button class="btn ${hot ? 'bp' : 'bs'} bsm" onclick="${act}">${btn}</button>` : ''}</div>`).join('')
+      : '<div class="td-empty">Bugun shoshilinch ish yoʻq. Choy damlasa boʻladi ☕</div>'
+  } catch (e) {
+    list.innerHTML = '<div class="td-empty">Yuklab boʻlmadi: ' + escHtml(e.message || String(e)) + '</div>'
+  }
 }
 
 // ════════════════════════════════════════════════════════
@@ -1908,7 +1941,7 @@ function renderActivity() {
 
   const el = document.getElementById('actFeed')
   if (!el) return
-  if (!feed.length) { el.innerHTML = '<div class="ai"><div class="at" style="color:var(--muted)">Hali faoliyat yo\'q</div></div>'; return }
+  if (!feed.length) { el.innerHTML = '<div class="ai"><div class="at" style="color:var(--muted)">Hali voqea yoʻq</div></div>'; return }
   el.innerHTML = feed.map(f =>
     `<div class="ai">
       <div class="adot" style="background:${f.color}"></div>
@@ -1932,9 +1965,11 @@ function nav(name, el) {
   const titles = {
     overview: 'Umumiy holat', students: 'Foydalanuvchilar',
     lessons: 'Darslar', payments: "Toʻlovlar", waitlist: 'Kutish roʻyxati',
-    announce: "Xabarlar", analytics: 'Analitika', regs: 'Foydalanuvchilar', labs: 'Lablar va narxlar', system: 'Tizim', website: 'Vebsayt', look: 'Dizayn', videos: 'Videolar'
+    announce: "Xabarlar", analytics: 'Analitika', regs: 'Foydalanuvchilar', labs: 'Dasturlar va narxlar', system: 'Tizim', website: 'Vebsayt', look: 'Dizayn', videos: 'Videolar'
   }
   document.getElementById('pgTitle').textContent = titles[name] || name
+  const tbAdd = document.getElementById('tbAdd'); if (tbAdd) tbAdd.style.display = name === 'lessons' ? '' : 'none'
+  if (name === 'overview') loadToday()
 
   // Darslar boʻlimiga kirilganda default kursni yuklash
   if (name === 'lessons') {
@@ -2046,7 +2081,7 @@ function editLesson(id) {
   document.getElementById('lFree').checked = !!l.is_free
   openMdl('lesson')
 }
-async function reload()  { await loadAll(); toast('🔄 Ma\'lumotlar yangilandi') }
+async function reload()  { loadToday(); await loadAll(); toast('🔄 Maʼlumotlar yangilandi') }
 async function doLogout() { await logout() }
 
 // ════════════════════════════════════════════════════════
