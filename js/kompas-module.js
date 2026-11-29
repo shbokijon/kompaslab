@@ -170,11 +170,12 @@
       c.appendChild(box);
       function go() {
         if (!window.KompasTgLink) return;
-        KompasTgLink.mountCard(box, {
+        var pr = KompasTgLink.mountCard(box, {
           title: "Davom etishni unutmaslik uchun",
           text: "Telegram botni ulang: M0 da toʻxtab qolsangiz, shu botga eslatma yozamiz. Haftasiga koʻpi bilan bitta.",
           hideKey: "kompas_tg_l1_hide_v1", hideDays: 30
         });
+        if (pr && pr.catch) pr.catch(function () { box.hidden = true; });
       }
       if (window.KompasTgLink) go();
       else { var s = document.createElement("script"); s.src = "js/tg-link.js"; s.onload = go; document.head.appendChild(s); }
