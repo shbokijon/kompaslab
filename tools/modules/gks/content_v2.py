@@ -381,8 +381,8 @@ M4 = {
         main="""<p>Har mezon 0–4 ball:</p>
 <ol><li><b>Formaga javob</b>: har bandga aniq javob bor.</li>
 <li><b>Dalil</b>: har asosiy daʼvo tekşiriladigan fakt bilan.</li>
-<li><b>Izçillik</b>: tajriba → dalil → maqsad → moslik zanjiri.</li>
-<li><b>Moslik</b>: “nega Koreya, nega şu dastur” aniq.</li>
+<li><b>Izçillik</b>: şaxsiy tajriba → dalil → maqsad → dasturga moslik zanjiri.</li>
+<li><b>Dasturga moslik</b>: “nega Koreya, nega şu dastur” aniq.</li>
 <li><b>Til</b>: tuşunarli, xatosiz, mubolağasiz.</li></ol>
 <p>""" + RUBRIC_NOTE + "</p>",
         take="Yakuniy versiya <b>5 mezon</b> bilan baholanadi. Matnni faqat siz özgartirasiz.",

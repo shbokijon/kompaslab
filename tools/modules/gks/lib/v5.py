@@ -2,7 +2,7 @@ from common import U27, G26, STD
 
 MOD = dict(
     title="Shaxsiy bayonot",
-    desc="GKS dasturi M5: GKS shaxsiy bayonot formasi, Kimlik → Dalil → Maqsad → Moslik tuzilmasi, birinchi qoralama, tahrir va o'zaro tahrir. Natija: yakuniy shaxsiy bayonot.",
+    desc="GKS dasturi M5: GKS shaxsiy bayonot formasi, Shaxsiy tajriba → Dalil → Maqsad → Dasturga moslik tuzilmasi, birinchi qoralama, tahrir va o'zaro tahrir. Natija: yakuniy shaxsiy bayonot.",
     lead="Shaxsiy bayonot GKS formasining savollariga javob beradi: siz kimsiz, nimani isbotlay olasiz, qayerga ketyapsiz va nega Koreya. Bu modulda uni M3 dagi dalillardan qurasiz va baholash mezoni bilan tahrir qilasiz.",
     hero="memo", weeks="3", next="O'quv rejasi",
     goals=[("memo", "Yakuniy shaxsiy bayonot", "forma talablariga mos, o'zingiz yozgan"),
@@ -27,22 +27,22 @@ MOD = dict(
              take="Bayonot formaning savollariga javob beradi; shablon va hajm chegarasini avval o'qing. Har bosqichdagi baholovchi bitta savolga javob izlaydi.",
              task="<ul><li>Forma shablonidagi barcha bandlarni ko'chiring va har biriga M3 inventaridan qaysi dalil javob berishini yozing.</li></ul>",
              ph="Band 1: ... → dalil: ... Band 2: ..."),
-        dict(t="Kimlik → Dalil → Maqsad → Moslik", short="Tuzilma", min=40, kind="🛠 Skelet", ic="compass",
+        dict(t="Shaxsiy tajriba → Dalil → Maqsad → Dasturga moslik", short="Tuzilma", min=40, kind="🛠 Skelet", ic="compass",
              hook="Tuzilmasiz bayonot xotiralar ro'yxatiga aylanadi. To'rt blokli skelet har paragrafga vazifa beradi.",
              body="""<div class="tbl"><table><thead><tr><th>Blok</th><th>Savol</th><th>Material</th></tr></thead><tbody>
-<tr><td><b>Kimlik</b></td><td>Siz kimsiz va qaysi savol sizni harakatga keltiradi?</td><td>M3 profil izohi, kuzatuv → savol</td></tr>
+<tr><td><b>Shaxsiy tajriba</b></td><td>Siz kimsiz va qaysi savol sizni harakatga keltiradi?</td><td>M3 profil izohi, kuzatuv → savol</td></tr>
 <tr><td><b>Dalil</b></td><td>Buni nimalar isbotlaydi?</td><td>2–3 STAR yozuvi</td></tr>
 <tr><td><b>Maqsad</b></td><td>O'qishdan keyin nima qilmoqchisiz?</td><td>Aniq lavozim, soha yoki loyiha turi</td></tr>
-<tr><td><b>Moslik</b></td><td>Nega Koreya, nega shu dastur, nega GKS?</td><td>M2 moslik dalillari</td></tr>
+<tr><td><b>Dasturga moslik</b></td><td>Nega Koreya, nega shu dastur, nega GKS?</td><td>M2 moslik dalillari</td></tr>
 </tbody></table></div>
 <h4>\"Nega Koreya\" savoliga kuchli javob</h4>
 <ul><li>Koreyadagi aniq soha yoki tajriba (masalan, sizning yo'nalishingizdagi sanoat yoki laboratoriya) va unga oid tekshiriladigan fakt.</li>
 <li>Universitet dasturidagi aniq fan yoki laboratoriya (M2 dan).</li>
 <li>Qaytgandan keyin bu bilimni qayerda qo'llashingiz.</li></ul>
 <div class="box warn">\"K-pop va dramalarni yaxshi ko'raman\" yoki \"Koreya rivojlangan davlat\" kabi umumiy sabablar dalil emas. Madaniy qiziqish bo'lsa, u bir jumla, asosiy sabab emas.</div>""",
-             take="To'rt blok: Kimlik, Dalil, Maqsad, Moslik. \"Nega Koreya\" javobi umumiy sabab emas, aniq soha, dastur va qaytgandan keyingi reja.",
+             take="To'rt qism: shaxsiy tajriba, dalil, maqsad, dasturga moslik. \"Nega Koreya\" javobi umumiy sabab emas, aniq soha, dastur va qaytgandan keyingi reja.",
              task="<ul><li>Har blok uchun 2–3 jumlalik skelet yozing. Har jumla yoniga qaysi dalilga tayanishini qavsda belgilang.</li></ul>",
-             ph="Kimlik: ... (M3 profil) Dalil: ... Maqsad: ... Moslik: ..."),
+             ph="Shaxsiy tajriba: ... (M3 profil) Dalil: ... Maqsad: ... Dasturga moslik: ..."),
         dict(t="Birinchi qoralama", short="Qoralama", min=60, kind="✍ Qoralama", ic="memo",
              hook="Birinchi qoralama yaxshi bo'lishi shart emas, to'liq bo'lishi shart. Tahrir faqat mavjud matn ustida ishlaydi.",
              body="""<h4>Skeletdan matnga</h4>
@@ -85,8 +85,8 @@ MOD = dict(
 <div class="tbl"><table><thead><tr><th>Mezon</th><th>4 ball</th></tr></thead><tbody>
 <tr><td>Formaga javob</td><td>Har bandga aniq javob bor</td></tr>
 <tr><td>Dalil</td><td>Har asosiy da'vo tekshiriladigan fakt bilan</td></tr>
-<tr><td>Izchillik</td><td>Kimlik → dalil → maqsad → moslik mantiqiy zanjir</td></tr>
-<tr><td>Moslik</td><td>\"Nega Koreya, nega shu dastur\" aniq va tekshiriladigan</td></tr>
+<tr><td>Izchillik</td><td>shaxsiy tajriba → dalil → maqsad → dasturga moslik mantiqiy zanjir</td></tr>
+<tr><td>Dasturga moslik</td><td>\"Nega Koreya, nega shu dastur\" aniq va tekshiriladigan</td></tr>
 <tr><td>Til</td><td>Tushunarli, xatosiz, mubolag'asiz</td></tr>
 </tbody></table></div>
 <h4>O'zaro tahrir tartibi</h4>
@@ -100,10 +100,10 @@ MOD = dict(
     ],
     tool=dict(id="quruvchi", short="Bayonot", h2="Bayonot quruvchi", sub="To'rt blok va to'liq matn. So'z hisoblagichi mo'ljal; forma chegarasi har doim ustun.",
               h3="Shaxsiy bayonot", tag="4 blok + matn", ic="memo", btn="Bayonotni saqlash", badge="Muallif", min=5,
-              fields=[dict(k="b1", label="Kimlik", type="area", ph=""),
+              fields=[dict(k="b1", label="Shaxsiy tajriba", type="area", ph=""),
                       dict(k="b2", label="Dalil", type="area", ph=""),
                       dict(k="b3", label="Maqsad", type="area", ph=""),
-                      dict(k="b4", label="Moslik: nega Koreya, nega shu dastur", type="area", ph=""),
+                      dict(k="b4", label="Dasturga moslik: nega Koreya, nega shu dastur", type="area", ph=""),
                       dict(k="full", label="To'liq matn", hint="ingliz yoki koreys tilida", type="area", wc="450-900", ph="")]),
     check=dict(h2="Bayonot nazorati", sub="Yakuniy versiyadan oldin.", h3="10 bandlik nazorat",
                items=["Forma shablonidagi har bandga javob bor.", "Hajm forma chegarasidan oshmaydi.",
