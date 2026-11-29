@@ -446,10 +446,27 @@ def pricing(lab):
   <script src="js/checkout.js" defer></script>
 </section>'''
 
-WHY_LAB_FAQ = ("Nega platforma nomida “Lab” bor?", "Lab soʻzi laboratoriyadan olingan: laboratoriyada savol qoʻyiladi, sinab koʻriladi, natija oʻlchanadi. Kompas Lab dasturlari ham shunday ishlaydi: har dars Topshiriq bilan tugaydi, har modul bitta tayyor hujjat bilan yopiladi va hujjat baholash mezoni (rubrika) bilan tekshiriladi.")
+# 2026-11-29 (asoschi): "Nega platforma nomida Lab bor?" savoli olib tashlandi ("Lab" emas "dastur" qarori).
+# Hamma dasturda oxirgi 3 savol bir xil: bosqich, obuna tugashi, toʻlov qaytarilishi (raqam va narx yoʻq).
+def pay_faq(stem, has_m0=True):
+    narx = f'<a href="{stem}-narxlar.html" data-snd="nav">Narxlar</a>'
+    why = "Yoʻq, chunki M0 bepul: toʻlashdan oldin dastur sizga mos kelishini tekshirasiz. " if has_m0 else "Yoʻq. "
+    return [
+        ("“1 ta bosqich” nimani ochadi?",
+         f"Navbatdagi bitta bosqich modullarini 30 kunga ochadi. Bosqichni erta tugatsangiz, keyingisini yangi toʻlov bilan darhol ochasiz. Hamma bosqichni bitta toʻlovda olmoqchi boʻlsangiz, sizga <b>Toʻliq dastur</b> qulay: hamma modul 6 oyga ochiladi. Tarkibi va narxi: {narx}."),
+        ("Obuna tugasa nima boʻladi?",
+         "Ochilgan modullar yopiladi, <b>javoblaringiz hisobingizda qoladi</b>. Avtomatik yechish yoʻq: keyingi davr uchun oʻzingiz toʻlaysiz va davom etasiz."),
+        ("Toʻlov qaytariladimi?",
+         why + "Istisno faqat <b>texnik xato</b>: pul ikki marta yechilgan, 72 soatda kirish ochilmagan yoki summa notoʻgʻri. Bunday holatda buyurtma raqami va Click chekini <a href=\"mailto:kompaslab.uz@gmail.com\" translate=\"no\">kompaslab.uz@gmail.com</a> ga yuboring: 5 ish kuni ichida koʻrib chiqiladi (<a href=\"oferta.html\">ommaviy oferta</a>)."),
+    ]
+
+def faq_items(pairs):
+    return "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in pairs)
 
 def faq(lab):
-    items = "".join(f"<details><summary>{esc(q)}</summary><p>{a}</p></details>" for q, a in lab["faq"] + [WHY_LAB_FAQ])
+    stem = lab["file"].replace(".html", "")
+    has_m0 = (ROOT / (stem + "-m0.html")).exists()
+    items = faq_items([(esc(q), a) for q, a in lab["faq"]] + pay_faq(stem, has_m0))
     src = ", ".join(f'<a href="{u}" target="_blank" rel="noopener">{esc(t)}</a>' for t, u in lab.get("sources", []))
     srcp = f'<p class="sources" style="text-align:center">Manbalar: {src}</p>' if src else ""
     return f'''<section id="savollar">

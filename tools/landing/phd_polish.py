@@ -1,7 +1,7 @@
 # PhD dasturi sahifasi alohida shablondan qurilgan (phd_source.html).
 # Bu skript unga umumiy dizayn qatlami, narx, qaytarish qoidasi va jonli maʼlumotni qoʻllaydi.
 import re
-from render import six_card, calc_html, MONTHLY_EXTRA, BASE_CSS, EXTRA_CSS, POLISH_CSS, ROOT, HERE, WHO_CARD, REFUND, FOOTER, LIVE_JS, WHY_LAB_FAQ, HONEST_NOTE, icon, polish, uz_fix, fmt
+from render import six_card, calc_html, MONTHLY_EXTRA, BASE_CSS, EXTRA_CSS, POLISH_CSS, ROOT, HERE, WHO_CARD, REFUND, FOOTER, LIVE_JS, pay_faq, faq_items, HONEST_NOTE, icon, polish, uz_fix, fmt
 
 Y, M = 1499000, 149000
 
@@ -58,11 +58,10 @@ def build():
     s = s.replace("<li>Bitta ariza siklini qamraydi: 6 oy</li>", "<li>6 oy davomida hamma modullarga kirish</li>").replace('<p class="desc">Bitta ariza sikli uchun: 6 oy</p>', '<p class="desc">Hamma bosqich bitta toʻlovda</p>')
     k = s.index("<!-- SAVOLLAR -->"); k = s.rindex("</section>", 0, k)
     s = s[:k] + '  <script src="js/checkout.js" defer></script>\n' + s[k:]
-    # savollar: «Nega dastur?»
-    q, a2 = WHY_LAB_FAQ
+    # savollar (2026-11-29): «Nega Lab?» olib tashlandi; oxirida hamma dasturdagi 3 ta toʻlov savoli
     i = s.index('<div class="faq')
     j = s.index("</div>", s.rindex("</details>", i, s.index("</section>", i)))
-    s = s[:j] + f"<details><summary>{q}</summary><p>{a2}</p></details>\n    " + s[j:]
+    s = s[:j] + faq_items(pay_faq("phd-lab")) + "\n    " + s[j:]
     # footer
     s = re.sub(r"<footer>.*?</footer>", FOOTER, s, count=1, flags=re.S)
     # CTA tugmalari
