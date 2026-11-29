@@ -9,7 +9,7 @@
 <meta name="description" content="Kompas Lab obunasini Click orqali toʻlash: tarif, summa va ochiladigan modullar.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Kompas Lab">
-<meta property="og:description" content="Bakalavr, Magistratura, PhD, GKS, USA va DAAD dasturlari: xorijiy universitet va stipendiyaga oʻzbek tilida tayyorgarlik. Har dasturda M0 bepul. Obuna: oylik yoki 6 oylik.">
+<meta property="og:description" content="Bakalavr, Magistratura, PhD, GKS, USA va DAAD dasturlari: xorijiy universitet va stipendiyaga oʻzbek tilida tayyorgarlik. Har dasturda M0 bepul. Tariflar: 1 ta bosqich yoki Toʻliq dastur.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Caladea:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -75,8 +75,19 @@
   <div class="wrap tv">
     <div class="tv-test" id="tvTest" hidden><b>Sinov rejimi.</b> Bu sahifani hozir faqat adminlar koʻradi. Toʻlov haqiqiy: pul yechiladi va obuna ochiladi.</div>
 
-    <div class="tv-card" id="tvGate">
-      <h2>Onlayn toʻlov hali ochilmagan</h2>
+    <div class="tv-card" id="tvLoad" aria-live="polite">
+      <h2>Toʻlov sahifasi yuklanmoqda</h2>
+      <p>Hisobingiz va narxlar tekshirilmoqda. Odatda bir necha soniya.</p>
+    </div>
+
+    <div class="tv-card" id="tvNet" hidden>
+      <h2>Server bilan aloqa uzildi</h2>
+      <p>Narx va hisob maʼlumoti yuklanmadi. Internetni tekshirib, qayta urinib koʻring. Toʻlov qilinmadi, pul yechilmadi.</p>
+      <div class="tv-row"><button type="button" class="btn btn-p" id="tvRetry">Qayta urinish</button><a class="btn btn-g" href="narxlar.html" data-tv-back>Narxlarga qaytish</a></div>
+    </div>
+
+    <div class="tv-card" id="tvGate" hidden>
+      <h2>Bu dastur hozircha sotuvda emas</h2>
       <p>Bu dastur uchun toʻlov hozircha qabul qilinmaydi. Bepul M0 dan boshlashingiz mumkin.</p>
       <div class="tv-row"><a class="btn btn-p" href="narxlar.html" data-tv-back>Narxlarga qaytish</a></div>
     </div>

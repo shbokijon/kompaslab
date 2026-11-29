@@ -1075,7 +1075,7 @@ document.querySelector('.sidebar').addEventListener('click', function (e) { if (
   var m = /[?&]tolov=([THS]?\d{1,18})/.exec(location.search);
   if (!m || !window.supabase) return;
   var ref = m[1], tries = 0;
-  var PLAN = { monthly: "Oylik", "6m": "6 oylik", yearly: "Yillik" };
+  var PLAN = { monthly: "1 ta bosqich", "6m": "Toʻliq dastur", yearly: "Yillik" };
   function ask() {
     tries++;
     window.supabase.rpc("fn_my_payment_status", { p_ref: ref }).then(function (r) {

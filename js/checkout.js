@@ -35,11 +35,17 @@
   CFG.stats = function () {
     if (statsP) return statsP;
     if (!window.supabase || typeof window.supabase.rpc !== "function") return (statsP = Promise.resolve({}));
+    statsFail = false;
     statsP = window.supabase.rpc("kompas_public_stats").then(function (r) {
-      return (r && !r.error && r.data && r.data.prices) || {};
-    }, function () { return {}; });
+      if (!r || r.error || !r.data || !r.data.prices) { statsFail = true; return {}; }
+      return r.data.prices;
+    }, function () { statsFail = true; return {}; });
     return statsP;
   };
+  // Tarmoq yoki baza xatosi: "sotuvda emas" bilan adashtirmaslik uchun (2026-11-29)
+  var statsFail = false;
+  CFG.statsFailed = function () { return statsFail; };
+  CFG.reset = function () { statsP = null; adminP = null; statsFail = false; };
   // Umumiy ruxsat (tugma kimga chiqishi mumkin): admin yoki ochiq sotuv
   CFG.canBuy = function () {
     if (CFG.MODE === "off") return Promise.resolve(false);
@@ -62,7 +68,7 @@
   };
   CFG.isTest = function () { return !open(); };
 
-  var LABEL = { monthly: "Oylik obunani toʻlash", "6m": "6 oylik obunani toʻlash" };
+  var LABEL = { monthly: "1 ta bosqichni toʻlash", "6m": "Toʻliq dasturni toʻlash" };
 
   function enhance() {
     var btns = document.querySelectorAll("[data-buy]");

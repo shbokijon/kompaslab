@@ -50,7 +50,7 @@
   var slug = q.get("lab"), plan = q.get("plan"), order = null;
 
   function show(id) {
-    ["tvGate", "tvLogin", "tvForm", "tvReady"].forEach(function (x) { if ($(x)) $(x).hidden = x !== id; });
+    ["tvLoad", "tvNet", "tvGate", "tvLogin", "tvForm", "tvReady"].forEach(function (x) { if ($(x)) $(x).hidden = x !== id; });
   }
   function say(t) { var m = $("tvMsg"); if (m) m.textContent = t || ""; }
 
@@ -136,7 +136,8 @@
 
   function init() {
     var S = window.KOMPAS_SALE;
-    if (!LABS[slug] || !S || !window.supabase) { show("tvGate"); return; }
+    if (!LABS[slug]) { show("tvGate"); return; }
+    if (!S || !window.supabase) { show("tvNet"); return; }
     $("tvLab").textContent = LABS[slug].name;
     $("tvBack").href = LABS[slug].page;
     Array.prototype.forEach.call(document.querySelectorAll("[data-tv-back]"), function (a) { a.href = LABS[slug].page; });
@@ -146,23 +147,37 @@
     S.isTestLab(slug).then(function (t) { if (t) $("tvTest").hidden = false; });
     track();
 
+    var retry = $("tvRetry");
+    if (retry && !retry._kl) { retry._kl = 1; retry.addEventListener("click", function () { show("tvLoad"); S.reset && S.reset(); check(); }); }
+    check();
+  }
+
+  var bound = false;
+  function check() {
+    var S = window.KOMPAS_SALE;
+    // 12 soniyada javob boʻlmasa, "hali ochilmagan" emas, aloqa xatosi koʻrsatiladi
+    var done = false, timer = setTimeout(function () { if (!done) show("tvNet"); }, 12000);
+    function fin(id) { done = true; clearTimeout(timer); if (id) show(id); }
     window.supabase.auth.getSession().then(function (r) {
       if (!r || !r.data || !r.data.session) {
         try { sessionStorage.setItem("returnTo", "tolov.html" + location.search); } catch (e) {}
         try { localStorage.setItem("kompas_return", JSON.stringify({ to: "tolov.html" + location.search, at: Date.now() })); } catch (e) {}
-        show("tvLogin"); return;
+        fin("tvLogin"); return;
       }
-      S.canBuyLab(slug).then(function (ok) {
-        if (!ok) { show("tvGate"); return; }
-        show("tvForm");
+      Promise.all([S.canBuyLab(slug), S.stats()]).then(function (v) {
+        if (S.statsFailed && S.statsFailed()) { fin("tvNet"); return; }
+        if (!v[0]) { fin("tvGate"); return; }
+        fin("tvForm");
+        if (bound) return;
+        bound = true;
         window.supabase.rpc("kompas_public_stats").then(function (x) {
           var p = x && x.data && x.data.prices && x.data.prices[slug];
           renderPlans(p);
         }, function () { say("Narxlar yuklanmadi. Sahifani yangilang."); });
         $("tvGo").addEventListener("click", create);
         $("tvEdit").addEventListener("click", function () { show("tvForm"); });
-      });
-    });
+      }, function () { fin("tvNet"); });
+    }, function () { fin("tvNet"); });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
