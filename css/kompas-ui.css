@@ -226,6 +226,9 @@ body[data-kview="hub"] main .map{display:none!important;}
 .kl-done.on{opacity:1;pointer-events:auto;}
 .kl-done-c{width:min(440px,100%);background:var(--surface,#fffefb);border-radius:24px;padding:30px 26px 24px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.25);transform:translateY(16px) scale(.97);transition:transform .45s var(--kl-ease);}
 .kl-done.on .kl-done-c{transform:none;}
+/* 2026-11-29: 1-dars tabrigida Telegram taklifi (js/kompas-module.js tgOffer) */
+.kl-done-c{max-height:94vh;overflow-y:auto}
+.kl-tg{margin-top:16px;text-align:left}.kl-done .kl-tg .ktg-card{margin:0;padding:14px 16px;gap:8px}.kl-done .kl-tg .ktg-ico,.kl-done .kl-tg .ktg-h{display:none}.kl-done .kl-tg .ktg-p{margin-bottom:10px}
 .kl-done svg{width:84px;height:84px;margin:0 auto 10px;display:block;}
 .kl-done svg circle{fill:none;stroke:#1a7a4a;stroke-width:4;stroke-dasharray:240;stroke-dashoffset:240;}
 .kl-done svg path{fill:none;stroke:#1a7a4a;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;}
@@ -707,3 +710,5 @@ header.top .kl-theme{margin-left:auto;margin-right:8px}
 /* Qator boʻlinishi (2026-11-20, asoschi): yolgʻiz soʻz qolmasin, sarlavha qatorlari muvozanatli */
 p,li,dd,td,.lead,.sub,.km-note{text-wrap:pretty}
 h1,h2,h3,h4,.mod-t,summary b{text-wrap:balance}
+html[data-theme="dark"] .kl-tg .ktg-card{background:#26231a;border-color:#3a3626}
+html[data-theme="dark"] .kl-tg .ktg-t{color:#f1ead6}html[data-theme="dark"] .kl-tg .ktg-p,html[data-theme="dark"] .kl-tg .ktg-h{color:#c9c0a8}

@@ -8,13 +8,13 @@ const UTM = "utm_source=bot&utm_medium=xat&utm_campaign=tg_welcome";
 
 // slug → [nom, M0 fayl prefiksi]
 const LABS: Record<string, [string, string]> = {
-  "master-lab": ["Master Lab", "master-lab"],
-  "bachelor-lab": ["Bachelor Lab", "bachelor-lab"],
-  "phd-lab": ["PhD Lab", "phd-lab"],
-  "gks-lab": ["GKS Lab", "gks-lab"],
-  "usa-lab": ["USA Lab", "usa-lab"],
-  "tadbirkor-talaba": ["Tadbirkor Talaba", "tadbirkor-talaba"],
-  "miggo": ["Musofir Lab", "musofir-lab"],
+  "master-lab": ["Magistratura dasturi", "master-lab"],
+  "bachelor-lab": ["Bakalavr dasturi", "bachelor-lab"],
+  "phd-lab": ["PhD dasturi", "phd-lab"],
+  "gks-lab": ["GKS dasturi", "gks-lab"],
+  "usa-lab": ["USA dasturi", "usa-lab"],
+  "tadbirkor-talaba": ["Tadbirkor Talaba dasturi", "tadbirkor-talaba"],
+  "miggo": ["Musofir dasturi", "musofir-lab"],
 };
 // kompas_user_state kaliti: kompas_<k>_m0_v1
 const STATE_KEY: Record<string, string> = {
@@ -70,7 +70,7 @@ export async function buildWelcome(sb: any, userId: string, tgUsername: string |
 
   if (active) {
     const c: any = (active as any).courses ?? {};
-    lines.push(`Sizda ${c.title ?? "Lab"} obunasi bor. Muddat va bosqich: /holat`);
+    lines.push(`Sizda ${c.title ?? "dastur"} obunasi bor. Muddat va bosqich: /holat`);
     button = { text: "Kabinetni ochish →", url: url("dashboard.html") };
   } else if (slug && LABS[slug]) {
     const [title, pre] = LABS[slug];
@@ -88,7 +88,7 @@ export async function buildWelcome(sb: any, userId: string, tgUsername: string |
       button = { text: "1-darsni boshlash →", url: url(`${pre}-m0-1.html`) };
     }
   } else {
-    lines.push("Qaysi Lab sizga mosligini kabinetdagi savol aniqlab beradi.");
+    lines.push("Qaysi dastur sizga mos kelishini kabinetdagi savol aniqlab beradi.");
     button = { text: "Kabinetni ochish →", url: url("dashboard.html") };
   }
 
@@ -96,6 +96,7 @@ export async function buildWelcome(sb: any, userId: string, tgUsername: string |
     "Bu chatga nima keladi:",
     "• toʻlovingiz qabul qilinganda tasdiq",
     "• obunangiz muddati tugashidan oldin eslatma",
+    "• M0 da toʻxtab qolsangiz, davom etish uchun eslatma (haftasiga koʻpi bilan bitta)",
     "• savolingizga jamoa javobi (savolni shu yerga yozing)",
     "",
     "/holat: obuna holati\n/toxtat: eslatmalarni oʻchirish");

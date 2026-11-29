@@ -8,7 +8,8 @@
  *   KompasTgLink.isLinked()            → Promise<boolean>
  *   KompasTgLink.prepare(aEl)          → tokenni oldindan olib, <a> ga havola qoʻyadi
  *   KompasTgLink.watch(onLinked)       → 3 daqiqagacha har 3 soniyada tekshiradi
- *   KompasTgLink.mountCard(containerEl)→ ulanmagan boʻlsa kabinet kartasini chizadi
+ *   KompasTgLink.mountCard(containerEl, opts?)→ ulanmagan boʻlsa kartani chizadi
+ *     opts (2026-11-29): { title, text, hideKey, hideDays } — M0 1-dars tabrigida boshqa matn bilan
  */
 (function () {
   "use strict";
@@ -79,9 +80,11 @@
   var ICON = "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#2d4a3e\" d=\"M21.5 4.2 2.9 11.4c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.2zM9.7 14.4l-.4 4-1.4-4.6 10.6-6.7z\"/></svg>";
   var HIDE_KEY = "kompas_tg_card_hide_v1";
 
-  async function mountCard(box) {
+  async function mountCard(box, opts) {
     if (!box) return;
-    try { if (localStorage.getItem(HIDE_KEY) && Date.now() - Number(localStorage.getItem(HIDE_KEY)) < 7 * 864e5) return; } catch (e) {}
+    opts = opts || {};
+    var hk = opts.hideKey || HIDE_KEY, hd = opts.hideDays || 7;
+    try { if (localStorage.getItem(hk) && Date.now() - Number(localStorage.getItem(hk)) < hd * 864e5) return; } catch (e) {}
     if (!(await uid())) return;
     if (await isLinked()) return;
     if (!document.getElementById("ktg-css")) {
@@ -91,8 +94,8 @@
       "<div class=\"ktg-card\" role=\"region\" aria-label=\"Telegram bot\">" +
         "<div class=\"ktg-ico\">" + ICON + "</div>" +
         "<div class=\"ktg-b\">" +
-          "<p class=\"ktg-t\">Telegram botni hisobingizga ulang</p>" +
-          "<p class=\"ktg-p\">Toʻlovingiz qabul qilingani, obunangiz muddati va savollaringizga javob shu botga keladi. Bot faqat sizning hisobingizga oid xabar yozadi.</p>" +
+          "<p class=\"ktg-t\">" + (opts.title || "Telegram botni hisobingizga ulang") + "</p>" +
+          "<p class=\"ktg-p\">" + (opts.text || "Toʻlovingiz qabul qilingani, obunangiz muddati va savollaringizga javob shu botga keladi. Bot faqat sizning hisobingizga oid xabar yozadi.") + "</p>" +
           "<a class=\"ktg-btn\" id=\"ktgBtn\" href=\"https://t.me/" + BOT + "\">Telegramda ulash</a>" +
           "<span class=\"ktg-h\" id=\"ktgHint\">Telegram ochiladi: «Start» (Boshlash) tugmasini bosing.</span>" +
         "</div>" +
@@ -108,7 +111,7 @@
       });
     });
     document.getElementById("ktgX").addEventListener("click", function () {
-      try { localStorage.setItem(HIDE_KEY, String(Date.now())); } catch (e) {}
+      try { localStorage.setItem(hk, String(Date.now())); } catch (e) {}
       box.hidden = true;
     });
   }

@@ -121,7 +121,7 @@ const T = {
     "Havola eskirgan yoki allaqachon ishlatilgan. Kabinetda «Telegramda ulash» tugmasini qayta bosing (havola 15 daqiqa amal qiladi).",
   notLinked:
     "Hisobingiz hali ulanmagan. Saytdagi kabinetda «Telegramda ulash» tugmasini bosing: " + SITE,
-  noSubs: "Faol obuna topilmadi. M0 modullari har Labda bepul: " + SITE,
+  noSubs: "Faol obuna topilmadi. M0 har dasturda bepul: " + SITE,
   help:
     "Savolingizni bitta xabarda yozing, jamoaga yetkazaman. Odatda 1–2 ish kunida javob beramiz.\n" +
     "Toʻlov boʻyicha savolda toʻlov raqamini (masalan, T12) ham yozing.",
@@ -164,7 +164,7 @@ async function statusText(userId: string): Promise<string> {
   const rows = (data ?? []).filter((e) => !e.frozen_at && (!e.expires_at || Date.parse(e.expires_at) > now));
   if (!rows.length) return T.noSubs;
 
-  const plan: Record<string, string> = { monthly: "Oylik", "6m": "6 oylik" };
+  const plan: Record<string, string> = { monthly: "1 ta bosqich", "6m": "Toʻliq dastur" };
   const lines: string[] = ["Faol obunalar:\n"];
   for (const e of rows) {
     // deno-lint-ignore no-explicit-any
@@ -177,7 +177,7 @@ async function statusText(userId: string): Promise<string> {
     const exp = e.expires_at
       ? new Date(e.expires_at).toLocaleDateString("ru-RU", { timeZone: "Asia/Tashkent" })
       : "muddatsiz";
-    lines.push(`${c.title ?? "Lab"} — ${tarif}\nMuddat: ${exp} gacha`);
+    lines.push(`${c.title ?? "dastur"}: ${tarif}\nMuddat: ${exp} gacha`);
   }
   return lines.join("\n");
 }
@@ -186,6 +186,7 @@ async function statusText(userId: string): Promise<string> {
 type Variant = { t: string; kb?: [string, string][] };
 const SEG: Record<string, string> = {
   pay_failed: "🔴 Toʻlov oʻtmadi",
+  checkout_left: "🟡 Toʻlov sahifasini ochdi, buyurtma yoʻq",
   m0_done: "🟢 M0 tugadi, toʻlov yoʻq",
   m0_stalled: "🟠 M0 da toʻxtadi",
   reg_no_m0: "⚪️ Roʻyxatdan oʻtdi, M0 ochmadi",

@@ -162,6 +162,23 @@
     dlg.innerHTML = '<div class="kl-done-c"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38"/><path d="M26 43 L37 54 L59 31"/></svg><span class="kl-xp">+' + DXP + ' XP</span><h2 id="klDoneT">' + esc(lname(i)) + ' yakunlandi</h2><p>' + (i < N - 1 ? "Keyingisi: " + esc(lname(i + 1)) + ". " + esc(L[i + 1].title) : (W ? "Hamma javoblar tayyor. Natijangiz hisoblandi." : "Hamma darslar oʻqildi. Endi vositalar va qaror.")) + '</p><a class="btn btn-p" rel="next" data-dir="next" href="' + next[0] + '">' + (i < N - 1 ? (W ? "Keyingi " + UNIT + "ga oʻtish" : "Keyingi darsga oʻtish") : (W ? "Natijamni koʻrish" : "Yakuniy bosqichga oʻtish")) + '</a><button type="button" class="btn btn-g" data-close>' + (W ? "Shu yerda qolish" : "Shu darsda qolish") + '</button></div>';
     body.appendChild(dlg);
     function close() { dlg.classList.remove("on"); }
+    // 2026-11-29 (asoschi): 1-dars tugaganda Telegram botni ulash taklifi (ulanmagan va kirgan boʻlsa).
+    // Sabab: 32 foydalanuvchidan 5 tasi ulangan, davom etish eslatmasi qolganlarga yetmaydi.
+    function tgOffer() {
+      var box = el("div", "kl-tg"); box.hidden = true;
+      var c = $(".kl-done-c", dlg); if (!c) return;
+      c.appendChild(box);
+      function go() {
+        if (!window.KompasTgLink) return;
+        KompasTgLink.mountCard(box, {
+          title: "Davom etishni unutmaslik uchun",
+          text: "Telegram botni ulang: M0 da toʻxtab qolsangiz, shu botga eslatma yozamiz. Haftasiga koʻpi bilan bitta.",
+          hideKey: "kompas_tg_l1_hide_v1", hideDays: 30
+        });
+      }
+      if (window.KompasTgLink) go();
+      else { var s = document.createElement("script"); s.src = "js/tg-link.js"; s.onload = go; document.head.appendChild(s); }
+    }
     dlg.addEventListener("click", function (e) { if (e.target === dlg || e.target.hasAttribute("data-close")) close(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
     var cb = $("[data-complete]", art);
@@ -172,6 +189,7 @@
           was = true;
           var st = $(".kl-steps a.cur i", head); if (st) st.textContent = "✓";
           dlg.classList.add("on"); setTimeout(function () { var a = $("a", dlg); if (a) a.focus(); }, 60);
+          if (i === 0) tgOffer();
           if (window.KSfx) setTimeout(function () { KSfx.play("chime"); }, 520);
         }
       }, 80);
