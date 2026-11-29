@@ -47,6 +47,30 @@
   body{background:#fff;} .artifact{border:none;padding:0;} .paper{border:none;padding:0;font-size:11pt;}
 }
 
+/* GKS v2 (2026-11-28): qisqa dars, ⓘ, video joyi, keyingi qadam */
+.mv-i{margin-top:12px;border:1px solid var(--border);border-radius:12px;background:var(--bg);font-size:14px}
+.mv-i>summary{cursor:pointer;list-style:none;padding:9px 12px;font-weight:700;color:var(--muted)}
+.mv-i>summary::-webkit-details-marker{display:none}
+.mv-i>summary::before{content:"\24D8";display:inline-block;margin-right:7px;color:var(--accent);font-weight:800}
+.mv-i[open]>summary{border-bottom:1px solid var(--border)}
+.mv-i>div{padding:10px 12px}
+.mv-i .box,.mv-i .tbl{margin:8px 0}
+.mv-take{font-size:16.5px;line-height:1.5}
+.mv-take ul,.mv-i ul{margin:6px 0 0;padding-left:20px}
+.mv-next{background:var(--surface);border:2px solid var(--accent);border-radius:20px;padding:20px 22px}
+.mv-next h2{margin-top:0}
+.mv-next .mv-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.mv-next .mv-k{background:var(--accent-lit);border-radius:14px;padding:12px 14px;margin:10px 0;font-size:15.5px}
+.mv-next ul.mv-lock{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.mv-next ul.mv-lock li{font-size:14.5px;color:var(--muted)}
+.mv-small{font-size:12.5px;color:var(--muted)}
+.mv-next details.mv-trk{border:1px solid var(--border);border-radius:14px;padding:10px 14px;margin:8px 0;background:var(--bg)}
+.mv-next details.mv-trk>summary{cursor:pointer;font-weight:700}
+.mv-next details.mv-mine{border:2px solid var(--accent)}
+[data-kvideo]:empty{display:none}
+.l-body .panel>ol,.l-body .panel>ul{padding-left:24px;margin:8px 0}
+.l-body .panel>ol>li,.l-body .panel>ul>li{margin:4px 0}
+
 .path.pn{--pn:8;}
 </style>
 </head>
@@ -63,7 +87,7 @@
   <div class="xp-bar"><i id="xpBar"></i></div>
 </header>
 
-<main>
+<main data-kv-lab="gks-lab" data-kv-mod="4">
 <div class="wrap">
 
   <div class="hero">
@@ -72,7 +96,7 @@
         <div class="crumb"><a href="index.html">Kompas Lab</a> · <a href="gks-lab.html">GKS dasturi</a> · Modul 4-U</div>
         <span class="badge" style="background:var(--accent-lit);color:var(--accent)">III bosqich · Trek U · Bakalavr</span>
         <h1>Shaxsiy bayonot</h1>
-        <p class="lead">Bakalavriat trekida shaxsiy bayonot ogʻirlik markazi: komissiya sizni asosan shu matn orqali taniydi. Bu modulda uni M3-U dagi dalillardan qurasiz va baholash mezoni bilan tahrir qilasiz.</p>
+        <p class="lead">Bakalavr trekida komissiya sizni asosan shaxsiy bayonot orqali taniydi. Bu modulda sizning bayonotingizni M3-U dagi dalillardan qurasiz va baholash mezoni bilan tahrir qilasiz.</p>
         <div class="facts"><span class="fact"><b>5</b> dars</span><span class="fact">~<b>3</b> hafta</span><span class="fact">Trek: <b>U</b></span><span class="fact"><b>250</b> XP</span></div>
       </div>
       <img class="hero-art float" src="img/3d/memo.webp" width="160" height="160" alt="" loading="lazy">
@@ -97,7 +121,9 @@
   <section id="darslar">
     <h2>Darslar</h2>
     <p class="sub">Har dars toʻrt qismdan iborat: Diqqat, Asosiy qism, Xulosa va Topshiriq. Javoblaringiz hisobingizda saqlanadi, Kompas Lab jamoasi ularni koʻra oladi.</p>
-    
+    <details class="mv-i"><summary>Bu modul nima qilmaydi</summary><div><ul><li>Hujjatlaringizni siz uchun toʻldirmaydi va tekshirmaydi.</li>
+<li>Tavsiya xatini yozib bermaydi.</li>
+<li>Yoʻriqnomaning oʻrnini bosmaydi. Faktlar 31.10.2026 holatiga; topshirishdan oldin oʻz siklingiz yoʻriqnomasini oʻqing.</li></ul></div></details>
     <div class="lessons">
 
       <!-- 4.1 -->
@@ -105,14 +131,19 @@
         <button class="l-head" type="button" aria-expanded="false">
           <span class="l-ic"><img src="img/3d/scroll.webp" width="160" height="160" alt="" loading="lazy"><span class="ok">✓</span></span>
           <span><span class="l-n">Dars 4.1</span><span class="l-t" style="display:block">GKS shaxsiy bayonoti formasi</span>
-            <span class="l-m"><span class="tag">⏱ 30 daqiqa</span><span class="tag">📋 Forma</span><span class="tag xp">+24 XP</span></span></span>
+            <span class="l-m"><span class="tag">~10 daqiqa</span><span class="tag">Forma</span><span class="tag xp">+24 XP</span></span></span>
           <span class="chev">▾</span>
         </button>
         <div class="l-body">
           <div class="tabs" role="tablist"><button class="tab" role="tab">Diqqat<i class="seen"></i></button><button class="tab" role="tab">Asosiy qism<i class="seen"></i></button><button class="tab" role="tab">Xulosa<i class="seen"></i></button><button class="tab" role="tab">Topshiriq<i class="seen"></i></button></div>
-          <div class="panel"><div class="hook">Koʻp nomzod bayonotni erkin insho deb yozadi va formadagi savollarning yarmiga javob bermaydi. Baholovchi esa aynan shu savollar boʻyicha oʻqiydi.</div></div>
+          <div class="panel"><div class="hook">Koʻp nomzod bayonotni erkin insho kabi yozadi va formadagi savollarning yarmiga javob bermaydi. Baholovchi esa aynan shu savollar boʻyicha oʻqiydi. <b>Bu darsda</b> forma bandlarini dalillaringizga boʻlib chiqasiz.</div></div>
           <div class="panel">
-<h4>Forma haqida faktlar</h4>
+<div data-kvideo="l1"></div>
+<ol><li>Shaxsiy bayonot GKS formalaridan biri: 2027 GKS-U dasturida <b>2-forma</b>.</li>
+<li>2027 GKS-U yoʻriqnomasiga koʻra ingliz yoki koreys tilida yoziladi.</li>
+<li>Bandlar va hajm chegarasi forma shablonining oʻzida. Avval shablonni yuklab oling.</li></ol>
+<p>Har bosqichda (elchixona, NIIED, universitet) baholovchi bitta savolga javob izlaydi: bu odam Koreyada oʻqishni uddalaydimi va stipendiyani maqsadiga ishlatadimi?</p>
+<details class="mv-i"><summary>Batafsil va manbalar</summary><div><h4>Forma haqida faktlar</h4>
 <ul><li>Shaxsiy bayonot GKS ning toʻldiriladigan formalaridan biri: 2027 GKS-U dasturida 2-forma, GKS-G dasturida ham formalar roʻyxatida.</li>
 <li>2027 GKS-U yoʻriqnomasiga koʻra ingliz yoki koreys tilida yozilishi mumkin.</li>
 <li>Forma bandlari va hajm chegarasi forma shablonining oʻzida. Ishni boshlashdan oldin shablonni yuklab olib, har bandni alohida yozib chiqing.</li></ul>
@@ -123,10 +154,10 @@
 <tr><td>Kim va nega: motivatsiya, dalil, qadriyat, Koreya tanlovi</td><td>Nima va qanday: oʻqish va tadqiqot rejasi, vaqt boʻyicha</td></tr>
 <tr><td>Oʻtmish va hozir ogʻirroq</td><td>Kelajak ogʻirroq</td></tr></tbody></table></div>
 <p>Ikkala hujjat bir-birini takrorlamasin, lekin zid ham boʻlmasin.</p>
-<div class="srcs">Manba: <a href="https://www.mofa.go.kr/ca-en/brd/m_5231/view.do?seq=761813" target="_blank" rel="noopener">2027 GKS-U eʼloni va yoʻriqnomasi (Koreya TIV sayti, 10.09.2026)</a>; <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a>.</div>
+<div class="srcs">Manba: <a href="https://www.mofa.go.kr/ca-en/brd/m_5231/view.do?seq=761813" target="_blank" rel="noopener">2027 GKS-U eʼloni va yoʻriqnomasi (Koreya TIV sayti, 10.09.2026)</a>; <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a>.</div></div></details>
           </div>
-          <div class="panel"><div class="take"><img src="img/3d/scroll.webp" width="160" height="160" alt="" loading="lazy"><p>Bayonot formaning savollariga javob beradi; shablon va hajm chegarasini avval oʻqing. Har bosqichdagi baholovchi bitta savolga javob izlaydi.</p></div></div>
-          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>Forma shablonidagi barcha bandlarni koʻchiring va har biriga M3 inventaridan qaysi dalil javob berishini yozing.</li></ul>
+          <div class="panel"><div class="take"><img src="img/3d/scroll.webp" width="160" height="160" alt="" loading="lazy"><div class="mv-take">Bayonot <b>forma savollariga</b> javob beradi. Shablon va hajm chegarasini avval oʻqing.</div></div></div>
+          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>Forma shablonidagi bandlarni koʻchiring.</li><li>Har bandga M3-U dagi qaysi dalil javob berishini yozing.</li></ul>
             <textarea data-save="a1" placeholder="Band 1: ... → dalil: ... Band 2: ..."></textarea></div></div>
           <div class="l-foot"><span class="hint" data-hint></span><button class="btn btn-p" type="button" data-complete="l1">Darsni yakunlash · +24 XP</button></div>
         </div>
@@ -136,14 +167,22 @@
         <button class="l-head" type="button" aria-expanded="false">
           <span class="l-ic"><img src="img/3d/compass.webp" width="160" height="160" alt="" loading="lazy"><span class="ok">✓</span></span>
           <span><span class="l-n">Dars 4.2</span><span class="l-t" style="display:block">Shaxsiy tajriba → Dalil → Maqsad → Dasturga moslik</span>
-            <span class="l-m"><span class="tag">⏱ 40 daqiqa</span><span class="tag">🛠 Skelet</span><span class="tag xp">+24 XP</span></span></span>
+            <span class="l-m"><span class="tag">~12 daqiqa</span><span class="tag">Tuzilma</span><span class="tag xp">+24 XP</span></span></span>
           <span class="chev">▾</span>
         </button>
         <div class="l-body">
           <div class="tabs" role="tablist"><button class="tab" role="tab">Diqqat<i class="seen"></i></button><button class="tab" role="tab">Asosiy qism<i class="seen"></i></button><button class="tab" role="tab">Xulosa<i class="seen"></i></button><button class="tab" role="tab">Topshiriq<i class="seen"></i></button></div>
-          <div class="panel"><div class="hook">Tuzilmasiz bayonot xotiralar roʻyxatiga aylanadi. Toʻrt qismli tuzilma har paragrafga vazifa beradi.</div></div>
+          <div class="panel"><div class="hook">Tuzilmasiz bayonot xotiralar roʻyxatiga aylanadi va baholovchi asosiy fikrni topa olmaydi. <b>Bu darsda</b> bayonotni toʻrt qismga boʻlib, har qismga material tanlaysiz.</div></div>
           <div class="panel">
-<div class="tbl"><table><thead><tr><th>Blok</th><th>Savol</th><th>Material</th></tr></thead><tbody>
+<div data-kvideo="l2"></div>
+<div class="tbl"><table><thead><tr><th>Qism</th><th>Savol</th><th>Material</th></tr></thead><tbody>
+<tr><td>Shaxsiy tajriba</td><td>Siz kimsiz, qaysi savol sizni harakatga keltiradi?</td><td>M3 profil izohi</td></tr>
+<tr><td>Dalil</td><td>Buni nima isbotlaydi?</td><td>2–3 STAR yozuvi</td></tr>
+<tr><td>Maqsad</td><td>Oʻqishdan keyin nima qilasiz?</td><td>Aniq soha yoki lavozim</td></tr>
+<tr><td>Dasturga moslik</td><td>Nega Koreya, nega shu dastur?</td><td>M2 moslik dalili</td></tr>
+</tbody></table></div>
+<p>“Nega Koreya” savoliga sohadagi aniq fakt, dasturdagi aniq fan va qaytgandan keyingi reja bilan javob bering. Madaniy qiziqishga bir jumla yetadi.</p>
+<details class="mv-i"><summary>Batafsil va manbalar</summary><div><div class="tbl"><table><thead><tr><th>Blok</th><th>Savol</th><th>Material</th></tr></thead><tbody>
 <tr><td><b>Kimlik</b></td><td>Siz kimsiz va qaysi savol sizni harakatga keltiradi?</td><td>M3 profil izohi, kuzatuv → savol</td></tr>
 <tr><td><b>Dalil</b></td><td>Buni nimalar isbotlaydi?</td><td>2–3 STAR yozuvi</td></tr>
 <tr><td><b>Maqsad</b></td><td>Oʻqishdan keyin nima qilmoqchisiz?</td><td>Aniq lavozim, soha yoki loyiha turi</td></tr>
@@ -153,10 +192,10 @@
 <ul><li>Koreyadagi aniq soha yoki tajriba (masalan, sizning yoʻnalishingizdagi sanoat yoki laboratoriya) va unga oid tekshiriladigan fakt.</li>
 <li>Universitet dasturidagi aniq fan yoki laboratoriya (M2 dan).</li>
 <li>Qaytgandan keyin bu bilimni qayerda qoʻllashingiz.</li></ul>
-<div class="box warn">"K-pop va dramalarni yaxshi koʻraman" yoki "Koreya rivojlangan davlat" kabi umumiy sabablar dalil emas. Madaniy qiziqish boʻlsa, u bir jumla, asosiy sabab emas.</div>
+<div class="box warn">"K-pop va dramalarni yaxshi koʻraman" yoki "Koreya rivojlangan davlat" kabi umumiy sabablar dalil emas. Madaniy qiziqish boʻlsa, u bir jumla, asosiy sabab emas.</div></div></details>
           </div>
-          <div class="panel"><div class="take"><img src="img/3d/compass.webp" width="160" height="160" alt="" loading="lazy"><p>Toʻrt qism: shaxsiy tajriba, dalil, maqsad va dasturga moslik. "Nega Koreya" javobi umumiy sabab emas, aniq soha, dastur va qaytgandan keyingi reja.</p></div></div>
-          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>Har blok uchun 2–3 jumlalik skelet yozing. Har jumla yoniga qaysi dalilga tayanishini qavsda belgilang.</li></ul>
+          <div class="panel"><div class="take"><img src="img/3d/compass.webp" width="160" height="160" alt="" loading="lazy"><div class="mv-take">Toʻrt qism: <b>shaxsiy tajriba, dalil, maqsad, dasturga moslik</b>. Har qism dalilga tayanadi.</div></div></div>
+          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>Har qism uchun 2–3 jumlalik skelet yozing.</li><li>Har jumla yoniga qaysi dalilga tayanishini qavsda belgilang.</li></ul>
             <textarea data-save="a2" placeholder="Kimlik: ... (M3 profil) Dalil: ... Maqsad: ... Moslik: ..."></textarea></div></div>
           <div class="l-foot"><span class="hint" data-hint></span><button class="btn btn-p" type="button" data-complete="l2">Darsni yakunlash · +24 XP</button></div>
         </div>
@@ -166,14 +205,20 @@
         <button class="l-head" type="button" aria-expanded="false">
           <span class="l-ic"><img src="img/3d/memo.webp" width="160" height="160" alt="" loading="lazy"><span class="ok">✓</span></span>
           <span><span class="l-n">Dars 4.3</span><span class="l-t" style="display:block">Birinchi qoralama</span>
-            <span class="l-m"><span class="tag">⏱ 60 daqiqa</span><span class="tag">✍ Qoralama</span><span class="tag xp">+24 XP</span></span></span>
+            <span class="l-m"><span class="tag">~15 daqiqa</span><span class="tag">Qoralama</span><span class="tag xp">+24 XP</span></span></span>
           <span class="chev">▾</span>
         </button>
         <div class="l-body">
           <div class="tabs" role="tablist"><button class="tab" role="tab">Diqqat<i class="seen"></i></button><button class="tab" role="tab">Asosiy qism<i class="seen"></i></button><button class="tab" role="tab">Xulosa<i class="seen"></i></button><button class="tab" role="tab">Topshiriq<i class="seen"></i></button></div>
-          <div class="panel"><div class="hook">Birinchi qoralama yaxshi boʻlishi shart emas, toʻliq boʻlishi shart. Tahrir faqat mavjud matn ustida ishlaydi.</div></div>
+          <div class="panel"><div class="hook">Birinchi qoralamaning vazifasi toʻliq boʻlishi: tahrir faqat bor matn ustida ishlaydi. <b>Bu darsda</b> skeletni toʻliq matnga aylantirasiz.</div></div>
           <div class="panel">
-<h4>Rejadan toʻliq matnga</h4>
+<div data-kvideo="l3"></div>
+<ol><li>Har qismni bitta paragrafga aylantiring, birinchi jumla qismning asosiy fikri.</li>
+<li>Har paragrafda kamida bitta aniq fakt: raqam, nom yoki sana.</li>
+<li>Paragraflarni ulang: oldingi dalil keyingi maqsadga qanday olib keladi?</li>
+<li>Bir oʻtirishda yozing, tahrirni ertaga qoldiring.</li></ol>
+<p>Iqtibos, lugʻat taʼrifi yoki “bolaligimdan” bilan boshlamang. Boshlanish sizning savolingiz yoki aniq voqea boʻlsin. Matnning mazmuni va voqealari sizniki boʻlishi shart: intervyuda ular haqida soʻrashadi.</p>
+<details class="mv-i"><summary>Batafsil va manbalar</summary><div><h4>Rejadan toʻliq matnga</h4>
 <ol><li>Har blokni bitta paragrafga aylantiring; boshlovchi jumla blokning asosiy fikri.</li>
 <li>Har paragrafda kamida bitta aniq fakt (raqam, nom, sana).</li>
 <li>Paragraflar orasida bogʻlovchi: oldingi dalil keyingi maqsadga qanday olib keladi.</li>
@@ -181,10 +226,10 @@
 <h4>Ochilish</h4>
 <p>Iqtibos, lugʻat taʼrifi yoki "bolaligimdan" bilan boshlamang. Ochilish sizning savolingiz yoki aniq bir voqea boʻlsin.</p>
 <div class="box info"><b>Kompas tuzgan namuna</b> (oʻquv uchun, nusxalash uchun emas):<br><span lang="en">In my second year, our village lost water for three days because the only pump failed and nobody knew why. I started logging pressure readings with a borrowed gauge, and that notebook became my first data set.</span><br><small>Namunada voqea aniq, fakt bor, keyingi gap savolga olib boradi. Sizning voqeangiz boshqacha boʻladi.</small></div>
-<div class="box warn">Sunʼiy intellektdan tahrir yoki grammatika uchun foydalanish mumkin boʻlsa ham, matnning mazmuni va voqealari sizniki boʻlishi shart. Intervyuda bayonotdagi har voqea haqida soʻrashlari mumkin.</div>
+<div class="box warn">Sunʼiy intellektdan tahrir yoki grammatika uchun foydalanish mumkin boʻlsa ham, matnning mazmuni va voqealari sizniki boʻlishi shart. Intervyuda bayonotdagi har voqea haqida soʻrashlari mumkin.</div></div></details>
           </div>
-          <div class="panel"><div class="take"><img src="img/3d/memo.webp" width="160" height="160" alt="" loading="lazy"><p>Qoralama: har blok bir paragraf, har paragrafda bitta aniq fakt, ochilish aniq voqea yoki savol. Avval toʻliq, keyin yaxshi.</p></div></div>
-          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>Pastdagi bayonot quruvchida toʻliq birinchi qoralamani yozing. Soʻz hisoblagichiga qarang, lekin forma chegarasi ustun.</li></ul>
+          <div class="panel"><div class="take"><img src="img/3d/memo.webp" width="160" height="160" alt="" loading="lazy"><div class="mv-take">Qoralama: har qism bir paragraf, har paragrafda <b>bitta aniq fakt</b>. Avval toʻliq, keyin yaxshi.</div></div></div>
+          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>Vositadagi bayonot quruvchida toʻliq birinchi qoralamani yozing.</li><li>Forma hajm chegarasini tekshiring.</li></ul>
             <textarea data-save="a3" placeholder="Qoralama haqida qayd: qayeri qiyin boʻldi ..."></textarea></div></div>
           <div class="l-foot"><span class="hint" data-hint></span><button class="btn btn-p" type="button" data-complete="l3">Darsni yakunlash · +24 XP</button></div>
         </div>
@@ -194,14 +239,20 @@
         <button class="l-head" type="button" aria-expanded="false">
           <span class="l-ic"><img src="img/3d/shield.webp" width="160" height="160" alt="" loading="lazy"><span class="ok">✓</span></span>
           <span><span class="l-n">Dars 4.4</span><span class="l-t" style="display:block">Tahrir</span>
-            <span class="l-m"><span class="tag">⏱ 40 daqiqa</span><span class="tag">🎯 Qisqa test</span><span class="tag xp">+24 XP · test +30 XP</span></span></span>
+            <span class="l-m"><span class="tag">~12 daqiqa</span><span class="tag">Qisqa test</span><span class="tag xp">+24 XP · test +30 XP</span></span></span>
           <span class="chev">▾</span>
         </button>
         <div class="l-body">
           <div class="tabs" role="tablist"><button class="tab" role="tab">Diqqat<i class="seen"></i></button><button class="tab" role="tab">Asosiy qism<i class="seen"></i></button><button class="tab" role="tab">Xulosa<i class="seen"></i></button><button class="tab" role="tab">Topshiriq<i class="seen"></i></button></div>
-          <div class="panel"><div class="hook">Baholovchi "juda", "eng", "katta ishtiyoq" kabi soʻzlarni koʻrganda hech narsa bilib olmaydi. Har sifat oʻrniga fakt qoʻying.</div></div>
+          <div class="panel"><div class="hook">“Juda”, “eng”, “katta ishtiyoq” soʻzlaridan baholovchi siz haqingizda hech narsa bilib olmaydi. <b>Bu darsda</b> har sifat oʻrniga fakt qoʻyasiz.</div></div>
           <div class="panel">
-<h4>Uch bosqichli tahrir</h4>
+<div data-kvideo="l4"></div>
+<p>Tahrirni uch marta, har safar bitta maqsad bilan qiling:</p>
+<ol><li><b>Mazmun</b>: har paragraf forma bandiga javob beradimi? Dalilsiz daʼvo bormi?</li>
+<li><b>Aniqlik</b>: sifat va umumiy iboralarni faktga almashtiring.</li>
+<li><b>Til</b>: grammatika, uzun jumlalar, takrorlar. Ovoz chiqarib oʻqing.</li></ol>
+<p>Masalan: “I am extremely passionate about energy” oʻrniga “I built a solar dryer for my family harvest and measured a 30% shorter drying time.”</p>
+<details class="mv-i"><summary>Batafsil va manbalar</summary><div><h4>Uch bosqichli tahrir</h4>
 <ol><li><b>Mazmun:</b> har paragraf formadagi bandga javob beradimi? Dalilsiz daʼvo bormi?</li>
 <li><b>Aniqlik:</b> sifat va umumiy iboralarni faktga almashtiring.</li>
 <li><b>Til:</b> grammatika, uzun jumlalar, takrorlar; ovoz chiqarib oʻqing.</li></ol>
@@ -213,10 +264,10 @@
 <h4>Oʻchiriladigan narsalar</h4>
 <ul><li>Tekshirib boʻlmaydigan daʼvo ("oʻqituvchilarim meni eng iqtidorli deb bilishadi").</li>
 <li>Mubolagʻa va katta vaʼdalar ("mamlakatim energetikasini oʻzgartiraman").</li>
-<li>CV ning qayta sanogʻi: roʻyxat bayonotga kerak emas, u formada bor.</li></ul>
+<li>CV ning qayta sanogʻi: roʻyxat bayonotga kerak emas, u formada bor.</li></ul></div></details>
           </div>
-          <div class="panel"><div class="take"><img src="img/3d/shield.webp" width="160" height="160" alt="" loading="lazy"><p>Tahrir uch oʻtishda: mazmun, aniqlik, til. Har sifatni faktga almashtiring, tekshirib boʻlmaydigan daʼvoni oʻchiring.</p></div></div>
-          <div class="panel"><div class="assign"><b>Qisqa test: toʻgʻri yoki notoʻgʻri?</b><div class="quiz" id="quiz"><div class="qz" data-a="n"><p>“"Juda katta ishtiyoqim bor" jumlasi kuchli dalil hisoblanadi.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Notoʻgʻri: bu sifat; dalil aniq harakat va natija.</div></div><div class="qz" data-a="n"><p>“Bayonotda CV dagi barcha yutuqlarni qayta sanab chiqish kerak.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Notoʻgʻri: roʻyxat formada bor; bayonot 2–3 tanlangan dalilga tayanadi.</div></div><div class="qz" data-a="t"><p>“Intervyuda bayonotdagi voqealar haqida savol berilishi mumkin.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Toʻgʻri: shuning uchun har voqea sizniki va aniq boʻlishi kerak.</div></div><div class="qz" data-a="t"><p>“Ovoz chiqarib oʻqish uzun va noqulay jumlalarni topishga yordam beradi.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Toʻgʻri.</div></div></div><div class="verdict" id="quizRes"></div><div style="margin-top:14px"><ul><li>Qoralamangizdan 5 ta sifat yoki umumiy iborani toping va har birini faktga almashtiring. "Oldin → keyin" shaklida yozing.</li></ul></div>
+          <div class="panel"><div class="take"><img src="img/3d/shield.webp" width="160" height="160" alt="" loading="lazy"><div class="mv-take">Tahrir: <b>mazmun, aniqlik, til</b>. Tekshirib boʻlmaydigan daʼvoni oʻchiring.</div></div></div>
+          <div class="panel"><div class="assign"><b>Qisqa test: toʻgʻri yoki notoʻgʻri?</b><div class="quiz" id="quiz"><div class="qz" data-a="n"><p>“"Juda katta ishtiyoqim bor" jumlasi kuchli dalil hisoblanadi.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Notoʻgʻri: bu sifat; dalil aniq harakat va natija.</div></div><div class="qz" data-a="n"><p>“Bayonotda CV dagi barcha yutuqlarni qayta sanab chiqish kerak.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Notoʻgʻri: roʻyxat formada bor; bayonot 2–3 tanlangan dalilga tayanadi.</div></div><div class="qz" data-a="t"><p>“Intervyuda bayonotdagi voqealar haqida savol berilishi mumkin.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Toʻgʻri: shuning uchun har voqea sizniki va aniq boʻlishi kerak.</div></div><div class="qz" data-a="t"><p>“Ovoz chiqarib oʻqish uzun va noqulay jumlalarni topishga yordam beradi.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Toʻgʻri.</div></div></div><div class="verdict" id="quizRes"></div><div style="margin-top:14px"><b>Topshiriq</b><ul><li>Qoralamangizdan 5 ta sifat yoki umumiy iborani toping.</li><li>Har birini faktga almashtirib, “oldin → keyin” shaklida yozing.</li></ul></div>
             <textarea data-save="a4" placeholder="Oldin: ... → Keyin: ..."></textarea></div></div>
           <div class="l-foot"><span class="hint" data-hint></span><button class="btn btn-p" type="button" data-complete="l4">Darsni yakunlash · +24 XP</button></div>
         </div>
@@ -226,14 +277,22 @@
         <button class="l-head" type="button" aria-expanded="false">
           <span class="l-ic"><img src="img/3d/chart.webp" width="160" height="160" alt="" loading="lazy"><span class="ok">✓</span></span>
           <span><span class="l-n">Dars 4.5</span><span class="l-t" style="display:block">Oʻzaro tahrir va yakuniy versiya</span>
-            <span class="l-m"><span class="tag">⏱ 40 daqiqa</span><span class="tag">📊 Rubric</span><span class="tag xp">+24 XP</span></span></span>
+            <span class="l-m"><span class="tag">~12 daqiqa</span><span class="tag">Rubrika</span><span class="tag xp">+24 XP</span></span></span>
           <span class="chev">▾</span>
         </button>
         <div class="l-body">
           <div class="tabs" role="tablist"><button class="tab" role="tab">Diqqat<i class="seen"></i></button><button class="tab" role="tab">Asosiy qism<i class="seen"></i></button><button class="tab" role="tab">Xulosa<i class="seen"></i></button><button class="tab" role="tab">Topshiriq<i class="seen"></i></button></div>
-          <div class="panel"><div class="hook">Siz oʻz matningizni xotiradan oʻqiysiz, boshqa odam esa sahifadan. Oʻzaro tahrir (Peer review) siz koʻrmagan boʻshliqlarni koʻrsatadi.</div></div>
+          <div class="panel"><div class="hook">Siz oʻz matningizni xotiradan oʻqiysiz, boshqa odam esa sahifadan. Oʻzaro tahrir siz koʻrmagan boʻshliqlarni koʻrsatadi. <b>Bu darsda</b> bayonotni 5 mezon bilan baholab, yakuniy versiyaga keltirasiz.</div></div>
           <div class="panel">
-<h4>Baholash mezoni (Rubric), har biri 0–4</h4>
+<div data-kvideo="l5"></div>
+<p>Har mezon 0–4 ball:</p>
+<ol><li><b>Formaga javob</b>: har bandga aniq javob bor.</li>
+<li><b>Dalil</b>: har asosiy daʼvo tekshiriladigan fakt bilan.</li>
+<li><b>Izchillik</b>: tajriba → dalil → maqsad → moslik zanjiri.</li>
+<li><b>Moslik</b>: “nega Koreya, nega shu dastur” aniq.</li>
+<li><b>Til</b>: tushunarli, xatosiz, mubolagʻasiz.</li></ol>
+<p>Tahrirchi har mezonga ball va bitta izoh beradi, matnni qayta yozmaydi. Izohni qabul qilasizmi yoki yoʻqmi, sababini tahrir qaydiga yozasiz.</p>
+<details class="mv-i"><summary>Batafsil va manbalar</summary><div><h4>Baholash mezoni (Rubric), har biri 0–4</h4>
 <div class="tbl"><table><thead><tr><th>Mezon</th><th>4 ball</th></tr></thead><tbody>
 <tr><td>Formaga javob</td><td>Har bandga aniq javob bor</td></tr>
 <tr><td>Dalil</td><td>Har asosiy daʼvo tekshiriladigan fakt bilan</td></tr>
@@ -245,10 +304,10 @@
 <ol><li>Tahrirchi (sinfdosh, oʻqituvchi) matnni mezon bilan oladi, siz izoh bermaysiz.</li>
 <li>U har mezonga ball va bitta izoh yozadi; matnni oʻzi qayta yozmaydi.</li>
 <li>Siz izohlarni qabul yoki rad etasiz va sababini tahrir qaydiga yozasiz.</li></ol>
-<div class="box warn">Tahrirchi matnni sizning oʻrningizga qayta yozsa, bu endi sizning bayonotingiz emas. Izoh oling, yozuvni oʻzingiz qiling.</div>
+<div class="box warn">Tahrirchi matnni sizning oʻrningizga qayta yozsa, bu endi sizning bayonotingiz emas. Izoh oling, yozuvni oʻzingiz qiling.</div></div></details>
           </div>
-          <div class="panel"><div class="take"><img src="img/3d/chart.webp" width="160" height="160" alt="" loading="lazy"><p>Yakuniy versiya 5 mezon boʻyicha baholanadi; tahrirchi izoh beradi, matnni siz oʻzgartirasiz va qaydini yuritasiz.</p></div></div>
-          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>Bayonotingizni mezon boʻyicha oʻzingiz ballang, keyin bitta odamga oʻzaro tahrirga bering.</li><li>Tahrir qaydini yozing: qaysi izoh qabul qilindi, qaysisi yoʻq va nega.</li></ul>
+          <div class="panel"><div class="take"><img src="img/3d/chart.webp" width="160" height="160" alt="" loading="lazy"><div class="mv-take">Yakuniy versiya <b>5 mezon</b> bilan baholanadi. Matnni faqat siz oʻzgartirasiz.</div></div></div>
+          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>Bayonotingizni 5 mezon boʻyicha oʻzingiz baholang.</li><li>Bitta odamga oʻzaro tahrirga bering va tahrir qaydini yozing.</li></ul>
             <textarea data-save="a5" placeholder="Oʻz bahoim: 3/4/3/4/3. Tahrirchi izohlari: ... Qaror: ..."></textarea></div></div>
           <div class="l-foot"><span class="hint" data-hint></span><button class="btn btn-p" type="button" data-complete="l5">Darsni yakunlash · +24 XP</button></div>
         </div>
@@ -287,7 +346,7 @@
   </section>
 
   <section id="artefakt">
-    
+    <div data-kvideo="res"></div>
     <h2 id="artTitle">Shaxsiy bayonot</h2>
     <p class="sub">Darslardagi javoblar va vositadan avtomatik yigʻiladi. PDF uchun “Chop etish” → “PDF sifatida saqlash”.</p>
     <div class="artifact">
@@ -322,20 +381,30 @@
     </div>
     <p class="srcs">Faktlar: <a href="https://www.mofa.go.kr/ca-en/brd/m_5231/view.do?seq=761813" target="_blank" rel="noopener">2027 GKS-U eʼloni va yoʻriqnomasi (Koreya TIV sayti, 10.09.2026)</a>; <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a>; <a href="https://www.studyinkorea.go.kr" target="_blank" rel="noopener">Study in Korea (NIIED rasmiy portali)</a>. Faktlar 31.10.2026 holatiga; har sikl yangi yoʻriqnoma bilan qayta tekshiring. Koreyscha va inglizcha matn farq qilsa, koreyscha versiya ustun.</p>
   </section>
-
+  <section id="keyingi"><div class="mv-next"><h2>Keyingi qadam</h2>
+<div class="mv-k"><b>Bu modul natijasi:</b> shaxsiy bayonotning toʻrt qismi va toʻliq matni. Vositada toʻldirilgan maydonlar: <span data-fcount></span>. III bosqich shu bilan tugadi.</div>
+<p>IV bosqichda <b>M5-U Oʻquv rejasi, topshirish va intervyu</b> ochiladi. Unda oʻquv rejasini yozasiz, paketni yigʻasiz va intervyuga tayyorlanasiz.</p>
+<ul class="mv-lock"><li>5.1 Bakalavr oʻquv rejasi</li><li>5.2 Paketni yigʻish va nazorat</li><li>5.3 Intervyu</li><li>5.4 Natijadan keyin</li></ul>
+<div class="mv-row"><a class="btn btn-p" href="gks-lab-o.html?m=m5-u">M5-U ga oʻtish →</a></div>
+<p class="mv-small">“1 ta bosqich” tarifida IV bosqich yangi toʻlov bilan 30 kunga ochiladi. “Toʻliq dastur”da hamma modul ochiq.</p>
+<script>(function(){
+var K="kompas_gks_m4u_v1",F=["b1","b2","b3","b4","full"];function c(){var n=(window.KG&&KG.S&&KG.S.notes)||{};if(!window.KG){try{n=(JSON.parse(localStorage.getItem(K)||"{}").notes)||{};}catch(e){}}
+var k=0;F.forEach(function(f){if(n[f]&&String(n[f]).trim())k++;});var el=document.querySelector("#keyingi [data-fcount]");if(el)el.textContent=k+" / "+F.length;}
+c();document.addEventListener("input",function(){setTimeout(c,500);});document.addEventListener("change",function(){setTimeout(c,500);});
+})();</script></div></section>
 </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <a class="btn btn-g" href="gks-lab.html">← GKS dasturi</a>
-    <a class="btn btn-p" href="gks-lab-m5-u.html">Keyingi: M5-U Oʻquv rejasi, topshirish va intervyu →</a>
+    <a class="btn btn-g" href="gks-lab-o.html?m=m3-u">← M3-U</a>
+    <a class="btn btn-p" href="#keyingi">Keyingi: M5-U →</a>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status"><img id="toastImg" src="img/3d/bulb.webp" width="160" height="160" alt=""><span id="toastT"></span></div>
 <script src="js/sfx.js"></script>
-
+<script src="js/module-video.js" defer></script>
 <script>
 (function () {
   var KEY = "kompas_gks_m4u_v1", MOD = "4-U", LXP = 24, NL = 5, FINXP = 40;

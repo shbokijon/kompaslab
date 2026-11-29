@@ -158,7 +158,7 @@ def nxt(key, fields, have, m4_name, m4_lessons, m4_href, m4_label):
     lis = "".join(f"<li>{x}</li>" for x in m4_lessons)
     js = NEXT_JS.replace("%KEY%", '"' + key + '"').replace("%F%", "[" + ",".join('"%s"' % f for f in fields) + "]")
     return f"""<h2>Keyingi qadam</h2>
-<div class="mv-k"><b>Sizda tayyor:</b> {have} Vositada töldirilgan maydonlar: <span data-fcount></span>. II bosqiç şu bilan tugadi.</div>
+<div class="mv-k"><b>Bu modul natijasi:</b> {have} Vositada töldirilgan maydonlar: <span data-fcount></span>. II bosqiç şu bilan tugadi.</div>
 <p>III bosqiçda <b>{m4_name}</b> oçiladi. Unda şu modulda yiğgan dalillaringizdan asosiy hujjatni yozasiz.</p>
 <ul class="mv-lock">{lis}</ul>
 <div class="mv-row"><a class="btn btn-p" href="{m4_href}">{m4_label} ga ötiş →</a></div>
@@ -318,3 +318,213 @@ M3 = {
 }
 
 MODULES.update(M3)
+
+
+# ── M4 v2 (2026-11-29): III bosqich, uch trek ──
+def nxt_p(key, fields, have, done, nextph, mname, mdesc, lessons, href, label):
+    lis = "".join(f"<li>{x}</li>" for x in lessons)
+    js = NEXT_JS.replace("%KEY%", '"' + key + '"').replace("%F%", "[" + ",".join('"%s"' % f for f in fields) + "]")
+    return f"""<h2>Keyingi qadam</h2>
+<div class="mv-k"><b>Bu modul natijasi:</b> {have} Vositada töldirilgan maydonlar: <span data-fcount></span>. {done} bosqiç şu bilan tugadi.</div>
+<p>{nextph} bosqiçda <b>{mname}</b> oçiladi. {mdesc}</p>
+<ul class="mv-lock">{lis}</ul>
+<div class="mv-row"><a class="btn btn-p" href="{href}">{label} ga ötiş →</a></div>
+<p class="mv-small">“1 ta bosqiç” tarifida {nextph} bosqiç yangi tölov bilan 30 kunga oçiladi. “Töliq dastur”da hamma modul oçiq.</p>
+{js}"""
+
+RUBRIC_NOTE = "Tahrirçi har mezonga ball va bitta izoh beradi, matnni qayta yozmaydi. Izohni qabul qilasizmi yoki yöqmi, sababini tahrir qaydiga yozasiz."
+
+M4 = {
+ "m4-u": dict(
+  lead="Bakalavr trekida komissiya sizni asosan şaxsiy bayonot orqali taniydi. Bu modulda sizning bayonotingizni M3-U dagi dalillardan qurasiz va baholaş mezoni bilan tahrir qilasiz.",
+  weeks="3",
+  lessons=[
+   dict(min=10, kind="Forma",
+        hook="Köp nomzod bayonotni erkin insho kabi yozadi va formadagi savollarning yarmiga javob bermaydi. Baholovçi esa aynan şu savollar böyiça öqiydi. <b>Bu darsda</b> forma bandlarini dalillaringizga bölib çiqasiz.",
+        main="""<ol><li>Şaxsiy bayonot GKS formalaridan biri: 2027 GKS-U da <b>2-forma</b>.</li>
+<li>2027 GKS-U yöriqnomasiga köra ingliz yoki koreys tilida yoziladi.</li>
+<li>Bandlar va hajm çegarasi forma şablonining özida. Avval şablonni yuklab oling.</li></ol>
+<p>Har bosqiçda (elçixona, NIIED, universitet) baholovçi bitta savolga javob izlaydi: bu odam Koreyada öqişni uddalaydimi va stipendiyani maqsadiga işlatadimi?</p>""",
+        take="Bayonot <b>forma savollariga</b> javob beradi. Şablon va hajm çegarasini avval öqing.",
+        task=["Forma şablonidagi bandlarni köçiring.", "Har bandga M3-U dagi qaysi dalil javob berişini yozing."]),
+   dict(min=12, kind="Tuzilma",
+        hook="Tuzilmasiz bayonot xotiralar röyxatiga aylanadi va baholovçi asosiy fikrni topa olmaydi. <b>Bu darsda</b> bayonotni tört qismga bölib, har qismga material tanlaysiz.",
+        main="""<div class="tbl"><table><thead><tr><th>Qism</th><th>Savol</th><th>Material</th></tr></thead><tbody>
+<tr><td>Şaxsiy tajriba</td><td>Siz kimsiz, qaysi savol sizni harakatga keltiradi?</td><td>M3 profil izohi</td></tr>
+<tr><td>Dalil</td><td>Buni nima isbotlaydi?</td><td>2–3 STAR yozuvi</td></tr>
+<tr><td>Maqsad</td><td>Öqişdan keyin nima qilasiz?</td><td>Aniq soha yoki lavozim</td></tr>
+<tr><td>Dasturga moslik</td><td>Nega Koreya, nega şu dastur?</td><td>M2 moslik dalili</td></tr>
+</tbody></table></div>
+<p>“Nega Koreya” savoliga sohadagi aniq fakt, dasturdagi aniq fan va qaytgandan keyingi reja bilan javob bering. Madaniy qiziqişga bir jumla yetadi.</p>""",
+        take="Tört qism: <b>şaxsiy tajriba, dalil, maqsad, dasturga moslik</b>. Har qism dalilga tayanadi.",
+        task=["Har qism uçun 2–3 jumlalik skelet yozing.", "Har jumla yoniga qaysi dalilga tayanişini qavsda belgilang."]),
+   dict(min=15, kind="Qoralama",
+        hook="Birinçi qoralamaning vazifasi töliq bölişi: tahrir faqat bor matn ustida işlaydi. <b>Bu darsda</b> skeletni töliq matnga aylantirasiz.",
+        main="""<ol><li>Har qismni bitta paragrafga aylantiring, birinçi jumla qismning asosiy fikri.</li>
+<li>Har paragrafda kamida bitta aniq fakt: raqam, nom yoki sana.</li>
+<li>Paragraflarni ulang: oldingi dalil keyingi maqsadga qanday olib keladi?</li>
+<li>Bir ötirişda yozing, tahrirni ertaga qoldiring.</li></ol>
+<p>Iqtibos, luğat taʼrifi yoki “bolaligimdan” bilan boşlamang. Boşlaniş sizning savolingiz yoki aniq voqea bölsin. Matnning mazmuni va voqealari sizniki bölişi şart: intervyuda ular haqida söraşadi.</p>""",
+        take="Qoralama: har qism bir paragraf, har paragrafda <b>bitta aniq fakt</b>. Avval töliq, keyin yaxşi.",
+        task=["Vositadagi bayonot quruvçida töliq birinçi qoralamani yozing.", "Forma hajm çegarasini tekşiring."]),
+   dict(min=12, kind="Mini-test",
+        hook="“Juda”, “eng”, “katta iştiyoq” sözlaridan baholovçi siz haqingizda hech narsa bilib olmaydi. <b>Bu darsda</b> har sifat örniga fakt qöyasiz.",
+        main="""<p>Tahrirni uç marta, har safar bitta maqsad bilan qiling:</p>
+<ol><li><b>Mazmun</b>: har paragraf forma bandiga javob beradimi? Dalilsiz daʼvo bormi?</li>
+<li><b>Aniqlik</b>: sifat va umumiy iboralarni faktga almaştiring.</li>
+<li><b>Til</b>: grammatika, uzun jumlalar, takrorlar. Ovoz çiqarib öqing.</li></ol>
+<p>Masalan: “I am extremely passionate about energy” örniga “I built a solar dryer for my family harvest and measured a 30% shorter drying time.”</p>""",
+        take="Tahrir: <b>mazmun, aniqlik, til</b>. Tekşirib bölmaydigan daʼvoni öçiring.",
+        task=["Qoralamangizdan 5 ta sifat yoki umumiy iborani toping.", "Har birini faktga almaştirib, “oldin → keyin” şaklida yozing."]),
+   dict(min=12, kind="Rubrika",
+        hook="Siz öz matningizni xotiradan öqiysiz, boşqa odam esa sahifadan. Özaro tahrir siz körmagan böşliqlarni körsatadi. <b>Bu darsda</b> bayonotni 5 mezon bilan baholab, yakuniy versiyaga keltirasiz.",
+        main="""<p>Har mezon 0–4 ball:</p>
+<ol><li><b>Formaga javob</b>: har bandga aniq javob bor.</li>
+<li><b>Dalil</b>: har asosiy daʼvo tekşiriladigan fakt bilan.</li>
+<li><b>Izçillik</b>: tajriba → dalil → maqsad → moslik zanjiri.</li>
+<li><b>Moslik</b>: “nega Koreya, nega şu dastur” aniq.</li>
+<li><b>Til</b>: tuşunarli, xatosiz, mubolağasiz.</li></ol>
+<p>""" + RUBRIC_NOTE + "</p>",
+        take="Yakuniy versiya <b>5 mezon</b> bilan baholanadi. Matnni faqat siz özgartirasiz.",
+        task=["Bayonotingizni 5 mezon böyiça özingiz baholang.", "Bitta odamga özaro tahrirga bering va tahrir qaydini yozing."]),
+  ],
+  next=nxt_p("kompas_gks_m4u_v1", ["b1", "b2", "b3", "b4", "full"], "şaxsiy bayonotning tört qismi va töliq matni.", "III", "IV",
+             "M5-U Öquv rejasi, topşiriş va intervyu", "Unda öquv rejasini yozasiz, paketni yiğasiz va intervyuga tayyorlanasiz.",
+             ["5.1 Bakalavr öquv rejasi", "5.2 Paketni yiğiş va nazorat", "5.3 Intervyu", "5.4 Natijadan keyin"],
+             "gks-lab-o.html?m=m5-u", "M5-U"),
+  prev=("gks-lab-o.html?m=m3-u", "M3-U"), nextmod=("#keyingi", "Keyingi: M5-U"),
+ ),
+ "m4-m": dict(
+  lead="Magistratura trekida komissiya sizni asosan öquv rejasi orqali baholaydi. Bu modulda tadqiqot savolini toraytirasiz, adabiyotdan böşliqni topasiz va til yili bilan birga semestrlar böyiça sizning rejangizni yozasiz.",
+  weeks="3–4",
+  lessons=[
+   dict(min=10, kind="Forma", t="Nega o'quv rejasi markaziy hujjat?",
+        hook="Şaxsiy bayonot “nega” savoliga javob beradi, öquv rejasi “qanday” savoliga. Baholovçi rejaga qarab sizning uddalaşingizni tasavvur qiladi. <b>Bu darsda</b> reja formasidagi bandlarni tekşirasiz.",
+        main="""<div class="tbl"><table><thead><tr><th>Kuçsiz</th><th>Kuçli</th></tr></thead><tbody>
+<tr><td>“Koreys tilini örganaman”</td><td>Til yilida qaysi daraja va qaçon (TOPIK sanasi)</td></tr>
+<tr><td>Fanlarni umumiy sanaş</td><td>Dasturdan aniq fanlar va ular nimaga kerak</td></tr>
+<tr><td>“Ilmiy iş qilaman”</td><td>Savol, usul, laboratoriya, semestr böyiça bosqiç</td></tr>
+<tr><td>“Vatanimga xizmat qilaman”</td><td>Qaysi sohada, qanday lavozimda, qanday loyiha bilan</td></tr>
+</tbody></table></div>""",
+        take="Öquv rejasi “<b>qanday</b>” savoliga javob beradi: aniq vaqt, aniq fan, aniq keyingi qadam.",
+        task=["Öquv rejasi formasidagi bandlarni köçiring.", "Har band yoniga javobingiz bor-yöqligini belgilang: ha, qisman yoki yöq."]),
+   dict(min=12, kind="Savol",
+        hook="“Sunʼiy intellektni örganmoqçiman” degan jumla mavzuni aytadi, lekin savolni aytmaydi. Komissiya javob beriladigan savolni körmoqçi. <b>Bu darsda</b> mavzudan aniq savolga ötasiz.",
+        main="""<p>Zanjir: soha → mavzu → savol. Masalan:</p>
+<ol><li><b>Soha</b>: gidrogeologiya.</li>
+<li><b>Mavzu</b>: yer osti suvlarining şörlaniși.</li>
+<li><b>Savol</b>: Sirdaryo havzasida yer osti suvi şörlanişini mavjud kuzatuv maʼlumotlari bilan qaysi usul eng aniq bashorat qiladi?</li></ol>
+<p>Yaxşi savol <b>ölçanadigan</b>, dastur muddatida <b>javob beriladigan</b> va kimgadir <b>foydali</b>. Rejada uni “dastlabki yönaliş” deb körsating: u laboratoriya bilan muloqotda aniqlaşadi.</p>""",
+        take="Mavzudan <b>ölçanadigan savolga</b>: soha → mavzu → savol.",
+        task=["Soha → mavzu → savol zanjirini yozing.", "Savolingiz uçta şartga (ölçanadi, javob beriladi, foydali) mos kelişini tekşiring."]),
+   dict(min=15, kind="Adabiyot",
+        hook="“Bu sohada tadqiqot kam” deb yoziş oson, isbotlaş qiyin. Böşliqni körsatiş uçun kamida 10–15 manbani öqigan bölişingiz kerak. <b>Bu darsda</b> 12 manbali röyxatni boşlaysiz.",
+        main="""<ol><li><b>Qidiruv</b>: Google Scholar, universitet kutubxonasi, oçiq bazalar, tanlagan laboratoriyaning naşrlari. Kalit söz: mavzu + usul + hudud.</li>
+<li><b>Tez öqiş</b> (15–20 daqiqa): annotatsiya, rasm va jadvallar, xulosadagi çeklovlar.</li>
+<li><b>Röyxat</b>: har manbaga savol, usul, natija, çeklov va sizning savolingizga aloqasi, bir jumladan.</li></ol>
+<p>Böşliqni 2–3 manbaga tayanib bir jumlada yozing. Har manbani DOI yoki rasmiy sahifa orqali tekşiring: AI vositalari baʼzan mavjud bölmagan maqolani “topadi”.</p>""",
+        take="10–15 manba, har biri <b>tekşirilgan</b>; böşliq 2–3 manbaga tayanadi.",
+        task=["Vositada kamida 12 manbali annotatsiyalangan röyxatni boşlang.", "Böşliqni bir jumlada, 2–3 manbaga tayanib yozing."]),
+   dict(min=15, kind="Mini-test",
+        hook="Reja boşlanğiç nuqtadan manzilgaça yöl. Ikkalasi aniq bölmasa, oradagi qadamlar havoda qoladi. <b>Bu darsda</b> töliq öquv rejasini tört qism bilan yozasiz.",
+        main="""<ol><li><b>Hozirgi holat</b>: bugun nimani bilasiz va qila olasiz (M3 dalillari).</li>
+<li><b>Böşliq</b>: maqsadga yetiş uçun nima yetişmaydi.</li>
+<li><b>Strategiya</b>: dasturdagi qaysi fan yoki laboratoriya böşliqni yopadi (M2 dalili).</li>
+<li><b>Vaqt</b>: til yili va har semestrda nima qilinadi.</li></ol>
+<p>2026 GKS-G da magistratura <b>1 yil til + 2 yil</b>. TOPIK 5 yoki 6 bilan til kursidan ozod bölasiz. Rejadagi fan va laboratoriyalar universitetning rasmiy öquv rejasidan bölsin.</p>""",
+        take="<b>Hozirgi holat → Böşliq → Strategiya → Vaqt</b>: har qism oldingisidan kelib çiqadi.",
+        task=["Vositada töliq öquv rejasini yozing: fon, savol, metod, semestrlar, natija, uzoq muddatli maqsad."]),
+   dict(min=12, kind="Rubrika",
+        hook="Öquv rejasini birinçi bölib sohangizni bilmaydigan elçixona xodimi öqişi mumkin. U tuşunmasa, reja keyingi bosqiçdagi mutaxassisga yetib bormasligi mumkin. <b>Bu darsda</b> rejani ikki xil öquvçi bilan sinaysiz.",
+        main="""<p>Sohangizni bilmaydigan odamga rejani öqitib, uç savol bering: nimani örganmoqçiman, nega, qanday? Javob bera olmasa, matnda atama köp yoki zanjir uzilgan.</p>
+<p>Keyin 5 mezon böyiça 0–4 ball qöying:</p>
+<ol><li><b>Forma</b>: har bandga javob, hajm içida.</li>
+<li><b>Savol</b>: ölçanadigan va muddatida javob beriladigan.</li>
+<li><b>Dasturga moslik</b>: aniq fan yoki laboratoriya nomi bilan.</li>
+<li><b>Vaqt jadvali</b>: har davrga ölçanadigan natija.</li>
+<li><b>Tuşunarlilik</b>: mutaxassis bölmagan öquvçi uç savolga javob beradi.</li></ol>""",
+        take="Mutaxassis bölmagan öquvçi testi va <b>5 mezonli</b> baholaş. Matnni faqat siz özgartirasiz.",
+        task=["Rejani 5 mezon böyiça özingiz baholang.", "Bitta odamga özaro tahrirga bering va tahrir qaydini yozing."]),
+  ],
+  next=nxt_p("kompas_gks_m4m_v1", ["p1", "p2", "p4", "lit", "pfull"], "öquv rejasi bloklari, semestrlar jadvali va adabiyotlar röyxati.", "III", "IV",
+             "M5-M Professor, paket va intervyu", "Unda professorlarni tanlab, ularga xat yozasiz, bayonotni yakunlaysiz va intervyuga tayyorlanasiz.",
+             ["5.1 Professorni tanlaş", "5.2 Professorga dastlabki xat", "5.3 GKS-G şaxsiy bayonoti", "5.4 Hujjatlar izçilligini tekşiriş", "5.5 Intervyu va keyingi bosqiç"],
+             "gks-lab-o.html?m=m5-m", "M5-M"),
+  prev=("gks-lab-o.html?m=m3-m", "M3-M"), nextmod=("#keyingi", "Keyingi: M5-M"),
+ ),
+ "m4-d": dict(
+  lead="PhD trekida asosiy hujjat ilmiy reja, u GKS ning öquv rejasi formasi içida beriladi. Bu modulda sizning rejangizni tört blokda qurasiz, böşliqni manbalar bilan isbotlaysiz va til yilini hisobga olgan vaqt jadvalini tuzasiz.",
+  weeks="4–5",
+  lessons=[
+   dict(min=12, kind="Mini-test",
+        hook="GKS formasining bandlari bir tartibni söraydi, ilmiy mantiq esa boşqa tartibni. Ikkalasini moslaştirmasangiz, kuçli ğoya ham bandlar orasida yöqolib qoladi. <b>Bu darsda</b> ilmiy rejani tört blokda formaga joylaysiz.",
+        main="""<div class="tbl"><table><thead><tr><th>Blok</th><th>Savol</th><th>Taxminiy uluş</th></tr></thead><tbody>
+<tr><td>Muammo</td><td>Nima nomaʼlum va bu kimga muhim?</td><td>~25%</td></tr>
+<tr><td>Yeçim</td><td>Qaysi savol, maʼlumot va usul bilan?</td><td>~40%</td></tr>
+<tr><td>Yangilik</td><td>Mavjud işlardan nima bilan farq qiladi?</td><td>~15%</td></tr>
+<tr><td>Taʼsir</td><td>Natija fan va amaliyotga nima beradi?</td><td>~20%</td></tr>
+</tbody></table></div>
+<p>Uluşlar Kompas tavsiyasi. Har forma bandiga qaysi blok javob berişini belgilang; forma talabi ustun.</p>""",
+        take="Ilmiy reja <b>tört blokdan</b> iborat; bloklar forma bandlariga joylanadi.",
+        task=["Forma bandlari va tört blok xaritasini tuzing."]),
+   dict(min=15, kind="Adabiyot",
+        hook="Doktorlik böşliği “menga qiziq” degan fikrdan boşlanmaydi: uni adabiyot körsatişi kerak. Buning uçun 25–40 manbali baza kerak. <b>Bu darsda</b> bazani boşlab, böşliqni manbalar bilan yozasiz.",
+        main="""<p>Baza uç qatlamdan:</p>
+<ol><li><b>5–8 ta</b> şarh maqolasi ([[review]]);</li>
+<li><b>15–25 ta</b> asosiy iş;</li>
+<li><b>5–8 ta</b> sönggi 2 yildagi iş.</li></ol>
+<p>Böşliq turlari: boşqa hudud yoki maʼlumot, boşqa usul, qarama-qarşi natija, mualliflar özi aytgan çeklov. “Topilmadi” deyişdan oldin qidiruv sözlaringiz va bazalaringizni yozib qöying. Har manbani DOI orqali tekşiring.</p>""",
+        take="25–40 manba <b>uç qatlamda</b>; böşliq turi va uni körsatadigan manbalar aniq.",
+        task=["Vositadagi manbalar bazasini boşlang: hozir kamida 15 tasi.", "Böşliqni 2–3 jumlada, manbalarga tayanib yozing."]),
+   dict(min=15, kind="Metod",
+        hook="Professor ilmiy rejaning metod qismini alohida öqiydi. Savol qiziq bölsa ham, uni amalda qanday bajarişingiz aniq bölmasa, reja işlamaydi. <b>Bu darsda</b> metod qismini besh bandda yozasiz.",
+        main="""<ol><li><b>Maʼlumot</b>: qayerdan, qança, qanday ruxsat bilan.</li>
+<li><b>Usul</b>: asosiy usul va uni bir-ikki muqobil bilan soliştiriş.</li>
+<li><b>Vositalar</b>: dasturlar, asboblar, hisoblaş resurslari.</li>
+<li><b>Tekşiriş</b>: natija töğriligini qanday sinaysiz.</li>
+<li><b>Xavf va çeklov</b>: nima işlamasligi mumkin va zaxira rejangiz.</li></ol>
+<p>Metod laboratoriyaning resurslariga tayansin: kamida bitta aniq asbob yoki maʼlumotni nomi bilan körsating.</p>""",
+        take="Metod: <b>maʼlumot, usul, vositalar, tekşiriş, xavf</b>; hammasi laboratoriya resurslariga mos.",
+        task=["Metod qismini besh band böyiça yozing.", "Laboratoriyaning kamida bitta aniq resursini nomi bilan körsating."]),
+   dict(min=12, kind="Yangilik",
+        hook="“Bu iş mamlakatimiz rivojiga katta hissa qöşadi” jumlasini köp reja yozadi va u hech narsani isbotlamaydi. <b>Bu darsda</b> yangilik va taʼsirni aniq va tekşiriladigan qilib yozasiz.",
+        main="""<p>Yangilik turini tanlang:</p>
+<ol><li><b>Yangi maʼlumot yoki hudud</b>;</li>
+<li><b>Yangi usul</b>;</li>
+<li><b>Yangi boğlaniş</b>: ikki sohani birlaştiriş;</li>
+<li><b>Yangi kölam</b>: kiçik tadqiqotni katta maʼlumotga kengaytiriş.</li></ol>
+<p>Yangilikni bir jumlada ayting: “X va Y işlaridan farqli ravişda, bu tadqiqot …”. Taʼsirda kim va qanday foydalanişini yozing. Özbekiston va Koreya aloqasini faqat dalil bilan yozing.</p>""",
+        take="Yangilik: tur va 2–3 manba bilan farq. Taʼsir: <b>kim va qanday</b> foydalanadi.",
+        task=["Yangilik jumlasini yozing.", "Taʼsir paragrafini yozing: fanga va amaliyotga."]),
+   dict(min=12, kind="Gantt",
+        hook="PhD 3 yil davom etadi, undan oldin 1 yil til kursi. Vaqt jadvali bölmasa, reja istaklar röyxatiga öxşab qoladi. <b>Bu darsda</b> 4 yillik vaqt jadvalini ([[Gantt chart]]) tuzasiz.",
+        main="""<div class="tbl"><table><thead><tr><th>Davr</th><th>Iş</th><th>Natija</th></tr></thead><tbody>
+<tr><td>Til yili</td><td>Koreys tili, adabiyot, laboratoriya bilan taniş</td><td>TOPIK maqsadi, şarh qoralamasi</td></tr>
+<tr><td>1-yil</td><td>Majburiy kurslar, usulni sinaş</td><td>Pilot natija</td></tr>
+<tr><td>2-yil</td><td>Asosiy maʼlumot va tahlil</td><td>Konferensiya, 1-maqola qoralamasi</td></tr>
+<tr><td>3-yil</td><td>Yakuniy tahlil, dissertatsiya</td><td>Maqola, himoya</td></tr>
+</tbody></table></div>
+<p>2026 GKS-G da PhD <b>1 yil til + 3 yil</b>. Universitetning doktorantura talablarini (kurslar, malaka imtihoni, naşr) universitet sahifasidan qöşing.</p>""",
+        take="Vaqt jadvali: til yili + 3 yil, har davrda <b>ölçanadigan natija</b> va xavf.",
+        task=["Vositada 4 yillik vaqt jadvalini yozing: davr, iş, natija, xavf."]),
+   dict(min=12, kind="Rubrika",
+        hook="Ilmiy rejani avval sohangizni bilmaydigan odam, keyin mutaxassis öqiydi. Ikkalasiga ham tuşunarli bölişi kerak. <b>Bu darsda</b> rejani 6 mezon bilan baholaysiz.",
+        main="""<p>Har mezon 0–4 ball:</p>
+<ol><li><b>Forma</b>: har bandga javob, hajm içida.</li>
+<li><b>Böşliq</b>: manbalar bilan isbotlangan.</li>
+<li><b>Metod</b>: bajariladigan, laboratoriyaga mos, xavf körsatilgan.</li>
+<li><b>Vaqt</b>: real, ölçanadigan natijalar bilan.</li>
+<li><b>Atamalar</b>: izçil, birinçi uçraşda izohlangan.</li>
+<li><b>Iqtiboslar</b>: bitta uslub, har manba tekşirilgan.</li></ol>
+<p>""" + RUBRIC_NOTE + "</p>",
+        take="<b>6 mezonli</b> baholaş, ikki xil öquvçi, tahrir qaydi. Reja sizniki: suhbatda har jumlasini himoya qilasiz.",
+        task=["Rejani 6 mezon böyiça baholang.", "Bitta mutaxassisga özaro tahrirga bering va tahrir qaydini yozing."]),
+  ],
+  next=nxt_p("kompas_gks_m4d_v1", ["b1", "b2", "b3", "b4", "lit", "gantt"], "ilmiy rejaning tört bloki, manbalar bazasi va vaqt jadvali.", "III", "IV",
+             "M5-D Professor bilan muloqot va yakunlaş", "Unda professorga ilmiy xat yozasiz, onlayn suhbatga tayyorlanasiz va yakuniy paketni yiğasiz.",
+             ["5.1 Professor tahlili va ilmiy xat", "5.2 Onlayn ilmiy suhbat", "5.3 Şaxsiy bayonot va hujjatlar izçilligini tekşiriş", "5.4 Intervyu, natija va jönaş"],
+             "gks-lab-o.html?m=m5-d", "M5-D"),
+  prev=("gks-lab-o.html?m=m3-d", "M3-D"), nextmod=("#keyingi", "Keyingi: M5-D"),
+ ),
+}
+MODULES.update(M4)

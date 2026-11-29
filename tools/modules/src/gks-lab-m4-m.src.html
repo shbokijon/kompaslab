@@ -47,6 +47,30 @@
   body{background:#fff;} .artifact{border:none;padding:0;} .paper{border:none;padding:0;font-size:11pt;}
 }
 
+/* GKS v2 (2026-11-28): qisqa dars, ⓘ, video joyi, keyingi qadam */
+.mv-i{margin-top:12px;border:1px solid var(--border);border-radius:12px;background:var(--bg);font-size:14px}
+.mv-i>summary{cursor:pointer;list-style:none;padding:9px 12px;font-weight:700;color:var(--muted)}
+.mv-i>summary::-webkit-details-marker{display:none}
+.mv-i>summary::before{content:"\24D8";display:inline-block;margin-right:7px;color:var(--accent);font-weight:800}
+.mv-i[open]>summary{border-bottom:1px solid var(--border)}
+.mv-i>div{padding:10px 12px}
+.mv-i .box,.mv-i .tbl{margin:8px 0}
+.mv-take{font-size:16.5px;line-height:1.5}
+.mv-take ul,.mv-i ul{margin:6px 0 0;padding-left:20px}
+.mv-next{background:var(--surface);border:2px solid var(--accent);border-radius:20px;padding:20px 22px}
+.mv-next h2{margin-top:0}
+.mv-next .mv-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.mv-next .mv-k{background:var(--accent-lit);border-radius:14px;padding:12px 14px;margin:10px 0;font-size:15.5px}
+.mv-next ul.mv-lock{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.mv-next ul.mv-lock li{font-size:14.5px;color:var(--muted)}
+.mv-small{font-size:12.5px;color:var(--muted)}
+.mv-next details.mv-trk{border:1px solid var(--border);border-radius:14px;padding:10px 14px;margin:8px 0;background:var(--bg)}
+.mv-next details.mv-trk>summary{cursor:pointer;font-weight:700}
+.mv-next details.mv-mine{border:2px solid var(--accent)}
+[data-kvideo]:empty{display:none}
+.l-body .panel>ol,.l-body .panel>ul{padding-left:24px;margin:8px 0}
+.l-body .panel>ol>li,.l-body .panel>ul>li{margin:4px 0}
+
 .path.pn{--pn:8;}
 </style>
 </head>
@@ -63,7 +87,7 @@
   <div class="xp-bar"><i id="xpBar"></i></div>
 </header>
 
-<main>
+<main data-kv-lab="gks-lab" data-kv-mod="7">
 <div class="wrap">
 
   <div class="hero">
@@ -72,7 +96,7 @@
         <div class="crumb"><a href="index.html">Kompas Lab</a> · <a href="gks-lab.html">GKS dasturi</a> · Modul 4-M</div>
         <span class="badge" style="background:var(--accent-lit);color:var(--accent)">III bosqich · Trek M · Magistratura</span>
         <h1>Oʻquv rejasi</h1>
-        <p class="lead">Magistratura trekida oʻquv rejasi ogʻirlik markazi. Bu modulda tadqiqot savolini toraytirasiz, adabiyotdan boʻshliqni topasiz va til yili bilan birga semestrlar boʻyicha reja yozasiz.</p>
+        <p class="lead">Magistratura trekida komissiya sizni asosan oʻquv rejasi orqali baholaydi. Bu modulda tadqiqot savolini toraytirasiz, adabiyotdan boʻshliqni topasiz va til yili bilan birga semestrlar boʻyicha sizning rejangizni yozasiz.</p>
         <div class="facts"><span class="fact"><b>5</b> dars</span><span class="fact">~<b>3–4</b> hafta</span><span class="fact">Trek: <b>M</b></span><span class="fact"><b>250</b> XP</span></div>
       </div>
       <img class="hero-art float" src="img/3d/calendar.webp" width="160" height="160" alt="" loading="lazy">
@@ -97,22 +121,31 @@
   <section id="darslar">
     <h2>Darslar</h2>
     <p class="sub">Har dars toʻrt qismdan iborat: Diqqat, Asosiy qism, Xulosa va Topshiriq. Javoblaringiz hisobingizda saqlanadi, Kompas Lab jamoasi ularni koʻra oladi.</p>
-    
+    <details class="mv-i"><summary>Bu modul nima qilmaydi</summary><div><ul><li>Hujjatlaringizni siz uchun toʻldirmaydi va tekshirmaydi.</li>
+<li>Tavsiya xatini yozib bermaydi.</li>
+<li>Yoʻriqnomaning oʻrnini bosmaydi. Faktlar 31.10.2026 holatiga; topshirishdan oldin oʻz siklingiz yoʻriqnomasini oʻqing.</li></ul></div></details>
     <div class="lessons">
 
       <!-- 4.1 -->
       <article class="lesson" id="l1">
         <button class="l-head" type="button" aria-expanded="false">
           <span class="l-ic"><img src="img/3d/scroll.webp" width="160" height="160" alt="" loading="lazy"><span class="ok">✓</span></span>
-          <span><span class="l-n">Dars 4.1</span><span class="l-t" style="display:block">Nega oʻquv rejasi markaziy hujjat</span>
-            <span class="l-m"><span class="tag">⏱ 30 daqiqa</span><span class="tag">📋 Forma</span><span class="tag xp">+24 XP</span></span></span>
+          <span><span class="l-n">Dars 4.1</span><span class="l-t" style="display:block">Nega oʻquv rejasi markaziy hujjat?</span>
+            <span class="l-m"><span class="tag">~10 daqiqa</span><span class="tag">Forma</span><span class="tag xp">+24 XP</span></span></span>
           <span class="chev">▾</span>
         </button>
         <div class="l-body">
           <div class="tabs" role="tablist"><button class="tab" role="tab">Diqqat<i class="seen"></i></button><button class="tab" role="tab">Asosiy qism<i class="seen"></i></button><button class="tab" role="tab">Xulosa<i class="seen"></i></button><button class="tab" role="tab">Topshiriq<i class="seen"></i></button></div>
-          <div class="panel"><div class="hook">Shaxsiy bayonot "nega" savoliga javob beradi, oʻquv rejasi "qanday" savoliga. Baholovchi rejaga qarab sizning uddalashingizni tasavvur qiladi.</div></div>
+          <div class="panel"><div class="hook">Shaxsiy bayonot “nega” savoliga javob beradi, oʻquv rejasi “qanday” savoliga. Baholovchi rejaga qarab sizning uddalashingizni tasavvur qiladi. <b>Bu darsda</b> reja formasidagi bandlarni tekshirasiz.</div></div>
           <div class="panel">
-<h4>Faktlar</h4>
+<div data-kvideo="l1"></div>
+<div class="tbl"><table><thead><tr><th>Kuchsiz</th><th>Kuchli</th></tr></thead><tbody>
+<tr><td>“Koreys tilini oʻrganaman”</td><td>Til yilida qaysi daraja va qachon (TOPIK sanasi)</td></tr>
+<tr><td>Fanlarni umumiy sanash</td><td>Dasturdan aniq fanlar va ular nimaga kerak</td></tr>
+<tr><td>“Ilmiy ish qilaman”</td><td>Savol, usul, laboratoriya, semestr boʻyicha bosqich</td></tr>
+<tr><td>“Vatanimga xizmat qilaman”</td><td>Qaysi sohada, qanday lavozimda, qanday loyiha bilan</td></tr>
+</tbody></table></div>
+<details class="mv-i"><summary>Batafsil va manbalar</summary><div><h4>Faktlar</h4>
 <ul>
 <li>GKS-G: oʻquv rejasi toʻldiriladigan formalardan biri; tadqiqot dasturi nomzodlari qoʻshimcha formalar topshiradi.</li></ul>
 <h4>Kuchli va kuchsiz reja</h4>
@@ -122,10 +155,10 @@
 <tr><td>"Ilmiy ish qilaman"</td><td>Tadqiqot savoli, usul, laboratoriya, semestrlar boʻyicha bosqich</td></tr>
 <tr><td>"Vatanimga xizmat qilaman"</td><td>Qaysi sohada, qanday lavozimda, qanday loyiha bilan</td></tr>
 </tbody></table></div>
-<div class="srcs">Manba: <a href="https://www.mofa.go.kr/ca-en/brd/m_5231/view.do?seq=761813" target="_blank" rel="noopener">2027 GKS-U eʼloni va yoʻriqnomasi (Koreya TIV sayti, 10.09.2026)</a>; <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a>.</div>
+<div class="srcs">Manba: <a href="https://www.mofa.go.kr/ca-en/brd/m_5231/view.do?seq=761813" target="_blank" rel="noopener">2027 GKS-U eʼloni va yoʻriqnomasi (Koreya TIV sayti, 10.09.2026)</a>; <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a>.</div></div></details>
           </div>
-          <div class="panel"><div class="take"><img src="img/3d/scroll.webp" width="160" height="160" alt="" loading="lazy"><p>Oʻquv rejasi "qanday" savoliga javob beradi: aniq vaqt, aniq fan yoki tadqiqot va aniq keyingi qadam.</p></div></div>
-          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>Oʻquv rejasi formasidagi bandlarni koʻchiring. Har band yoniga hozir javobingiz bormi (ha/qisman/yoʻq) belgilang.</li></ul>
+          <div class="panel"><div class="take"><img src="img/3d/scroll.webp" width="160" height="160" alt="" loading="lazy"><div class="mv-take">Oʻquv rejasi “<b>qanday</b>” savoliga javob beradi: aniq vaqt, aniq fan, aniq keyingi qadam.</div></div></div>
+          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>Oʻquv rejasi formasidagi bandlarni koʻchiring.</li><li>Har band yoniga javobingiz bor-yoʻqligini belgilang: ha, qisman yoki yoʻq.</li></ul>
             <textarea data-save="a1" placeholder="Band 1: ... (qisman) ..."></textarea></div></div>
           <div class="l-foot"><span class="hint" data-hint></span><button class="btn btn-p" type="button" data-complete="l1">Darsni yakunlash · +24 XP</button></div>
         </div>
@@ -135,14 +168,20 @@
         <button class="l-head" type="button" aria-expanded="false">
           <span class="l-ic"><img src="img/3d/telescope.webp" width="160" height="160" alt="" loading="lazy"><span class="ok">✓</span></span>
           <span><span class="l-n">Dars 4.2</span><span class="l-t" style="display:block">Tadqiqot savolini shakllantirish</span>
-            <span class="l-m"><span class="tag">⏱ 45 daqiqa</span><span class="tag">🔬 Savol</span><span class="tag xp">+24 XP</span></span></span>
+            <span class="l-m"><span class="tag">~12 daqiqa</span><span class="tag">Savol</span><span class="tag xp">+24 XP</span></span></span>
           <span class="chev">▾</span>
         </button>
         <div class="l-body">
           <div class="tabs" role="tablist"><button class="tab" role="tab">Diqqat<i class="seen"></i></button><button class="tab" role="tab">Asosiy qism<i class="seen"></i></button><button class="tab" role="tab">Xulosa<i class="seen"></i></button><button class="tab" role="tab">Topshiriq<i class="seen"></i></button></div>
-          <div class="panel"><div class="hook">"Sunʼiy intellektni oʻrganmoqchiman" mavzu emas. Komissiya javob beriladigan savolni koʻrmoqchi.</div></div>
+          <div class="panel"><div class="hook">“Sunʼiy intellektni oʻrganmoqchiman” degan jumla mavzuni aytadi, lekin savolni aytmaydi. Komissiya javob beriladigan savolni koʻrmoqchi. <b>Bu darsda</b> mavzudan aniq savolga oʻtasiz.</div></div>
           <div class="panel">
-<h4>Mavzudan savolga</h4>
+<div data-kvideo="l2"></div>
+<p>Zanjir: soha → mavzu → savol. Masalan:</p>
+<ol><li><b>Soha</b>: gidrogeologiya.</li>
+<li><b>Mavzu</b>: yer osti suvlarining shoʻrlaniși.</li>
+<li><b>Savol</b>: Sirdaryo havzasida yer osti suvi shoʻrlanishini mavjud kuzatuv maʼlumotlari bilan qaysi usul eng aniq bashorat qiladi?</li></ol>
+<p>Yaxshi savol <b>oʻlchanadigan</b>, dastur muddatida <b>javob beriladigan</b> va kimgadir <b>foydali</b>. Rejada uni “dastlabki yoʻnalish” deb koʻrsating: u laboratoriya bilan muloqotda aniqlashadi.</p>
+<details class="mv-i"><summary>Batafsil va manbalar</summary><div><h4>Mavzudan savolga</h4>
 <ol><li><b>Soha:</b> gidrogeologiya.</li><li><b>Mavzu:</b> yer osti suvlarining shoʻrlanishi.</li>
 <li><b>Savol:</b> Sirdaryo havzasidagi sugʻoriladigan yerlarda yer osti suvi shoʻrlanishini mavjud kuzatuv maʼlumotlari bilan qaysi usul eng aniq bashorat qiladi?</li></ol>
 <p>Yaxshi savol: <b>oʻlchanadigan</b> (maʼlumot bilan javob beriladi), <b>javob beriladigan</b> (dastur muddatida), <b>ahamiyatli</b> (kimgadir foydasi bor).</p>
@@ -150,10 +189,10 @@
 <ul><li><b>Muammo:</b> nima ishlamayapti yoki nomaʼlum.</li><li><b>Yechim:</b> qaysi usul bilan yondashasiz.</li>
 <li><b>Yangilik:</b> mavjud ishlardan nima bilan farq qiladi (2–3 manbaga tayangan holda).</li><li><b>Taʼsir:</b> natija kimga, qanday foyda beradi.</li></ul>
 <p>Doktorantura uchun 10–15 manbali qisqa adabiyotlar bazasi va boʻshliqni aniq koʻrsatish kerak; laboratoriya bilan moslik (M2 dagi dalil) ogʻirroq.</p>
-<div class="box warn">Savolni shu yerda "yopmang": u laboratoriya va professor bilan muloqotda oʻzgarishi mumkin. Rejada buni "dastlabki yoʻnalish" deb koʻrsatish halol.</div>
+<div class="box warn">Savolni shu yerda "yopmang": u laboratoriya va professor bilan muloqotda oʻzgarishi mumkin. Rejada buni "dastlabki yoʻnalish" deb koʻrsatish halol.</div></div></details>
           </div>
-          <div class="panel"><div class="take"><img src="img/3d/telescope.webp" width="160" height="160" alt="" loading="lazy"><p>M va D: mavzudan oʻlchanadigan savolga, Muammo → Yechim → Yangilik → Taʼsir. U: fanlar, koʻnikmalar va loyihalar rejasi.</p></div></div>
-          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>Soha → mavzu → savol zanjirini va 4 qismli qisqa tavsifni yozing.</li></ul>
+          <div class="panel"><div class="take"><img src="img/3d/telescope.webp" width="160" height="160" alt="" loading="lazy"><div class="mv-take">Mavzudan <b>oʻlchanadigan savolga</b>: soha → mavzu → savol.</div></div></div>
+          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>Soha → mavzu → savol zanjirini yozing.</li><li>Savolingiz uchta shartga (oʻlchanadi, javob beriladi, foydali) mos kelishini tekshiring.</li></ul>
             <textarea data-save="a2" placeholder="Soha → mavzu → savol: ..."></textarea></div></div>
           <div class="l-foot"><span class="hint" data-hint></span><button class="btn btn-p" type="button" data-complete="l2">Darsni yakunlash · +24 XP</button></div>
         </div>
@@ -163,14 +202,19 @@
         <button class="l-head" type="button" aria-expanded="false">
           <span class="l-ic"><img src="img/3d/books.webp" width="160" height="160" alt="" loading="lazy"><span class="ok">✓</span></span>
           <span><span class="l-n">Dars 4.3</span><span class="l-t" style="display:block">Adabiyot bilan ishlash minimumi</span>
-            <span class="l-m"><span class="tag">⏱ 50 daqiqa</span><span class="tag">📚 12 manba</span><span class="tag xp">+24 XP</span></span></span>
+            <span class="l-m"><span class="tag">~15 daqiqa</span><span class="tag">Adabiyot</span><span class="tag xp">+24 XP</span></span></span>
           <span class="chev">▾</span>
         </button>
         <div class="l-body">
           <div class="tabs" role="tablist"><button class="tab" role="tab">Diqqat<i class="seen"></i></button><button class="tab" role="tab">Asosiy qism<i class="seen"></i></button><button class="tab" role="tab">Xulosa<i class="seen"></i></button><button class="tab" role="tab">Topshiriq<i class="seen"></i></button></div>
-          <div class="panel"><div class="hook">Oʻquv rejasida "bu sohada tadqiqot kam" deb yozish oson, isbotlash qiyin. Boʻshliqni koʻrsatish uchun kamida 10–15 manbani oʻqigan boʻlishingiz kerak.</div></div>
+          <div class="panel"><div class="hook">“Bu sohada tadqiqot kam” deb yozish oson, isbotlash qiyin. Boʻshliqni koʻrsatish uchun kamida 10–15 manbani oʻqigan boʻlishingiz kerak. <b>Bu darsda</b> 12 manbali roʻyxatni boshlaysiz.</div></div>
           <div class="panel">
-<h4>Qidiruv</h4>
+<div data-kvideo="l3"></div>
+<ol><li><b>Qidiruv</b>: Google Scholar, universitet kutubxonasi, ochiq bazalar, tanlagan laboratoriyaning nashrlari. Kalit soʻz: mavzu + usul + hudud.</li>
+<li><b>Tez oʻqish</b> (15–20 daqiqa): annotatsiya, rasm va jadvallar, xulosadagi cheklovlar.</li>
+<li><b>Roʻyxat</b>: har manbaga savol, usul, natija, cheklov va sizning savolingizga aloqasi, bir jumladan.</li></ol>
+<p>Boʻshliqni 2–3 manbaga tayanib bir jumlada yozing. Har manbani DOI yoki rasmiy sahifa orqali tekshiring: AI vositalari baʼzan mavjud boʻlmagan maqolani “topadi”.</p>
+<details class="mv-i"><summary>Batafsil va manbalar</summary><div><h4>Qidiruv</h4>
 <ul><li><b>Qayerdan:</b> Google Scholar, universitet kutubxonasi, ochiq kirishli bazalar (DOAJ, arXiv, sohangizga xos preprint serverlar), tanlagan laboratoriyangizning nashrlar sahifasi.</li>
 <li><b>Kalit soʻzlar:</b> mavzu + usul + hudud (masalan, <span lang="en">groundwater salinity, machine learning, Central Asia</span>). Har qidiruvni yozib boring.</li>
 <li><b>Zanjir:</b> bitta yaxshi maqolaning iqtiboslar roʻyxati (orqaga) va uni iqtibos qilganlar (oldinga).</li></ul>
@@ -186,10 +230,10 @@
 </tbody></table></div>
 <h4>Boʻshliqni aniqlash</h4>
 <p>Boʻshliq "hech kim oʻrganmagan" emas. Koʻpincha u: boshqa hudud yoki maʼlumot, boshqa usul, bir nechta ishdagi qarama-qarshi natija, mualliflarning oʻzi aytgan cheklov. Boʻshliqni 2–3 manbaga tayanib bir jumlada yozing.</p>
-<div class="box warn">Manbani oʻqimasdan iqtibos qilmang va mavjud boʻlmagan manbani yozmang. Sunʼiy intellekt vositalari baʼzan yoʻq maqolalarni "topadi": har manbani DOI yoki rasmiy sahifa orqali tekshiring.</div>
+<div class="box warn">Manbani oʻqimasdan iqtibos qilmang va mavjud boʻlmagan manbani yozmang. Sunʼiy intellekt vositalari baʼzan yoʻq maqolalarni "topadi": har manbani DOI yoki rasmiy sahifa orqali tekshiring.</div></div></details>
           </div>
-          <div class="panel"><div class="take"><img src="img/3d/books.webp" width="160" height="160" alt="" loading="lazy"><p>10–15 manba, tez oʻqish tartibi, annotatsiyalangan roʻyxat va 2–3 manbaga tayangan boʻshliq jumlasi. Har manba tekshirilgan.</p></div></div>
-          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>Kamida 12 manbali annotatsiyalangan roʻyxatni boshlang (vositadagi maydon).</li><li>Boʻshliqni bir jumlada, 2–3 manbaga tayanib yozing.</li></ul>
+          <div class="panel"><div class="take"><img src="img/3d/books.webp" width="160" height="160" alt="" loading="lazy"><div class="mv-take">10–15 manba, har biri <b>tekshirilgan</b>; boʻshliq 2–3 manbaga tayanadi.</div></div></div>
+          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>Vositada kamida 12 manbali annotatsiyalangan roʻyxatni boshlang.</li><li>Boʻshliqni bir jumlada, 2–3 manbaga tayanib yozing.</li></ul>
             <textarea data-save="a3" placeholder="Boʻshliq: ... (manba 1, manba 2)"></textarea></div></div>
           <div class="l-foot"><span class="hint" data-hint></span><button class="btn btn-p" type="button" data-complete="l3">Darsni yakunlash · +24 XP</button></div>
         </div>
@@ -199,14 +243,20 @@
         <button class="l-head" type="button" aria-expanded="false">
           <span class="l-ic"><img src="img/3d/compass.webp" width="160" height="160" alt="" loading="lazy"><span class="ok">✓</span></span>
           <span><span class="l-n">Dars 4.4</span><span class="l-t" style="display:block">Toʻliq oʻquv rejasi</span>
-            <span class="l-m"><span class="tag">⏱ 40 daqiqa</span><span class="tag">🎯 Qisqa test</span><span class="tag xp">+24 XP · test +30 XP</span></span></span>
+            <span class="l-m"><span class="tag">~15 daqiqa</span><span class="tag">Qisqa test</span><span class="tag xp">+24 XP · test +30 XP</span></span></span>
           <span class="chev">▾</span>
         </button>
         <div class="l-body">
           <div class="tabs" role="tablist"><button class="tab" role="tab">Diqqat<i class="seen"></i></button><button class="tab" role="tab">Asosiy qism<i class="seen"></i></button><button class="tab" role="tab">Xulosa<i class="seen"></i></button><button class="tab" role="tab">Topshiriq<i class="seen"></i></button></div>
-          <div class="panel"><div class="hook">Reja nuqtadan nuqtaga yoʻl. Boshlangʻich nuqta va manzil aniq boʻlmasa, qadamlar havoda qoladi.</div></div>
+          <div class="panel"><div class="hook">Reja boshlangʻich nuqtadan manzilgacha yoʻl. Ikkalasi aniq boʻlmasa, oradagi qadamlar havoda qoladi. <b>Bu darsda</b> toʻliq oʻquv rejasini toʻrt qism bilan yozasiz.</div></div>
           <div class="panel">
-<div class="tbl"><table><thead><tr><th>Qism</th><th>Savol</th><th>Manba</th></tr></thead><tbody>
+<div data-kvideo="l4"></div>
+<ol><li><b>Hozirgi holat</b>: bugun nimani bilasiz va qila olasiz (M3 dalillari).</li>
+<li><b>Boʻshliq</b>: maqsadga yetish uchun nima yetishmaydi.</li>
+<li><b>Strategiya</b>: dasturdagi qaysi fan yoki laboratoriya boʻshliqni yopadi (M2 dalili).</li>
+<li><b>Vaqt</b>: til yili va har semestrda nima qilinadi.</li></ol>
+<p>2026 GKS-G dasturida magistratura <b>1 yil til + 2 yil</b>. TOPIK 5 yoki 6 bilan til kursidan ozod boʻlasiz. Rejadagi fan va laboratoriyalar universitetning rasmiy oʻquv rejasidan boʻlsin.</p>
+<details class="mv-i"><summary>Batafsil va manbalar</summary><div><div class="tbl"><table><thead><tr><th>Qism</th><th>Savol</th><th>Manba</th></tr></thead><tbody>
 <tr><td><b>Hozirgi holat</b></td><td>Bugun nimani bilasiz va qila olasiz?</td><td>M3 inventari, transkript</td></tr>
 <tr><td><b>Boʻshliq</b></td><td>Maqsadga yetish uchun nima yetishmaydi?</td><td>M3 profil izohi</td></tr>
 <tr><td><b>Strategiya</b></td><td>Koreyadagi dastur boʻshliqni qanday yopadi: fan, laboratoriya, loyiha?</td><td>M2 moslik dalili</td></tr>
@@ -227,10 +277,10 @@
 <tr><td>Oxirgi yil</td><td>Bitiruv ishi, dissertatsiya</td><td>Himoya, nashr yoki loyiha</td></tr>
 </tbody></table></div>
 <div class="box warn">Rejadagi fanlar va laboratoriyalar universitetning rasmiy oʻquv rejasidan boʻlsin. Mavjud boʻlmagan fan yoki laboratoriyani yozish moslik dalilini buzadi.</div>
-<div class="srcs">Manba: <a href="https://www.mofa.go.kr/ca-en/brd/m_5231/view.do?seq=761813" target="_blank" rel="noopener">2027 GKS-U eʼloni va yoʻriqnomasi (Koreya TIV sayti, 10.09.2026)</a>; <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a>.</div>
+<div class="srcs">Manba: <a href="https://www.mofa.go.kr/ca-en/brd/m_5231/view.do?seq=761813" target="_blank" rel="noopener">2027 GKS-U eʼloni va yoʻriqnomasi (Koreya TIV sayti, 10.09.2026)</a>; <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a>.</div></div></details>
           </div>
-          <div class="panel"><div class="take"><img src="img/3d/compass.webp" width="160" height="160" alt="" loading="lazy"><p>Hozirgi holat → Boʻshliq → Strategiya → Vaqt: har qism oldingisidan kelib chiqadi va keyingisini asoslaydi.</p></div></div>
-          <div class="panel"><div class="assign"><b>Qisqa test: toʻgʻri yoki notoʻgʻri?</b><div class="quiz" id="quiz"><div class="qz" data-a="t"><p>“2026 GKS-G dasturida magistratura 1 yil til va 2 yil dasturdan iborat.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Toʻgʻri.</div></div><div class="qz" data-a="n"><p>“Oʻquv rejasida til yilini koʻrsatish shart emas.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Notoʻgʻri: til yilini qanday oʻtkazishingiz rejaning qismi.</div></div><div class="qz" data-a="t"><p>“Rejadagi fanlar universitetning rasmiy oʻquv rejasidan olinishi kerak.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Toʻgʻri.</div></div><div class="qz" data-a="n"><p>“Tadqiqot savoli oʻzgarishi mumkinligini rejada aytish zaiflik belgisi.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Notoʻgʻri: "dastlabki yoʻnalish" deb koʻrsatish halol.</div></div></div><div class="verdict" id="quizRes"></div><div style="margin-top:14px"><ul><li>Pastdagi vositada toʻliq oʻquv rejasini yozing: fon → savol → metod → semestrlar → natija → uzoq muddatli maqsad.</li></ul></div>
+          <div class="panel"><div class="take"><img src="img/3d/compass.webp" width="160" height="160" alt="" loading="lazy"><div class="mv-take"><b>Hozirgi holat → Boʻshliq → Strategiya → Vaqt</b>: har qism oldingisidan kelib chiqadi.</div></div></div>
+          <div class="panel"><div class="assign"><b>Qisqa test: toʻgʻri yoki notoʻgʻri?</b><div class="quiz" id="quiz"><div class="qz" data-a="t"><p>“2026 GKS-G dasturida magistratura 1 yil til va 2 yil dasturdan iborat.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Toʻgʻri.</div></div><div class="qz" data-a="n"><p>“Oʻquv rejasida til yilini koʻrsatish shart emas.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Notoʻgʻri: til yilini qanday oʻtkazishingiz rejaning qismi.</div></div><div class="qz" data-a="t"><p>“Rejadagi fanlar universitetning rasmiy oʻquv rejasidan olinishi kerak.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Toʻgʻri.</div></div><div class="qz" data-a="n"><p>“Tadqiqot savoli oʻzgarishi mumkinligini rejada aytish zaiflik belgisi.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Notoʻgʻri: "dastlabki yoʻnalish" deb koʻrsatish halol.</div></div></div><div class="verdict" id="quizRes"></div><div style="margin-top:14px"><b>Topshiriq</b><ul><li>Vositada toʻliq oʻquv rejasini yozing: fon, savol, metod, semestrlar, natija, uzoq muddatli maqsad.</li></ul></div>
             <textarea data-save="a4" placeholder="Qaydlar: ..."></textarea></div></div>
           <div class="l-foot"><span class="hint" data-hint></span><button class="btn btn-p" type="button" data-complete="l4">Darsni yakunlash · +24 XP</button></div>
         </div>
@@ -240,14 +290,22 @@
         <button class="l-head" type="button" aria-expanded="false">
           <span class="l-ic"><img src="img/3d/chart.webp" width="160" height="160" alt="" loading="lazy"><span class="ok">✓</span></span>
           <span><span class="l-n">Dars 4.5</span><span class="l-t" style="display:block">Tahrir va oʻzaro tahrir</span>
-            <span class="l-m"><span class="tag">⏱ 35 daqiqa</span><span class="tag">📊 Rubric</span><span class="tag xp">+24 XP</span></span></span>
+            <span class="l-m"><span class="tag">~12 daqiqa</span><span class="tag">Rubrika</span><span class="tag xp">+24 XP</span></span></span>
           <span class="chev">▾</span>
         </button>
         <div class="l-body">
           <div class="tabs" role="tablist"><button class="tab" role="tab">Diqqat<i class="seen"></i></button><button class="tab" role="tab">Asosiy qism<i class="seen"></i></button><button class="tab" role="tab">Xulosa<i class="seen"></i></button><button class="tab" role="tab">Topshiriq<i class="seen"></i></button></div>
-          <div class="panel"><div class="hook">Oʻquv rejasini birinchi boʻlib siz sohasini bilmaydigan elchixona xodimi oʻqishi mumkin. Agar u tushunmasa, keyingi bosqichdagi mutaxassisga yetib bormasligi mumkin.</div></div>
+          <div class="panel"><div class="hook">Oʻquv rejasini birinchi boʻlib sohangizni bilmaydigan elchixona xodimi oʻqishi mumkin. U tushunmasa, reja keyingi bosqichdagi mutaxassisga yetib bormasligi mumkin. <b>Bu darsda</b> rejani ikki xil oʻquvchi bilan sinaysiz.</div></div>
           <div class="panel">
-<h4>Mutaxassis boʻlmagan oʻquvchi testi</h4>
+<div data-kvideo="l5"></div>
+<p>Sohangizni bilmaydigan odamga rejani oʻqitib, uch savol bering: nimani oʻrganmoqchiman, nega, qanday? Javob bera olmasa, matnda atama koʻp yoki zanjir uzilgan.</p>
+<p>Keyin 5 mezon boʻyicha 0–4 ball qoʻying:</p>
+<ol><li><b>Forma</b>: har bandga javob, hajm ichida.</li>
+<li><b>Savol</b>: oʻlchanadigan va muddatida javob beriladigan.</li>
+<li><b>Dasturga moslik</b>: aniq fan yoki laboratoriya nomi bilan.</li>
+<li><b>Vaqt jadvali</b>: har davrga oʻlchanadigan natija.</li>
+<li><b>Tushunarlilik</b>: mutaxassis boʻlmagan oʻquvchi uch savolga javob beradi.</li></ol>
+<details class="mv-i"><summary>Batafsil va manbalar</summary><div><h4>Mutaxassis boʻlmagan oʻquvchi testi</h4>
 <ul><li>Sohangizni bilmaydigan bitta odamga (doʻst, oila aʼzosi) oʻqitib, 3 savol bering: men nimani oʻrganmoqchiman? nega? qanday?</li>
 <li>U javob bera olmasa, matnda atama koʻp yoki mantiqiy zanjir uzilgan.</li>
 <li>Har maxsus atamani birinchi ishlatishda qisqa izohlang.</li></ul>
@@ -260,10 +318,10 @@
 <tr><td>Tushunarlilik</td><td>Mutaxassis boʻlmagan oʻquvchi 3 savolga javob beradi</td></tr>
 </tbody></table></div>
 <h4>Oʻzaro tahrir (Peer review)</h4>
-<p>Tahrirchi mezon boʻyicha ball va izoh beradi, matnni qayta yozmaydi. Siz har izohga qaror chiqarasiz va tahrir qaydini yuritasiz.</p>
+<p>Tahrirchi mezon boʻyicha ball va izoh beradi, matnni qayta yozmaydi. Siz har izohga qaror chiqarasiz va tahrir qaydini yuritasiz.</p></div></details>
           </div>
-          <div class="panel"><div class="take"><img src="img/3d/chart.webp" width="160" height="160" alt="" loading="lazy"><p>Mutaxassis boʻlmagan oʻquvchi testi + 5 mezonli rubric + oʻzaro tahrir; matnni oʻzingiz oʻzgartirasiz.</p></div></div>
-          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>Rejani mezon boʻyicha oʻzingiz ballang, keyin bitta odamga oʻzaro tahrirga bering.</li><li>Tahrir qaydini yozing.</li></ul>
+          <div class="panel"><div class="take"><img src="img/3d/chart.webp" width="160" height="160" alt="" loading="lazy"><div class="mv-take">Mutaxassis boʻlmagan oʻquvchi testi va <b>5 mezonli</b> baholash. Matnni faqat siz oʻzgartirasiz.</div></div></div>
+          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>Rejani 5 mezon boʻyicha oʻzingiz baholang.</li><li>Bitta odamga oʻzaro tahrirga bering va tahrir qaydini yozing.</li></ul>
             <textarea data-save="a5" placeholder="Oʻz bahoim: ... Tahrirchi: ... Qaror: ..."></textarea></div></div>
           <div class="l-foot"><span class="hint" data-hint></span><button class="btn btn-p" type="button" data-complete="l5">Darsni yakunlash · +24 XP</button></div>
         </div>
@@ -302,7 +360,7 @@
   </section>
 
   <section id="artefakt">
-    
+    <div data-kvideo="res"></div>
     <h2 id="artTitle">Oʻquv rejasi</h2>
     <p class="sub">Darslardagi javoblar va vositadan avtomatik yigʻiladi. PDF uchun “Chop etish” → “PDF sifatida saqlash”.</p>
     <div class="artifact">
@@ -337,20 +395,30 @@
     </div>
     <p class="srcs">Faktlar: <a href="https://www.mofa.go.kr/ca-en/brd/m_5231/view.do?seq=761813" target="_blank" rel="noopener">2027 GKS-U eʼloni va yoʻriqnomasi (Koreya TIV sayti, 10.09.2026)</a>; <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a>; <a href="https://www.studyinkorea.go.kr" target="_blank" rel="noopener">Study in Korea (NIIED rasmiy portali)</a>. Faktlar 31.10.2026 holatiga; har sikl yangi yoʻriqnoma bilan qayta tekshiring. Koreyscha va inglizcha matn farq qilsa, koreyscha versiya ustun.</p>
   </section>
-
+  <section id="keyingi"><div class="mv-next"><h2>Keyingi qadam</h2>
+<div class="mv-k"><b>Bu modul natijasi:</b> oʻquv rejasi bloklari, semestrlar jadvali va adabiyotlar roʻyxati. Vositada toʻldirilgan maydonlar: <span data-fcount></span>. III bosqich shu bilan tugadi.</div>
+<p>IV bosqichda <b>M5-M Professor, paket va intervyu</b> ochiladi. Unda professorlarni tanlab, ularga xat yozasiz, bayonotni yakunlaysiz va intervyuga tayyorlanasiz.</p>
+<ul class="mv-lock"><li>5.1 Professorni tanlash</li><li>5.2 Professorga dastlabki xat</li><li>5.3 GKS-G shaxsiy bayonoti</li><li>5.4 Hujjatlar izchilligini tekshirish</li><li>5.5 Intervyu va keyingi bosqich</li></ul>
+<div class="mv-row"><a class="btn btn-p" href="gks-lab-o.html?m=m5-m">M5-M ga oʻtish →</a></div>
+<p class="mv-small">“1 ta bosqich” tarifida IV bosqich yangi toʻlov bilan 30 kunga ochiladi. “Toʻliq dastur”da hamma modul ochiq.</p>
+<script>(function(){
+var K="kompas_gks_m4m_v1",F=["p1","p2","p4","lit","pfull"];function c(){var n=(window.KG&&KG.S&&KG.S.notes)||{};if(!window.KG){try{n=(JSON.parse(localStorage.getItem(K)||"{}").notes)||{};}catch(e){}}
+var k=0;F.forEach(function(f){if(n[f]&&String(n[f]).trim())k++;});var el=document.querySelector("#keyingi [data-fcount]");if(el)el.textContent=k+" / "+F.length;}
+c();document.addEventListener("input",function(){setTimeout(c,500);});document.addEventListener("change",function(){setTimeout(c,500);});
+})();</script></div></section>
 </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <a class="btn btn-g" href="gks-lab.html">← GKS dasturi</a>
-    <a class="btn btn-p" href="gks-lab-m5-m.html">Keyingi: M5-M Professor, paket va intervyu →</a>
+    <a class="btn btn-g" href="gks-lab-o.html?m=m3-m">← M3-M</a>
+    <a class="btn btn-p" href="#keyingi">Keyingi: M5-M →</a>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status"><img id="toastImg" src="img/3d/bulb.webp" width="160" height="160" alt=""><span id="toastT"></span></div>
 <script src="js/sfx.js"></script>
-
+<script src="js/module-video.js" defer></script>
 <script>
 (function () {
   var KEY = "kompas_gks_m4m_v1", MOD = "4-M", LXP = 24, NL = 5, FINXP = 40;
