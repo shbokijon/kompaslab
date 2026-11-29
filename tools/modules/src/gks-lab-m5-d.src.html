@@ -47,6 +47,30 @@
   body{background:#fff;} .artifact{border:none;padding:0;} .paper{border:none;padding:0;font-size:11pt;}
 }
 
+/* GKS v2 (2026-11-28): qisqa dars, ⓘ, video joyi, keyingi qadam */
+.mv-i{margin-top:12px;border:1px solid var(--border);border-radius:12px;background:var(--bg);font-size:14px}
+.mv-i>summary{cursor:pointer;list-style:none;padding:9px 12px;font-weight:700;color:var(--muted)}
+.mv-i>summary::-webkit-details-marker{display:none}
+.mv-i>summary::before{content:"\24D8";display:inline-block;margin-right:7px;color:var(--accent);font-weight:800}
+.mv-i[open]>summary{border-bottom:1px solid var(--border)}
+.mv-i>div{padding:10px 12px}
+.mv-i .box,.mv-i .tbl{margin:8px 0}
+.mv-take{font-size:16.5px;line-height:1.5}
+.mv-take ul,.mv-i ul{margin:6px 0 0;padding-left:20px}
+.mv-next{background:var(--surface);border:2px solid var(--accent);border-radius:20px;padding:20px 22px}
+.mv-next h2{margin-top:0}
+.mv-next .mv-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.mv-next .mv-k{background:var(--accent-lit);border-radius:14px;padding:12px 14px;margin:10px 0;font-size:15.5px}
+.mv-next ul.mv-lock{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.mv-next ul.mv-lock li{font-size:14.5px;color:var(--muted)}
+.mv-small{font-size:12.5px;color:var(--muted)}
+.mv-next details.mv-trk{border:1px solid var(--border);border-radius:14px;padding:10px 14px;margin:8px 0;background:var(--bg)}
+.mv-next details.mv-trk>summary{cursor:pointer;font-weight:700}
+.mv-next details.mv-mine{border:2px solid var(--accent)}
+[data-kvideo]:empty{display:none}
+.l-body .panel>ol,.l-body .panel>ul,.mv-next ol{padding-left:24px;margin:8px 0 12px}
+.l-body .panel>ol>li,.l-body .panel>ul>li{margin:4px 0}
+
 .path.pn{--pn:7;}
 </style>
 </head>
@@ -63,7 +87,7 @@
   <div class="xp-bar"><i id="xpBar"></i></div>
 </header>
 
-<main>
+<main data-kv-lab="gks-lab" data-kv-mod="11">
 <div class="wrap">
 
   <div class="hero">
@@ -72,7 +96,7 @@
         <div class="crumb"><a href="index.html">Kompas Lab</a> · <a href="gks-lab.html">GKS dasturi</a> · Modul 5-D</div>
         <span class="badge" style="background:var(--accent-lit);color:var(--accent)">IV bosqich · Trek D · PhD</span>
         <h1>Professor bilan muloqot va yakunlash</h1>
-        <p class="lead">Oxirgi modulda professor bilan aloqa, shaxsiy bayonot va yakuniy paket birlashadi. Hamma hujjatlardagi faktlar bir xil boʻlishi va intervyuda har jumlani himoya qila olishingiz kerak.</p>
+        <p class="lead">Oxirgi modulda professor bilan aloqa, shaxsiy bayonot va yakuniy paket birlashadi. Sizning hamma hujjatlaringizdagi faktlar bir xil boʻlishi va suhbatda har jumlani himoya qila olishingiz kerak.</p>
         <div class="facts"><span class="fact"><b>4</b> dars</span><span class="fact">~<b>3</b> hafta</span><span class="fact">Trek: <b>D</b></span><span class="fact"><b>250</b> XP</span></div>
       </div>
       <img class="hero-art float" src="img/3d/bell.webp" width="160" height="160" alt="" loading="lazy">
@@ -97,7 +121,9 @@
   <section id="darslar">
     <h2>Darslar</h2>
     <p class="sub">Har dars toʻrt qismdan iborat: Diqqat, Asosiy qism, Xulosa va Topshiriq. Javoblaringiz hisobingizda saqlanadi, Kompas Lab jamoasi ularni koʻra oladi.</p>
-    
+    <details class="mv-i"><summary>Bu modul nima qilmaydi</summary><div><ul><li>Hujjatlaringizni siz uchun toʻldirmaydi va tekshirmaydi.</li>
+<li>Tavsiya xatini yozib bermaydi.</li>
+<li>Yoʻriqnomaning oʻrnini bosmaydi. Faktlar 31.10.2026 holatiga; topshirishdan oldin oʻz siklingiz yoʻriqnomasini oʻqing.</li></ul></div></details>
     <div class="lessons">
 
       <!-- 5.1 -->
@@ -105,14 +131,22 @@
         <button class="l-head" type="button" aria-expanded="false">
           <span class="l-ic"><img src="img/3d/telescope.webp" width="160" height="160" alt="" loading="lazy"><span class="ok">✓</span></span>
           <span><span class="l-n">Dars 5.1</span><span class="l-t" style="display:block">Professor tahlili va ilmiy xat</span>
-            <span class="l-m"><span class="tag">⏱ 50 daqiqa</span><span class="tag">✍ Xat</span><span class="tag xp">+30 XP</span></span></span>
+            <span class="l-m"><span class="tag">~15 daqiqa</span><span class="tag">Xat</span><span class="tag xp">+30 XP</span></span></span>
           <span class="chev">▾</span>
         </button>
         <div class="l-body">
           <div class="tabs" role="tablist"><button class="tab" role="tab">Diqqat<i class="seen"></i></button><button class="tab" role="tab">Asosiy qism<i class="seen"></i></button><button class="tab" role="tab">Xulosa<i class="seen"></i></button><button class="tab" role="tab">Topshiriq<i class="seen"></i></button></div>
-          <div class="panel"><div class="hook">Doktorantura uchun professor bilan aloqa juda muhim: u sizning kundalik rahbaringiz boʻladi. Xatingiz uning ishini oʻqiganingizni texnik darajada koʻrsatishi kerak.</div></div>
+          <div class="panel"><div class="hook">PhD da professor sizning kundalik rahbaringiz boʻladi. Xatingiz uning ishini texnik darajada oʻqiganingizni koʻrsatishi kerak. <b>Bu darsda</b> professorlarni tahlil qilib, birinchisiga ilmiy xat yozasiz.</div></div>
           <div class="panel">
-<h4>Professor tahlili</h4>
+<div data-kvideo="l1"></div>
+<p>Avval professor tahlili: nashr mavzusi qayerga siljiyapti, guruhda nechta doktorant bor, laboratoriyada ochiq oʻrin yoki loyiha bormi.</p>
+<p>Keyin ilmiy xat, 150–250 soʻz:</p>
+<ol><li><b>Kimsiz</b>: magistr, dissertatsiya mavzusi, asosiy natija.</li>
+<li><b>Texnik izoh</b>: uning aniq maqolasiga bitta mazmunli savol yoki izoh.</li>
+<li><b>Hamkorlik nuqtasi</b>: sizning usulingiz shu savolga qanday qoʻshiladi.</li>
+<li><b>Soʻrov</b>: oʻrin bormi, qisqa onlayn suhbat mumkinmi.</li></ol>
+<p>Ilova: PhD CV va 1 sahifalik reja konspekti. 3 ta professor, har biriga alohida xat.</p>
+<details class="mv-i"><summary>Batafsil va manbalar</summary><div><h4>Professor tahlili</h4>
 <div class="tbl"><table><thead><tr><th>Nima</th><th>Qanday tekshiriladi</th></tr></thead><tbody>
 <tr><td>Nashr trendi</td><td>Soʻnggi 3–5 yildagi maqolalar mavzusi qayerga siljiyapti</td></tr>
 <tr><td>Guruh</td><td>Hozirgi doktorantlar, ularning mavzulari, bitiruvchilar qayerda</td></tr>
@@ -127,10 +161,10 @@
 <li>Soʻrov: shu sikl uchun laboratoriyada oʻrin bormi, GKS arizasini qoʻllab-quvvatlaydimi, qisqa onlayn suhbat mumkinmi.</li>
 <li>Ilova: PhD CV va 1 sahifalik reja konspekti.</li></ol>
 <div class="box warn">3 ta professor, har biriga alohida xat. Kafolat soʻramang; javob boʻlmasa 7–10 ish kunidan keyin bitta eslatma.</div>
-<div class="srcs">Manba: <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a> (professor bilan aloqa yoʻriqnomada majburiy emas).</div>
+<div class="srcs">Manba: <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a> (professor bilan aloqa yoʻriqnomada majburiy emas).</div></div></details>
           </div>
-          <div class="panel"><div class="take"><img src="img/3d/telescope.webp" width="160" height="160" alt="" loading="lazy"><p>Professorni nashr trendi, guruh, sigʻim va hamkorlik nuqtasi boʻyicha tahlil qiling; xatda uning maqolasiga bitta texnik izoh bering.</p></div></div>
-          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>3 professor tahlilini jadvalda yozing.</li><li>Birinchi professorga xat qoralamasini yozing (vositada).</li></ul>
+          <div class="panel"><div class="take"><img src="img/3d/telescope.webp" width="160" height="160" alt="" loading="lazy"><div class="mv-take">Xatda professorning <b>aniq maqolasiga</b> texnik izoh va sizning hamkorlik nuqtangiz boʻlsin.</div></div></div>
+          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>3 professor tahlilini jadvalga yozing.</li><li>Birinchi professorga xat qoralamasini vositada yozing.</li></ul>
             <textarea data-save="a1" placeholder="Prof. ... · trend · guruh · sigʻim · hamkorlik nuqtasi"></textarea></div></div>
           <div class="l-foot"><span class="hint" data-hint></span><button class="btn btn-p" type="button" data-complete="l1">Darsni yakunlash · +30 XP</button></div>
         </div>
@@ -140,14 +174,20 @@
         <button class="l-head" type="button" aria-expanded="false">
           <span class="l-ic"><img src="img/3d/bell.webp" width="160" height="160" alt="" loading="lazy"><span class="ok">✓</span></span>
           <span><span class="l-n">Dars 5.2</span><span class="l-t" style="display:block">Onlayn ilmiy suhbat</span>
-            <span class="l-m"><span class="tag">⏱ 40 daqiqa</span><span class="tag">🎙 Mashq</span><span class="tag xp">+30 XP</span></span></span>
+            <span class="l-m"><span class="tag">~12 daqiqa</span><span class="tag">Mashq</span><span class="tag xp">+30 XP</span></span></span>
           <span class="chev">▾</span>
         </button>
         <div class="l-body">
           <div class="tabs" role="tablist"><button class="tab" role="tab">Diqqat<i class="seen"></i></button><button class="tab" role="tab">Asosiy qism<i class="seen"></i></button><button class="tab" role="tab">Xulosa<i class="seen"></i></button><button class="tab" role="tab">Topshiriq<i class="seen"></i></button></div>
-          <div class="panel"><div class="hook">Professor javob berib, qisqa suhbat taklif qildi. Bu norasmiy intervyu: 20–30 daqiqada u siz bilan 3–4 yil ishlay olishini baholaydi.</div></div>
+          <div class="panel"><div class="hook">Professor javob berib, qisqa onlayn suhbat taklif qildi. 20–30 daqiqada u siz bilan 3–4 yil ishlay olishini baholaydi. <b>Bu darsda</b> shu suhbatga tayyorlanasiz.</div></div>
           <div class="panel">
-<h4>Tayyorgarlik</h4>
+<div data-kvideo="l2"></div>
+<ol><li><b>Uning ishlari</b>: soʻnggi 3 maqolasini qayta oʻqing, har biridan bitta savol tayyorlang.</li>
+<li><b>5 daqiqalik bayon</b>: muammo → savol → usul → nega shu laboratoriya.</li>
+<li><b>Tanqidga javob</b>: savolni qayta ayting, javob bering yoki “buni … orqali tekshirgan boʻlardim” deng.</li>
+<li><b>Sizning savollaringiz</b>: doktorantning odatiy haftasi, guruhdagi ish tili, til yilida laboratoriyaga qoʻshilish.</li></ol>
+<p>Koreya vaqti Toshkentdan 4 soat oldinda. Suhbatdan keyin 24 soat ichida qisqa rahmat xati yuboring.</p>
+<details class="mv-i"><summary>Batafsil va manbalar</summary><div><h4>Tayyorgarlik</h4>
 <ul><li>Uning soʻnggi 3 maqolasini qayta oʻqing; har biridan bitta savol tayyorlang.</li>
 <li>Reja konspektingizni 5 daqiqalik bayonga aylantiring: muammo → savol → usul → nega shu laboratoriya.</li>
 <li>Texnik tomondan: kamera, mikrofon, internet; vaqt mintaqasini tekshiring (Koreya Toshkentdan 4 soat oldinda).</li></ul>
@@ -156,9 +196,9 @@
 <h4>Sizning savollaringiz</h4>
 <ul><li>Laboratoriyada doktorantning odatiy haftasi qanday?</li><li>Guruhdagi ish tili va seminarlar tartibi qanday?</li><li>Til yilida laboratoriya ishiga qanday qoʻshilish mumkin?</li></ul>
 <p>Savollar Kompas tuzgan roʻyxat; oʻzingiznikini qoʻshing.</p>
-<div class="box info">Suhbatdan keyin 24 soat ichida qisqa rahmat xati va suhbatda kelishilgan keyingi qadamni yozing.</div>
+<div class="box info">Suhbatdan keyin 24 soat ichida qisqa rahmat xati va suhbatda kelishilgan keyingi qadamni yozing.</div></div></details>
           </div>
-          <div class="panel"><div class="take"><img src="img/3d/bell.webp" width="160" height="160" alt="" loading="lazy"><p>5 daqiqalik bayon, tanqidga uch qadamli javob, oʻz savollaringiz va 24 soat ichida rahmat xati.</p></div></div>
+          <div class="panel"><div class="take"><img src="img/3d/bell.webp" width="160" height="160" alt="" loading="lazy"><div class="mv-take">Suhbatga <b>uning ishlari</b>, 5 daqiqalik bayon va oʻz savollaringiz bilan boring.</div></div></div>
           <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>5 daqiqalik bayonni yozing va ovoz yozib mashq qiling.</li><li>Professorga beradigan 3 ta savolingizni yozing.</li></ul>
             <textarea data-save="a2" placeholder="Bayon: ... Savollar: 1) ..."></textarea></div></div>
           <div class="l-foot"><span class="hint" data-hint></span><button class="btn btn-p" type="button" data-complete="l2">Darsni yakunlash · +30 XP</button></div>
@@ -169,14 +209,21 @@
         <button class="l-head" type="button" aria-expanded="false">
           <span class="l-ic"><img src="img/3d/compass.webp" width="160" height="160" alt="" loading="lazy"><span class="ok">✓</span></span>
           <span><span class="l-n">Dars 5.3</span><span class="l-t" style="display:block">Shaxsiy bayonot va hujjatlar izchilligini tekshirish</span>
-            <span class="l-m"><span class="tag">⏱ 40 daqiqa</span><span class="tag">🛠 Skelet</span><span class="tag xp">+30 XP</span></span></span>
+            <span class="l-m"><span class="tag">~12 daqiqa</span><span class="tag">Tekshiruv</span><span class="tag xp">+30 XP</span></span></span>
           <span class="chev">▾</span>
         </button>
         <div class="l-body">
           <div class="tabs" role="tablist"><button class="tab" role="tab">Diqqat<i class="seen"></i></button><button class="tab" role="tab">Asosiy qism<i class="seen"></i></button><button class="tab" role="tab">Xulosa<i class="seen"></i></button><button class="tab" role="tab">Topshiriq<i class="seen"></i></button></div>
-          <div class="panel"><div class="hook">Tuzilmasiz bayonot xotiralar roʻyxatiga aylanadi. Toʻrt qismli tuzilma har paragrafga vazifa beradi.</div></div>
+          <div class="panel"><div class="hook">PhD nomzodining hujjatlari koʻp: CV, ilmiy reja, bayonot, tavsiya beruvchiga berilgan varaqa. Ularning birida nashr “chop etilgan”, boshqasida “koʻrib chiqilmoqda” deb yozilsa, ishonch yoʻqoladi. <b>Bu darsda</b> bayonotni yozib, hamma hujjatni solishtirasiz.</div></div>
           <div class="panel">
-<h4>Forma haqida faktlar</h4>
+<div data-kvideo="l3"></div>
+<p>Bayonot ilmiy rejani takrorlamaydi: u kim va nega degan savolga javob beradi, reja esa nima va qanday degan savolga.</p>
+<p>Keyin uchta faktni hamma hujjatda tekshiring:</p>
+<ol><li><b>Nashr va holati</b>: CV, ilmiy reja, bayonot.</li>
+<li><b>Usul va koʻnikmalar</b>: CV, ilmiy reja, professorga xat.</li>
+<li><b>Bitiruvdan keyingi maqsad</b>: bayonot, ilmiy reja, suhbat bayoni.</li></ol>
+<p>Farq boʻlsa, bittasini tuzating: suhbatda har jumlani himoya qilasiz.</p>
+<details class="mv-i"><summary>Batafsil va manbalar</summary><div><h4>Forma haqida faktlar</h4>
 <ul><li>Shaxsiy bayonot GKS ning toʻldiriladigan formalaridan biri: 2027 GKS-U dasturida 2-forma, GKS-G dasturida ham formalar roʻyxatida.</li>
 <li>2027 GKS-U yoʻriqnomasiga koʻra ingliz yoki koreys tilida yozilishi mumkin.</li>
 <li>Forma bandlari va hajm chegarasi forma shablonining oʻzida. Ishni boshlashdan oldin shablonni yuklab olib, har bandni alohida yozib chiqing.</li></ul>
@@ -198,10 +245,10 @@
 <tr><td>Maqsad</td><td>Motivatsiya bilan</td><td>Vaqt va qadamlar bilan</td></tr>
 <tr><td>Universitet va dastur</td><td>Nega shu</td><td>Shu dasturda nima</td></tr>
 </tbody></table></div>
-<div class="box info">Ikkala hujjatni yonma-yon qoʻyib, sohani, maqsadni va dastur nomini boʻyab chiqing: farq boʻlsa, bittasini tuzating.</div>
+<div class="box info">Ikkala hujjatni yonma-yon qoʻyib, sohani, maqsadni va dastur nomini boʻyab chiqing: farq boʻlsa, bittasini tuzating.</div></div></details>
           </div>
-          <div class="panel"><div class="take"><img src="img/3d/compass.webp" width="160" height="160" alt="" loading="lazy"><p>Toʻrt qism: shaxsiy tajriba, dalil, maqsad va dasturga moslik. "Nega Koreya" javobi umumiy sabab emas, aniq soha, dastur va qaytgandan keyingi reja.</p></div></div>
-          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>Bayonot skeletini yozing va toʻliq matnni vositaga kiriting.</li><li>CV, ilmiy reja, bayonot va tavsiya beruvchiga berilgan varaqadagi faktlarni solishtiring.</li></ul>
+          <div class="panel"><div class="take"><img src="img/3d/compass.webp" width="160" height="160" alt="" loading="lazy"><div class="mv-take">Bayonot rejani <b>takrorlamaydi</b>; nashr, usul va maqsad hamma hujjatda bir xil.</div></div></div>
+          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>Bayonot skeletini yozing va toʻliq matnni vositaga kiriting.</li><li>CV, ilmiy reja, bayonot va tavsiya varaqasidagi faktlarni solishtiring.</li></ul>
             <textarea data-save="a3" placeholder="Mos kelmagan faktlar: ..."></textarea></div></div>
           <div class="l-foot"><span class="hint" data-hint></span><button class="btn btn-p" type="button" data-complete="l3">Darsni yakunlash · +30 XP</button></div>
         </div>
@@ -211,14 +258,22 @@
         <button class="l-head" type="button" aria-expanded="false">
           <span class="l-ic"><img src="img/3d/calendar.webp" width="160" height="160" alt="" loading="lazy"><span class="ok">✓</span></span>
           <span><span class="l-n">Dars 5.4</span><span class="l-t" style="display:block">Intervyu, natija va joʻnash</span>
-            <span class="l-m"><span class="tag">⏱ 30 daqiqa</span><span class="tag">🎯 Qisqa test</span><span class="tag xp">+30 XP · test +30 XP</span></span></span>
+            <span class="l-m"><span class="tag">~12 daqiqa</span><span class="tag">Qisqa test</span><span class="tag xp">+30 XP · test +30 XP</span></span></span>
           <span class="chev">▾</span>
         </button>
         <div class="l-body">
           <div class="tabs" role="tablist"><button class="tab" role="tab">Diqqat<i class="seen"></i></button><button class="tab" role="tab">Asosiy qism<i class="seen"></i></button><button class="tab" role="tab">Xulosa<i class="seen"></i></button><button class="tab" role="tab">Topshiriq<i class="seen"></i></button></div>
-          <div class="panel"><div class="hook">Bir nechta universitet qabul qilsa, tanlov uchun bir necha kun boʻladi. Oʻylanib qolgan nomzod muddatni oʻtkazib yuborishi mumkin.</div></div>
+          <div class="panel"><div class="hook">Bir nechta universitet qabul qilsa, tanlov uchun bir nechta kun beriladi. Oldindan qaror qilmagan nomzod muddatni oʻtkazib yuborishi mumkin. <b>Bu darsda</b> intervyu, natija va joʻnash rejasini tuzasiz.</div></div>
           <div class="panel">
-<h4>Yoʻriqnomada</h4>
+<div data-kvideo="l4"></div>
+<p>2026 GKS-G dasturida intervyu elchixona yoki universitet bosqichida boʻladi, NIIED bosqichida yoʻq.</p>
+<p>Intervyuda komissiya toʻrt narsani tekshiradi:</p>
+<ol><li><b>Mualliflik</b>: hujjatlaringizdagi voqealarni oʻz soʻzingiz bilan tushuntira olasizmi?</li>
+<li><b>Aniqlik</b>: nega shu soha, dastur va universitet?</li>
+<li><b>Uddalash</b>: til yili va oʻqishni qanday oʻtkazasiz?</li>
+<li><b>Maqsad</b>: bitiruvdan keyin bilimni qayerda ishlatasiz?</li></ol>
+<p>Har javob: birinchi jumlada javob, keyin bitta aniq misol, oxirida dasturga bogʻlash. Javobni yodlamang: har savolga 3 ta kalit soʻz va bitta misolni esda tuting.</p><p>Natija va tanlov sanalarini Toshkent vaqtiga oʻgiring (2026 GKS-G sanalari ⓘ ostida, 2027 sikli eʼlon qilinmagan).</p>
+<details class="mv-i"><summary>Batafsil va manbalar</summary><div><h4>Yoʻriqnomada</h4>
 <ul>
 <li>2026 GKS-G: komissiyalar hujjatlar va ogʻzaki intervyu orqali baholaydi; NIIED ikkinchi bosqichida ogʻzaki intervyu yoʻq. Intervyu elchixona yoki universitet bosqichida boʻladi.</li></ul>
 <h4>Ular nimani tekshiradi</h4>
@@ -246,10 +301,10 @@
 
 <li><b>Moliya:</b> stipendiya toʻlovi Koreyada bank hisobi ochilgach boshlanadi; birinchi haftalar uchun shaxsiy zaxira rejalang. Oylik summalarni joriy yoʻriqnomaning moliyaviy jadvalidan oling.</li>
 <li><b>Hujjatlar:</b> diplom, transkript, apostil nusxalari, pasport nusxasi, fotosuratlar.</li></ul>
-<div class="srcs">Manba: <a href="https://www.mofa.go.kr/ca-en/brd/m_5231/view.do?seq=761813" target="_blank" rel="noopener">2027 GKS-U eʼloni va yoʻriqnomasi (Koreya TIV sayti, 10.09.2026)</a>; <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a>.</div>
+<div class="srcs">Manba: <a href="https://www.mofa.go.kr/ca-en/brd/m_5231/view.do?seq=761813" target="_blank" rel="noopener">2027 GKS-U eʼloni va yoʻriqnomasi (Koreya TIV sayti, 10.09.2026)</a>; <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a>.</div></div></details>
           </div>
-          <div class="panel"><div class="take"><img src="img/3d/calendar.webp" width="160" height="160" alt="" loading="lazy"><p>Natija sanalarini va universitet tanlovi muddatini oldindan taqvimga qoʻying; tanlovni M2 mezonlari bilan tez qiling.</p></div></div>
-          <div class="panel"><div class="assign"><b>Qisqa test: toʻgʻri yoki notoʻgʻri?</b><div class="quiz" id="quiz"><div class="qz" data-a="t"><p>“2026 GKS-G dasturida NIIED ikkinchi bosqichida ogʻzaki intervyu yoʻq.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Toʻgʻri: intervyu elchixona yoki universitet bosqichida.</div></div><div class="qz" data-a="n"><p>“2026 GKS-G dasturida Koreyaga kirishdan oldingi sugʻurta badallari qoplanadi.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Notoʻgʻri: yoʻriqnomaga koʻra qoplanmaydi.</div></div><div class="qz" data-a="t"><p>“Universitet tanlovi muddatini oʻtkazib yuborish xavfli, chunki tanlov qisqa vaqtda qilinadi.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Toʻgʻri: 2026 siklida 12-iyun, 18:00 (KST).</div></div><div class="qz" data-a="n"><p>“Intervyu javoblarini soʻzma-soʻz yodlash eng yaxshi usul.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Notoʻgʻri: kalit soʻzlar va misol bilan mashq qiling.</div></div></div><div class="verdict" id="quizRes"></div><div style="margin-top:14px"><ul><li>Intervyu uchun 5 asosiy savolga kalit soʻzlar va misol yozing.</li><li>Joʻnash oldi roʻyxatini va B-rejani yozing.</li></ul></div>
+          <div class="panel"><div class="take"><img src="img/3d/calendar.webp" width="160" height="160" alt="" loading="lazy"><div class="mv-take">Intervyuga <b>hujjatlaringiz asosida</b> tayyorlaning; natija sanalari taqvimda, B-reja yozilgan.</div></div></div>
+          <div class="panel"><div class="assign"><b>Qisqa test: toʻgʻri yoki notoʻgʻri?</b><div class="quiz" id="quiz"><div class="qz" data-a="t"><p>“2026 GKS-G dasturida NIIED ikkinchi bosqichida ogʻzaki intervyu yoʻq.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Toʻgʻri: intervyu elchixona yoki universitet bosqichida.</div></div><div class="qz" data-a="n"><p>“2026 GKS-G dasturida Koreyaga kirishdan oldingi sugʻurta badallari qoplanadi.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Notoʻgʻri: yoʻriqnomaga koʻra qoplanmaydi.</div></div><div class="qz" data-a="t"><p>“Universitet tanlovi muddatini oʻtkazib yuborish xavfli, chunki tanlov qisqa vaqtda qilinadi.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Toʻgʻri: 2026 siklida 12-iyun, 18:00 (KST).</div></div><div class="qz" data-a="n"><p>“Intervyu javoblarini soʻzma-soʻz yodlash eng yaxshi usul.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Notoʻgʻri: kalit soʻzlar va misol bilan mashq qiling.</div></div></div><div class="verdict" id="quizRes"></div><div style="margin-top:14px"><b>Topshiriq</b><ul><li>Intervyu uchun 5 asosiy savolga kalit soʻz va misol yozing.</li><li>Joʻnash oldi roʻyxatini va B-rejani yozing.</li></ul></div>
             <textarea data-save="a4" placeholder="Savollar: ... Joʻnash: ... B-reja: ..."></textarea></div></div>
           <div class="l-foot"><span class="hint" data-hint></span><button class="btn btn-p" type="button" data-complete="l4">Darsni yakunlash · +30 XP</button></div>
         </div>
@@ -288,7 +343,7 @@
   </section>
 
   <section id="artefakt">
-    
+    <div data-kvideo="res"></div>
     <h2 id="artTitle">Professor bilan muloqot va yakuniy paket</h2>
     <p class="sub">Darslardagi javoblar va vositadan avtomatik yigʻiladi. PDF uchun “Chop etish” → “PDF sifatida saqlash”.</p>
     <div class="artifact">
@@ -323,20 +378,33 @@
     </div>
     <p class="srcs">Faktlar: <a href="https://www.mofa.go.kr/ca-en/brd/m_5231/view.do?seq=761813" target="_blank" rel="noopener">2027 GKS-U eʼloni va yoʻriqnomasi (Koreya TIV sayti, 10.09.2026)</a>; <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a>; <a href="https://www.studyinkorea.go.kr" target="_blank" rel="noopener">Study in Korea (NIIED rasmiy portali)</a>. Faktlar 31.10.2026 holatiga; har sikl yangi yoʻriqnoma bilan qayta tekshiring. Koreyscha va inglizcha matn farq qilsa, koreyscha versiya ustun.</p>
   </section>
-
+  <section id="keyingi"><div class="mv-next"><h2>Dastur yakuni</h2>
+<div class="mv-k"><b>Bu modul natijasi:</b> professorga xat, reja konspekti, bayonot, hujjatlar tekshiruvi va joʻnash roʻyxati. Vositada toʻldirilgan maydonlar: <span data-fcount></span>.</div>
+<p>Topshirishdan oldin oxirgi tekshiruv:</p>
+<ol><li>M1 dagi hujjatlar nazorat jadvali: har hujjat tayyor va apostil qoʻyilgan.</li>
+<li>M2 dagi 6 xato filtri: uch tanlovingiz qoidaga mos.</li>
+<li>CV, ilmiy reja, bayonot va professorga xatdagi nashr va usullar bir xil.</li></ol>
+<p>Bu siklda topshira olmasangiz yoki rad javobi kelsa, yangi sikl yoʻriqnomasi chiqqanda M0 ni qayta oʻting: yosh va daraja shartlari oʻzgarishi mumkin.</p>
+<div class="mv-row"><a class="btn btn-p" href="dashboard.html">Mening kabinetim →</a></div>
+<p class="mv-small">Savolingiz boʻlsa, <a href="https://t.me/yordam_klab_bot" target="_blank" rel="noopener">Telegram orqali</a> yozing.</p>
+<script>(function(){
+var K="kompas_gks_m5d_v1",F=["mail1","consp","full","audit","dep"];function c(){var n=(window.KG&&KG.S&&KG.S.notes)||{};if(!window.KG){try{n=(JSON.parse(localStorage.getItem(K)||"{}").notes)||{};}catch(e){}}
+var k=0;F.forEach(function(f){if(n[f]&&String(n[f]).trim())k++;});var el=document.querySelector("#keyingi [data-fcount]");if(el)el.textContent=k+" / "+F.length;}
+c();document.addEventListener("input",function(){setTimeout(c,500);});document.addEventListener("change",function(){setTimeout(c,500);});
+})();</script></div></section>
 </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <a class="btn btn-g" href="gks-lab.html">← GKS dasturi</a>
-    <a class="btn btn-p" href="dashboard.html">Mening kabinetim →</a>
+    <a class="btn btn-g" href="gks-lab-o.html?m=m4-d">← M4-D</a>
+    <a class="btn btn-p" href="dashboard.html">Kabinet →</a>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status"><img id="toastImg" src="img/3d/bulb.webp" width="160" height="160" alt=""><span id="toastT"></span></div>
 <script src="js/sfx.js"></script>
-
+<script src="js/module-video.js" defer></script>
 <script>
 (function () {
   var KEY = "kompas_gks_m5d_v1", MOD = "5-D", LXP = 30, NL = 4, FINXP = 40;

@@ -138,7 +138,7 @@ V2_CSS = """
 .mv-next details.mv-trk>summary{cursor:pointer;font-weight:700}
 .mv-next details.mv-mine{border:2px solid var(--accent)}
 [data-kvideo]:empty{display:none}
-.l-body .panel>ol,.l-body .panel>ul{padding-left:24px;margin:8px 0}
+.l-body .panel>ol,.l-body .panel>ul,.mv-next ol{padding-left:24px;margin:8px 0 12px}
 .l-body .panel>ol>li,.l-body .panel>ul>li{margin:4px 0}
 """
 

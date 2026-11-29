@@ -528,3 +528,176 @@ M4 = {
  ),
 }
 MODULES.update(M4)
+
+
+# ── M5 v2 (2026-11-29): IV bosqich, dastur yakuni ──
+def fin(key, fields, have, back):
+    js = NEXT_JS.replace("%KEY%", '"' + key + '"').replace("%F%", "[" + ",".join('"%s"' % f for f in fields) + "]")
+    return f"""<h2>Dastur yakuni</h2>
+<div class="mv-k"><b>Bu modul natijasi:</b> {have} Vositada töldirilgan maydonlar: <span data-fcount></span>.</div>
+<p>Topşirişdan oldin oxirgi tekşiruv:</p>
+<ol><li>M1 dagi hujjatlar nazorat jadvali: har hujjat tayyor va apostil qöyilgan.</li>
+<li>M2 dagi 6 xato filtri: uç tanlovingiz qoidaga mos.</li>
+<li>{back}</li></ol>
+<p>Bu siklda topşira olmasangiz yoki rad javobi kelsa, yangi sikl yöriqnomasi çiqqanda M0 ni qayta öting: yoş va daraja şartlari özgarişi mumkin.</p>
+<div class="mv-row"><a class="btn btn-p" href="dashboard.html">Mening kabinetim →</a></div>
+<p class="mv-small">Savolingiz bölsa, <a href="https://t.me/yordam_klab_bot" target="_blank" rel="noopener">Telegram orqali</a> yozing.</p>
+{js}"""
+
+INTERVIEW = """<p>Komissiya intervyuda tört narsani tekşiradi:</p>
+<ol><li><b>Mualliflik</b>: hujjatlaringizdagi voqealarni öz sözingiz bilan tuşuntira olasizmi?</li>
+<li><b>Aniqlik</b>: nega şu soha, dastur va universitet?</li>
+<li><b>Uddalaş</b>: til yili va öqişni qanday ötkazasiz?</li>
+<li><b>Maqsad</b>: bitiruvdan keyin bilimni qayerda işlatasiz?</li></ol>
+<p>Har javob: birinçi jumlada javob, keyin bitta aniq misol, oxirida dasturga boğlaş. Javobni yodlamang: har savolga 3 ta kalit söz va bitta misolni esda tuting.</p>"""
+
+M5 = {
+ "m5-u": dict(
+  lead="Oxirgi modulda sizning öquv rejangizni yozasiz, paketni yöriqnoma tartibida yiğasiz, intervyuga tayyorlanasiz va natijadan keyingi yölni rejalaysiz.",
+  weeks="3",
+  lessons=[
+   dict(min=12, kind="Jadval",
+        hook="Bakalavr öquv rejasida tadqiqot savoli talab qilinmaydi, lekin “yaxşi öqiyman” jumlasi ham yetmaydi. Komissiya til yilidan bitiruvgaça yölingizni körmoqçi. <b>Bu darsda</b> şu yölni kurslar böyiça yozasiz.",
+        main="""<p>Öquv rejasi (2027 GKS-U da <b>3-forma</b>) tört qismdan iborat:</p>
+<ol><li><b>Hozirgi holat</b>: kuçli fanlaringiz, til darajangiz, M3-U dagi eng kuçli dalil.</li>
+<li><b>Böşliq</b>: maqsadingiz uçun hali yetişmaydigan bilim.</li>
+<li><b>Strategiya</b>: dasturdagi aniq fan, töğarak yoki amaliyot bu böşliqni qanday yopadi.</li>
+<li><b>Vaqt</b>: til yili va har kurs uçun reja.</li></ol>
+<p>2027 GKS-U: <b>1 yil til</b>, keyin yönalişga qarab 4–6 yil bakalavr. Fanlarni universitetning rasmiy öquv rejasidan oling.</p>""",
+        take="Reja: <b>hozirgi holat → böşliq → strategiya → vaqt</b>. Fan nomlari rasmiy öquv rejasidan.",
+        task=["Vositada öquv rejasi bloklarini töldiring.", "Dasturdan 4–6 fanni nomi bilan yozing va har biri maqsadingizga qanday xizmat qilişini bir jumlada ayting."]),
+   dict(min=12, kind="Mini-test",
+        hook="Fayllar tartibsiz nomlangan bölsa, tekşiruvçi kerakli hujjatni qidirib vaqt yöqotadi. Tartibli paket ham arizaning bir qismi. <b>Bu darsda</b> paketni yöriqnoma tartibida yiğib, ikkinçi odamga tekşirtirasiz.",
+        main="""<ol><li><b>Tartib</b>: yöriqnomadagi raqamlaş böyiça, 1-formadan boşlab.</li>
+<li><b>Fayl nomi</b>: Raqam_Familiya_Hujjat, masalan 03_Karimov_StudyPlan.pdf.</li>
+<li><b>Skan</b>: aniq, töliq sahifa, muhr körinadi.</li>
+<li><b>Imzo va sana</b>: talab qilingan har formada.</li>
+<li><b>Asl va nusxa</b>: qaysi biri asl ekanini M1 jadvalidan tekşiring.</li></ol>
+<p>Sanalar Koreya vaqtida (KST) beriladi: KST 18:00 Toşkentda 14:00. 2027 GKS-U sanalari ⓘ ostida.</p>""",
+        take="Paket <b>yöriqnoma tartibida</b>, fayl nomlari bir xil, har imzo joyida. Topşirişdan oldin ikkinçi odam tekşiradi.",
+        task=["Paket röyxatini yozing: raqam, fayl nomi, asl yoki nusxa, holat.", "Ikkinçi tekşiruvçini va sanani belgilang."]),
+   dict(min=12, kind="Mashq",
+        hook="Tayyorlanmagan javob uzun va aylanma bölib qoladi. Tuzilmali javob 60–90 soniyada asosiy fikr, misol va xulosani beradi. <b>Bu darsda</b> 5 ta asosiy savolga javob tayyorlaysiz.",
+        main=INTERVIEW,
+        take="Javob: <b>javob → misol → dasturga boğlaş</b>. Yodlamang, kalit sözlar bilan maşq qiling.",
+        task=["Vositada 5 asosiy savolga kartoçka yozing.", "Kamida 3 tasini ovoz yozib maşq qiling va nimani özgartirganingizni yozing."]),
+   dict(min=10, kind="Reja",
+        hook="Bir neçta universitet qabul qilsa, tanlov uçun bir neçta kun beriladi. Oldindan qaror qilmagan nomzod muddatni ötkazib yuborişi mumkin. <b>Bu darsda</b> natija sanalari va jönaş rejasini tuzasiz.",
+        main="""<ol><li><b>Sanalar</b>: natija va universitet tanlovi muddatini Toşkent vaqtiga ögirib taqvimga qöying (2027 GKS-U sanalari ⓘ ostida).</li>
+<li><b>Tanlov</b>: bir neçta qabul bölsa, M2 dagi baholaş jadvalingizni qayta köring. Tanlovdan keyin özgartiriş odatda mumkin bölmaydi.</li>
+<li><b>Jönaş</b>: taklifnoma, viza, tibbiy hujjat, birinçi haftalar uçun zaxira mablağ.</li>
+<li><b>B-reja</b>: rad javobi kelsa, qaysi bosqiçda töxtaganingizni aniqlang va keyingi siklga nima özgarişini yozing.</li></ol>""",
+        take="Natija sanalari taqvimda, tanlov mezoni tayyor, <b>B-reja</b> yozilgan.",
+        task=["Natija va universitet tanlovi sanalarini Toşkent vaqtiga ögirib yozing.", "Jönaş oldi röyxatini va B-rejangizni yozing."]),
+  ],
+  next=fin("kompas_gks_m5u_v1", ["p1", "p2", "p3", "pk", "q2"], "öquv rejasi, paket röyxati va intervyu javoblari.",
+           "M4-U dagi şaxsiy bayonot va şu moduldagi öquv rejasi bir-biriga zid emasligi tekşirilgan."),
+  prev=("gks-lab-o.html?m=m4-u", "M4-U"), nextmod=("dashboard.html", "Kabinet"),
+ ),
+ "m5-m": dict(
+  lead="Oxirgi modulda sizning hujjatlaringiz bir-biriga ulanadi: professorga xat, öquv rejasini takrorlamaydigan şaxsiy bayonot, hamma hujjatda bir xil faktlar va intervyu uçun 60 soniyalik taqdimot.",
+  weeks="3",
+  lessons=[
+   dict(min=12, kind="Tahlil", t="Professorni tanlash",
+        hook="Universitet tanlangan, lekin magistraturada kunlaringiz aniq bitta laboratoriyada ötadi. Professorni ismiga qarab tanlasangiz, mavzu sizga mos kelmasligi mumkin. <b>Bu darsda</b> 3–5 professor nomzodini işiga qarab saralaysiz.",
+        main="""<p>Har professor uçun tört savol:</p>
+<ol><li><b>Laboratoriya sahifasi</b>: hozir qaysi mavzular ustida işlaydi?</li>
+<li><b>Sönggi 3 yil naşrlari</b>: qaysi usullar takrorlanadi, sizning savolingizga eng yaqin maqola qaysi?</li>
+<li><b>Loyihalar</b>: magistrant uçun joy bölişi mumkinmi?</li>
+<li><b>Guruh</b>: xalqaro talabalar bormi, qaysi tilda işlaşadi?</li></ol>
+<p>Har universitetdan 1–2 professor, jami 3–5 nomzod. 2026 GKS-G yöriqnomasi professor bilan oldindan aloqani majburiy qilmaydi.</p>""",
+        take="Professorni <b>sönggi işlariga</b> qarab tanlang: har nomzodda bitta aniq aloqa nuqtasi bölsin.",
+        task=["3–5 professorni jadvalga yozing: universitet, laboratoriya, eng yaqin maqola, aloqa nuqtasi."]),
+   dict(min=12, kind="Mini-test",
+        hook="Professor köp xat oladi. Uning işini öqimagan nomzodning xati javobsiz qolişi mumkin, aniq maqolasiga tayangan xat esa öqiladi. <b>Bu darsda</b> ikki professorga alohida xat yozasiz.",
+        main="""<p>Xat 120–200 söz, beş qismdan:</p>
+<ol><li><b>Mavzu qatori</b>: aniq, masalan “Prospective GKS-G applicant: groundwater modelling”.</li>
+<li><b>Kimsiz</b>: bir jumla.</li>
+<li><b>Nega u</b>: uning bitta aniq maqolasi va sizning qiziqişingiz.</li>
+<li><b>Dalil</b>: eng kuçli tegişli tajribangiz.</li>
+<li><b>Savol</b>: laboratoriyada şu sikl uçun örin bormi?</li></ol>
+<p>Javob bölmasa, 7–10 iş kunidan keyin bitta eslatma yuboring. Qabul yoki stipendiya vaʼdasini sörmang: qarorni komissiya qiladi.</p>""",
+        take="Har professorga <b>alohida xat</b>, uning aniq işiga tayanib. Bitta eslatmadan keyin töxtang.",
+        task=["2 professor uçun alohida xat qoralamasini ingliz tilida yozing (120–200 söz)."]),
+   dict(min=12, kind="Bayonot",
+        hook="Magistratura nomzodi köpinça öquv rejasini bayonotda qayta yozadi va bayonotning asosiy savoliga javob qolmaydi. <b>Bu darsda</b> öquv rejasini takrorlamaydigan bayonot yozasiz.",
+        main="""<div class="tbl"><table><thead><tr><th>Şaxsiy bayonot</th><th>Öquv rejasi</th></tr></thead><tbody>
+<tr><td>Kim va nega: motivatsiya, dalil, Koreya tanlovi</td><td>Nima va qanday: öqiş va tadqiqot rejasi</td></tr>
+<tr><td>Ötmiş va hozirgi kun</td><td>Kelajak</td></tr>
+</tbody></table></div>
+<p>Bayonotni tört qismda yozing: şaxsiy tajriba, dalil, maqsad, dasturga moslik (M4-U andozasi). Forma bandlari va hajm çegarasi şablonda.</p>""",
+        take="Bayonot öquv rejasini <b>takrorlamaydi</b> va unga zid ham kelmaydi.",
+        task=["Bayonotning tört qismi uçun skelet yozing va töliq matnni vositaga kiriting.", "Öquv rejasi bilan takrorlanayotgan joylarni belgilang va olib taşlang."]),
+   dict(min=10, kind="Tekşiruv",
+        hook="Bayonotda “tadqiqotçi bölaman”, öquv rejasida “xalqaro kompaniyada menejer” deb yozilsa, komissiya ikkalasiga ham işonmaydi. <b>Bu darsda</b> hamma hujjatlaringizdagi faktlarni soliştirasiz.",
+        main="""<div class="tbl"><table><thead><tr><th>Fakt</th><th>Qayerda tekşiriladi</th></tr></thead><tbody>
+<tr><td>Ism, sana, baho, daraja nomi</td><td>Ariza formasi, CV, transkript, tavsiya xati</td></tr>
+<tr><td>Soha, yönaliş, dastur nomi</td><td>Bayonot, öquv rejasi, professorga xat</td></tr>
+<tr><td>Tajriba va yutuqlar</td><td>CV, bayonot, yutuqlar varaqasi</td></tr>
+<tr><td>Bitiruvdan keyingi maqsad</td><td>Bayonot, öquv rejasi, intervyu taqdimoti</td></tr>
+</tbody></table></div>
+<p>Hujjatlarni yonma-yon qöyib, har faktni bir rang bilan belgilang. Farq bölsa, bittasini tuzating.</p>""",
+        take="Har fakt hamma hujjatda <b>bir xil</b>. Maqsad bitta, asosiy va zaxira variant bilan.",
+        task=["Tekşiruv jadvalini töldiring: har fakt qaysi hujjatlarda bor va mos keladimi."]),
+   dict(min=12, kind="Taqdimot",
+        hook="Magistratura intervyusida birinçi savol köpinça şu böladi: “Tadqiqotingizni qisqaça tuşuntiring.” Javobni bir daqiqaga sığdira olmasangiz, keyingi savollarga vaqt qolmaydi. <b>Bu darsda</b> 60 soniyalik taqdimot tayyorlaysiz.",
+        main="""<p>60 soniya tört qismga bölinadi:</p>
+<ol><li><b>Muammo</b> (15 s): nima nomaʼlum.</li>
+<li><b>Savol va usul</b> (20 s): aniq savolingiz va yondaşuvingiz.</li>
+<li><b>Nega şu dastur</b> (15 s): laboratoriya yoki fan nomi bilan.</li>
+<li><b>Keyin</b> (10 s): natija kimga foyda beradi.</li></ol>
+<p>Boşqa savollarga ham şu tartib: javob, bitta misol, dasturga boğlaş. Rad javobi kelsa, qaysi bosqiçda töxtaganingizni aniqlab, keyingi sikl uçun B-reja yozing.</p>""",
+        take="Taqdimot <b>60 soniya</b>: muammo, savol, nega şu dastur, natija. B-reja yozilgan.",
+        task=["60 soniyalik taqdimotni yozing va ovoz yozib maşq qiling.", "B-rejangizni yozing."]),
+  ],
+  next=fin("kompas_gks_m5m_v1", ["mail1", "mail2", "full", "audit", "pitch"], "professorlarga xatlar, şaxsiy bayonot, hujjatlar tekşiruvi va 60 soniyalik taqdimot.",
+           "Bayonot, öquv rejasi va professorga xatlardagi faktlar bir xil."),
+  prev=("gks-lab-o.html?m=m4-m", "M4-M"), nextmod=("dashboard.html", "Kabinet"),
+ ),
+ "m5-d": dict(
+  lead="Oxirgi modulda professor bilan aloqa, şaxsiy bayonot va yakuniy paket birlaşadi. Sizning hamma hujjatlaringizdagi faktlar bir xil bölişi va suhbatda har jumlani himoya qila olişingiz kerak.",
+  weeks="3",
+  lessons=[
+   dict(min=15, kind="Xat",
+        hook="PhD da professor sizning kundalik rahbaringiz böladi. Xatingiz uning işini texnik darajada öqiganingizni körsatişi kerak. <b>Bu darsda</b> professorlarni tahlil qilib, birinçisiga ilmiy xat yozasiz.",
+        main="""<p>Avval professor tahlili: naşr mavzusi qayerga siljiyapti, guruhda neçta doktorant bor, laboratoriyada oçiq örin yoki loyiha bormi.</p>
+<p>Keyin ilmiy xat, 150–250 söz:</p>
+<ol><li><b>Kimsiz</b>: magistr, dissertatsiya mavzusi, asosiy natija.</li>
+<li><b>Texnik izoh</b>: uning aniq maqolasiga bitta mazmunli savol yoki izoh.</li>
+<li><b>Hamkorlik nuqtasi</b>: sizning usulingiz şu savolga qanday qöşiladi.</li>
+<li><b>Sörov</b>: örin bormi, qisqa onlayn suhbat mumkinmi.</li></ol>
+<p>Ilova: PhD CV va 1 sahifalik reja konspekti. 3 ta professor, har biriga alohida xat.</p>""",
+        take="Xatda professorning <b>aniq maqolasiga</b> texnik izoh va sizning hamkorlik nuqtangiz bölsin.",
+        task=["3 professor tahlilini jadvalga yozing.", "Birinçi professorga xat qoralamasini vositada yozing."]),
+   dict(min=12, kind="Maşq",
+        hook="Professor javob berib, qisqa onlayn suhbat taklif qildi. 20–30 daqiqada u siz bilan 3–4 yil işlay olişini baholaydi. <b>Bu darsda</b> şu suhbatga tayyorlanasiz.",
+        main="""<ol><li><b>Uning işlari</b>: sönggi 3 maqolasini qayta öqing, har biridan bitta savol tayyorlang.</li>
+<li><b>5 daqiqalik bayon</b>: muammo → savol → usul → nega şu laboratoriya.</li>
+<li><b>Tanqidga javob</b>: savolni qayta ayting, javob bering yoki “buni … orqali tekşirgan bölardim” deng.</li>
+<li><b>Sizning savollaringiz</b>: doktorantning odatiy haftasi, guruhdagi iş tili, til yilida laboratoriyaga qöşiliş.</li></ol>
+<p>Koreya vaqti Toşkentdan 4 soat oldinda. Suhbatdan keyin 24 soat içida qisqa rahmat xati yuboring.</p>""",
+        take="Suhbatga <b>uning işlari</b>, 5 daqiqalik bayon va öz savollaringiz bilan boring.",
+        task=["5 daqiqalik bayonni yozing va ovoz yozib maşq qiling.", "Professorga beradigan 3 ta savolingizni yozing."]),
+   dict(min=12, kind="Tekşiruv",
+        hook="PhD nomzodining hujjatlari köp: CV, ilmiy reja, bayonot, tavsiya beruvçiga berilgan varaqa. Ularning birida naşr “çop etilgan”, boşqasida “körib çiqilmoqda” deb yozilsa, işonç yöqoladi. <b>Bu darsda</b> bayonotni yozib, hamma hujjatni soliştirasiz.",
+        main="""<p>Bayonot ilmiy rejani takrorlamaydi: u kim va nega degan savolga javob beradi, reja esa nima va qanday degan savolga.</p>
+<p>Keyin uçta faktni hamma hujjatda tekşiring:</p>
+<ol><li><b>Naşr va holati</b>: CV, ilmiy reja, bayonot.</li>
+<li><b>Usul va könikmalar</b>: CV, ilmiy reja, professorga xat.</li>
+<li><b>Bitiruvdan keyingi maqsad</b>: bayonot, ilmiy reja, suhbat bayoni.</li></ol>
+<p>Farq bölsa, bittasini tuzating: suhbatda har jumlani himoya qilasiz.</p>""",
+        take="Bayonot rejani <b>takrorlamaydi</b>; naşr, usul va maqsad hamma hujjatda bir xil.",
+        task=["Bayonot skeletini yozing va töliq matnni vositaga kiriting.", "CV, ilmiy reja, bayonot va tavsiya varaqasidagi faktlarni soliştiring."]),
+   dict(min=12, kind="Mini-test",
+        hook="Bir neçta universitet qabul qilsa, tanlov uçun bir neçta kun beriladi. Oldindan qaror qilmagan nomzod muddatni ötkazib yuborişi mumkin. <b>Bu darsda</b> intervyu, natija va jönaş rejasini tuzasiz.",
+        main="""<p>2026 GKS-G da intervyu elçixona yoki universitet bosqiçida böladi, NIIED bosqiçida yöq.</p>
+""" + INTERVIEW.replace("<p>Komissiya intervyuda", "<p>Intervyuda komissiya") + """<p>Natija va tanlov sanalarini Toşkent vaqtiga ögiring (2026 GKS-G sanalari ⓘ ostida, 2027 sikli eʼlon qilinmagan).</p>""",
+        take="Intervyuga <b>hujjatlaringiz asosida</b> tayyorlaning; natija sanalari taqvimda, B-reja yozilgan.",
+        task=["Intervyu uçun 5 asosiy savolga kalit söz va misol yozing.", "Jönaş oldi röyxatini va B-rejani yozing."]),
+  ],
+  next=fin("kompas_gks_m5d_v1", ["mail1", "consp", "full", "audit", "dep"], "professorga xat, reja konspekti, bayonot, hujjatlar tekşiruvi va jönaş röyxati.",
+           "CV, ilmiy reja, bayonot va professorga xatdagi naşr va usullar bir xil."),
+  prev=("gks-lab-o.html?m=m4-d", "M4-D"), nextmod=("dashboard.html", "Kabinet"),
+ ),
+}
+MODULES.update(M5)
