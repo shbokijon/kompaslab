@@ -324,8 +324,9 @@ body{font-family:'Outfit','IBM Plex Sans',sans-serif;background:var(--bg);color:
       <span class="sb-icon">🔔</span><span class="sb-label">Kutish roʻyxati</span>
       <span class="sb-pill sp-gray" id="pWait">—</span>
     </button>
-    <button class="sb-item" onclick="nav('announce',this)">
-      <span class="sb-icon">📢</span><span class="sb-label">Eʼlonlar</span>
+    <button class="sb-item" id="msNav" onclick="nav('announce',this)">
+      <span class="sb-icon">💬</span><span class="sb-label">Xabarlar</span>
+      <span class="sb-pill sp-red" id="pMsg">—</span>
     </button>
     <button class="sb-item" onclick="nav('analytics',this)">
       <span class="sb-icon">📈</span><span class="sb-label">Analitika</span>
@@ -564,25 +565,8 @@ body{font-family:'Outfit','IBM Plex Sans',sans-serif;background:var(--bg);color:
       </div>
     </div>
 
-    <!-- ANNOUNCE -->
-    <div class="sec" id="sec-announce">
-      <div class="card">
-        <div class="ch">
-          <h2>📢 Eʼlonlar</h2>
-          <button class="btn bp bsm" onclick="openMdl('announce')">+ Yangi</button>
-        </div>
-        <div style="padding:20px;display:flex;flex-direction:column;gap:10px;">
-          <div style="background:var(--accent-lit);border-radius:10px;padding:14px 16px;">
-            <div style="font-size:13px;font-weight:700;margin-bottom:3px;">📌 Yangi dars qoʻshildi (namuna)</div>
-            <div style="font-size:12px;color:var(--muted)">Barcha talabalar · 2 soat oldin</div>
-          </div>
-          <div style="background:var(--gold-lit);border:1px solid #e8d48a;border-radius:10px;padding:14px 16px;">
-            <div style="font-size:13px;font-weight:700;margin-bottom:3px;">⏰ Muddat eslatmasi (namuna)</div>
-            <div style="font-size:12px;color:var(--gold)">Scholar va Elite · 1 kun oldin</div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <!-- XABARLAR (2026-11-29): js/admin-msg.js toʻldiradi -->
+    <div class="sec" id="sec-announce"></div>
 
     <!-- ANALYTICS -->
     <div class="sec" id="sec-analytics">
@@ -813,16 +797,6 @@ body{font-family:'Outfit','IBM Plex Sans',sans-serif;background:var(--bg);color:
     </div>
   </div>
   <div class="mf"><button class="btn bs" onclick="closeMdl('student')">Bekor</button><button class="btn bp" onclick="saveStudent()">✅ Yozish</button></div>
-</div></div>
-
-<div class="ovl" id="m-announce"><div class="mdl">
-  <div class="mh"><h3>📢 Yangi eʼlon</h3><button class="mx" onclick="closeMdl('announce')">×</button></div>
-  <div class="mb">
-    <div class="fld"><label>Sarlavha *</label><input id="aT" placeholder="Eʼlon sarlavhasi..."></div>
-    <div class="fld"><label>Matn</label><textarea id="aB" placeholder="Eʼlon matni..."></textarea></div>
-    <div class="fld"><label>Kimga</label><select id="aAu"><option value="all">Barcha talabalar</option><option value="bachelor-lab">Bachelor Lab</option><option value="master-lab">Master Lab</option><option value="phd-lab">PhD Lab</option><option value="gks-lab">GKS Lab</option><option value="daad-lab">DAAD Lab</option></select></div>
-  </div>
-  <div class="mf"><button class="btn bs" onclick="closeMdl('announce')">Bekor</button><button class="btn bp" onclick="toast('📢 E\'lon yuborildi!');closeMdl('announce')">📢 Yuborish</button></div>
 </div></div>
 
 <div class="toast" id="toastEl"></div>
@@ -1958,7 +1932,7 @@ function nav(name, el) {
   const titles = {
     overview: 'Umumiy holat', students: 'Foydalanuvchilar',
     lessons: 'Darslar', payments: "Toʻlovlar", waitlist: 'Kutish roʻyxati',
-    announce: "Eʼlonlar", analytics: 'Analitika', regs: 'Foydalanuvchilar', labs: 'Lablar va narxlar', system: 'Tizim', website: 'Vebsayt', look: 'Dizayn', videos: 'Videolar'
+    announce: "Xabarlar", analytics: 'Analitika', regs: 'Foydalanuvchilar', labs: 'Lablar va narxlar', system: 'Tizim', website: 'Vebsayt', look: 'Dizayn', videos: 'Videolar'
   }
   document.getElementById('pgTitle').textContent = titles[name] || name
 
@@ -1977,6 +1951,7 @@ function nav(name, el) {
   if (name === 'website') WS.open()
   if (name === 'look') LK.open()
   if (name === 'videos') VD.open()
+  if (name === 'announce') MS.open()
   // Kurs statistikasi
   if (name === 'analytics') loadCourseStats()
   if (name === 'system') { loadSystemStats(); window.klxLoadAudit && window.klxLoadAudit() }
@@ -2637,5 +2612,6 @@ document.addEventListener('DOMContentLoaded', () => {
 <script src="js/admin-site.js"></script>
 <script src="js/admin-look.js"></script>
 <script src="js/admin-videos.js"></script>
+<script src="js/admin-msg.js"></script>
 </body>
 </html>
