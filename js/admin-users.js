@@ -11,6 +11,7 @@
 (function () {
   'use strict';
   var CFG = { hotPct: 60, idleDays: 3, soonDays: 7 };
+  var SIGNINS_RPC = false;
   var M0N = { master: 'Master', bachelor: 'Bachelor', phd: 'PhD', gks: 'GKS', usa: 'USA', daad: 'DAAD', tt: 'Tadbirkor Talaba', musofir: 'Musofir' };
   var SUS = /@(?:[\w-]+\.)*(?:oastify\.com|burpcollaborator\.net|mailinator\.com|guerrillamail\.[a-z]+|10minutemail\.[a-z]+|yopmail\.com|tempmail\.[a-z]+|trashmail\.[a-z]+|sharklasers\.com|example\.(?:com|org))$/i;
   var FILTERS = [
@@ -108,7 +109,7 @@
     (st[p.id] || []).forEach(function (r) {
       var m = /^kompas_([a-z]+)_m0_v1$/.exec(r.key);
       var t = Date.parse(r.updated_at) || 0; if (t > lastState) lastState = t;
-      if (m) m0.push({ lab: M0N[m[1]] || m[1], pct: Math.min(100, Math.round((+((r.value || {}).xp) || 0) / 250 * 100)) });
+      if (m) m0.push({ lab: M0N[m[1]] || m[1], pct: Math.min(100, Math.round((+r.xp || 0) / 250 * 100)) });
     });
     m0.sort(function (a, b) { return b.pct - a.pct; });
     var best = m0[0] || { lab: null, pct: 0 };
@@ -149,12 +150,14 @@
     tb.innerHTML = '<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:20px">Yuklanmoqda...</td></tr>';
     var res = await Promise.all([
       supabase.from('profiles').select('id, first_name, last_name, email, phone, education, goal, stage, created_at, enrollments(id, payment_status, plan, expires_at, frozen_at, course:courses(slug, title))').neq('role', 'admin').order('created_at', { ascending: false }).limit(2000),
-      supabase.from('kompas_user_state').select('user_id, key, value, updated_at').limit(10000),
+      // Faqat xp: value ichidagi javoblar bu roʻyxatga kerak emas (2026-11-29)
+      supabase.from('kompas_user_state').select('user_id, key, updated_at, xp:value->xp').limit(10000),
       supabase.from('kompas_m0_events').select('user_id, created_at').order('created_at', { ascending: false }).limit(5000),
       supabase.from('kompas_access_grants').select('user_id, expires_at').is('revoked_at', null),
       supabase.from('kompas_account_state').select('user_id, status'),
-      // Oxirgi kirish: migratsiya 20261106_admin_last_sign_in.sql qoʻllangach ishlaydi; boʻlmasa jim oʻtkaziladi
-      supabase.rpc('kompas_admin_last_sign_ins')
+      // Oxirgi kirish: funksiya bazada yoʻq (2026-11-29 tekshirildi), har yuklashda 404 qaytarardi.
+      // Migratsiya 20261106_admin_last_sign_in.sql qoʻllangach SIGNINS_RPC = true qiling.
+      SIGNINS_RPC ? supabase.rpc('kompas_admin_last_sign_ins') : Promise.resolve({ data: [] })
     ]);
     if (res[0].error) { tb.innerHTML = '<tr><td colspan="10" style="color:var(--red);padding:20px">Xatolik: ' + esc(res[0].error.message) + '</td></tr>'; return; }
     var st = {}, evLast = {}, grants = {}, acct = {}, signins = {}, now = Date.now();

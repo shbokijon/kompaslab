@@ -292,44 +292,47 @@ body{font-family:'Outfit','IBM Plex Sans',sans-serif;background:var(--bg);color:
     <span class="sb-badge">ADMIN</span>
   </a>
   <nav class="sb-nav">
-    <div class="sb-grp">Asosiy</div>
+    <!-- 2026-11-29: guruhlar kundalik ish tartibida; Xabarlar boʻlimi Kundalik guruhida -->
+    <div class="sb-grp">Kundalik</div>
     <button class="sb-item active" onclick="nav('overview',this)">
       <span class="sb-icon">📊</span><span class="sb-label">Umumiy holat</span>
-    </button>
-    <button class="sb-item" onclick="nav('lessons',this)">
-      <span class="sb-icon">🎬</span><span class="sb-label">Darslar</span>
     </button>
     <button class="sb-item" onclick="nav('regs',this)">
       <span class="sb-icon">👥</span><span class="sb-label">Foydalanuvchilar</span>
       <span class="sb-pill sp-gray" id="pRegs">—</span>
     </button>
-    <button class="sb-item" onclick="nav('labs',this)">
-      <span class="sb-icon">🧭</span><span class="sb-label">Lablar va narxlar</span>
-    </button>
     <button class="sb-item" onclick="nav('payments',this)">
       <span class="sb-icon">💳</span><span class="sb-label">Toʻlovlar</span>
       <span class="sb-pill sp-red" id="pPending">—</span>
     </button>
-    <div class="sb-grp">Boshqaruv</div>
+    <button class="sb-item" id="msNav" onclick="nav('announce',this)">
+      <span class="sb-icon">💬</span><span class="sb-label">Xabarlar</span>
+      <span class="sb-pill sp-red" id="pMsg">—</span>
+    </button>
+    <div class="sb-grp">Dasturlar</div>
+    <button class="sb-item" onclick="nav('lessons',this)">
+      <span class="sb-icon">📚</span><span class="sb-label">Darslar</span>
+    </button>
+    <button class="sb-item" id="vdNav" onclick="nav('videos',this)">
+      <span class="sb-icon">🎬</span><span class="sb-label">Videolar</span>
+    </button>
+    <button class="sb-item" onclick="nav('labs',this)">
+      <span class="sb-icon">🧭</span><span class="sb-label">Dasturlar va narxlar</span>
+    </button>
+    <div class="sb-grp">Sayt</div>
     <button class="sb-item" id="wsNav" onclick="nav('website',this)">
       <span class="sb-icon">🖥️</span><span class="sb-label">Vebsayt</span>
     </button>
     <button class="sb-item" id="lkNav" onclick="nav('look',this)">
       <span class="sb-icon">🎨</span><span class="sb-label">Dizayn</span>
     </button>
-    <button class="sb-item" id="vdNav" onclick="nav('videos',this)">
-      <span class="sb-icon">🎬</span><span class="sb-label">Videolar</span>
+    <div class="sb-grp">Oʻlchov</div>
+    <button class="sb-item" onclick="nav('analytics',this)">
+      <span class="sb-icon">📈</span><span class="sb-label">Analitika</span>
     </button>
     <button class="sb-item" onclick="nav('waitlist',this)">
       <span class="sb-icon">🔔</span><span class="sb-label">Kutish roʻyxati</span>
       <span class="sb-pill sp-gray" id="pWait">—</span>
-    </button>
-    <button class="sb-item" id="msNav" onclick="nav('announce',this)">
-      <span class="sb-icon">💬</span><span class="sb-label">Xabarlar</span>
-      <span class="sb-pill sp-red" id="pMsg">—</span>
-    </button>
-    <button class="sb-item" onclick="nav('analytics',this)">
-      <span class="sb-icon">📈</span><span class="sb-label">Analitika</span>
     </button>
     <button class="sb-item" id="sysNav" onclick="nav('system',this)">
       <span class="sb-icon">🩺</span><span class="sb-label">Tizim</span>
@@ -342,7 +345,7 @@ body{font-family:'Outfit','IBM Plex Sans',sans-serif;background:var(--bg);color:
       <span class="sb-icon">🎓</span><span class="sb-label">Talaba koʻrinishi</span>
     </a>
     <a class="sb-item" href="master-lab-m0.html">
-      <span class="sb-icon">🧭</span><span class="sb-label">Master Lab M0</span>
+      <span class="sb-icon">🧭</span><span class="sb-label">Magistratura M0</span>
     </a>
   </nav>
   <div class="sb-foot">
@@ -646,7 +649,7 @@ body{font-family:'Outfit','IBM Plex Sans',sans-serif;background:var(--bg);color:
         <div class="mb" id="pubStats" style="font-size:13px;color:var(--muted)">Yuklanmoqda...</div>
       </div>
       <div class="card">
-        <div class="ch"><h2>🧭 Lablar va narxlar</h2></div>
+        <div class="ch"><h2>🧭 Dasturlar va narxlar</h2></div>
         <div class="mb" style="font-size:12.5px;color:var(--muted);padding-bottom:0;line-height:1.6">
           Oʻzgartirib “Saqlash”ni bosing: sayt sahifa keyingi ochilganda yangilanadi, deploy kerak emas.<br>
           <b>Narxlar</b>: bosh sahifa, narxlar sahifasi, Lab narx sahifalari va toʻlov sahifasi. 6 oylik boʻsh boʻlsa, bu tarif saytda koʻrsatilmaydi.<br>
@@ -940,8 +943,9 @@ async function init() {
   document.body.style.display = ''
 
   // Monitoring sidebar faqat toʻliq Admin uchun; serverdagi RPC baribir mustaqil tekshiradi.
+  // 2026-11-29: fn_is_admin va kurs xaritasi bir vaqtda (avval ketma-ket kutilardi)
   const systemNav = document.getElementById('sysNav')
-  const { data: systemAdmin, error: systemErr } = await supabase.rpc('fn_is_admin')
+  const [{ data: systemAdmin, error: systemErr }] = await Promise.all([supabase.rpc('fn_is_admin'), loadCourseMap()])
   if (systemNav && (systemErr || systemAdmin !== true)) systemNav.style.display = 'none'
 
   // Sidebar admin nomi
@@ -950,13 +954,10 @@ async function init() {
   document.getElementById('sbName').textContent = profile?.full_name || name
   document.getElementById('sbAv').textContent   = name[0]?.toUpperCase() || 'A'
 
-  // Kurs xaritasini yuklash
-  await loadCourseMap()
-
-  // Barcha maʼlumotlarni yuklash
+  // Barcha maʼlumotlarni yuklash: kutish roʻyxati va foydalanuvchilar umumiy holat bilan parallel
+  loadWaitlist().then(() => markFresh('waitlist')).catch(() => {})
+  Promise.resolve(loadRegs()).then(() => markFresh('regs')).catch(() => {})
   await loadAll()
-  loadWaitlist().catch(() => {})
-  loadRegs().catch(() => {})
 
   // Auth kuzatish
   onAuthChange(ev => { if (ev === 'SIGNED_OUT') window.location.href = APP_CONFIG.routes.login })
@@ -1063,10 +1064,11 @@ async function loadStudents() {
     const M0N = { master:'Master', bachelor:'Bachelor', phd:'PhD', gks:'GKS', usa:'USA', daad:'DAAD', tt:'Tadbirkor Talaba', musofir:'Musofir' }
     const m0 = {}
     try {
-      const st = await supabase.from('kompas_user_state').select('user_id,key,value').like('key', 'kompas_%_m0_v1').limit(5000)
+      // Faqat xp olinadi: value ichida talaba javoblari ham bor (128 KB gacha), ular bu yerda kerak emas (2026-11-29)
+      const st = await supabase.from('kompas_user_state').select('user_id,key,xp:value->xp').like('key', 'kompas_%_m0_v1').limit(5000)
       ;(st.data || []).forEach(r => {
         const m = /^kompas_([a-z]+)_m0_v1$/.exec(r.key); if (!m) return
-        const pct = Math.min(100, Math.round((+((r.value || {}).xp) || 0) / 250 * 100))
+        const pct = Math.min(100, Math.round((+r.xp || 0) / 250 * 100))
         ;(m0[r.user_id] = m0[r.user_id] || []).push({ lab: M0N[m[1]] || m[1], pct })
       })
     } catch (e) { console.warn('M0 jarayon:', e.message) }
@@ -1919,6 +1921,12 @@ function renderActivity() {
 // ════════════════════════════════════════════════════════
 //  10. NAVIGATSIYA
 // ════════════════════════════════════════════════════════
+// Boʻlim maʼlumotlari qachon yuklangani (2026-11-29)
+const _fresh = {}
+const FRESH_MS = 60000
+function markFresh(k) { _fresh[k] = Date.now() }
+function isFresh(k) { return _fresh[k] && Date.now() - _fresh[k] < FRESH_MS }
+
 function nav(name, el) {
   if (name === 'students') name = 'regs'
   document.body.classList.remove('sb-open')
@@ -1932,7 +1940,7 @@ function nav(name, el) {
   const titles = {
     overview: 'Umumiy holat', students: 'Foydalanuvchilar',
     lessons: 'Darslar', payments: "Toʻlovlar", waitlist: 'Kutish roʻyxati',
-    announce: "Xabarlar", analytics: 'Analitika', regs: 'Foydalanuvchilar', labs: 'Lablar va narxlar', system: 'Tizim', website: 'Vebsayt', look: 'Dizayn', videos: 'Videolar'
+    announce: "Xabarlar", analytics: 'Analitika', regs: 'Foydalanuvchilar', labs: 'Dasturlar va narxlar', system: 'Tizim', website: 'Vebsayt', look: 'Dizayn', videos: 'Videolar'
   }
   document.getElementById('pgTitle').textContent = titles[name] || name
 
@@ -1943,10 +1951,10 @@ function nav(name, el) {
     loadLessonsSection(slug)
     loadFixes()
   }
-  // Toʻlovlar yangilash
-  if (name === 'payments') { loadPayments(); loadDonations() }
-  if (name === 'waitlist') loadWaitlist()
-  if (name === 'regs') loadRegs()
+  // Toʻlovlar yangilash. 2026-11-29: 60 soniya ichida qayta kirilsa qayta yuklanmaydi ("Yangilash" tugmasi har doim yuklaydi)
+  if (name === 'payments' && !isFresh('payments')) { loadPayments(); loadDonations(); markFresh('payments') }
+  if (name === 'waitlist' && !isFresh('waitlist')) { loadWaitlist(); markFresh('waitlist') }
+  if (name === 'regs' && !isFresh('regs')) { loadRegs(); markFresh('regs') }
   if (name === 'labs') loadLabs()
   if (name === 'website') WS.open()
   if (name === 'look') LK.open()
@@ -2046,7 +2054,7 @@ function editLesson(id) {
   document.getElementById('lFree').checked = !!l.is_free
   openMdl('lesson')
 }
-async function reload()  { await loadAll(); toast('🔄 Ma\'lumotlar yangilandi') }
+async function reload()  { Object.keys(_fresh).forEach(k => delete _fresh[k]); await Promise.all([loadAll(), loadRegs()]); markFresh('regs'); toast('🔄 Maʼlumotlar yangilandi') }
 async function doLogout() { await logout() }
 
 // ════════════════════════════════════════════════════════
