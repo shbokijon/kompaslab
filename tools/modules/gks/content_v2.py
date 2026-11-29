@@ -145,3 +145,176 @@ ucount();document.addEventListener("input",function(){setTimeout(ucount,500);});
         prev=("gks-lab-o.html?m=m1", "M1"), nextmod=("#keyingi", "Trekingiz: M3"),
     ),
 }
+
+
+# ── M3 v2 (2026-11-29): II bosqich, uch trek ──
+NEXT_JS = """<script>(function(){
+var K=%KEY%,F=%F%;function c(){var n=(window.KG&&KG.S&&KG.S.notes)||{};if(!window.KG){try{n=(JSON.parse(localStorage.getItem(K)||"{}").notes)||{};}catch(e){}}
+var k=0;F.forEach(function(f){if(n[f]&&String(n[f]).trim())k++;});var el=document.querySelector("#keyingi [data-fcount]");if(el)el.textContent=k+" / "+F.length;}
+c();document.addEventListener("input",function(){setTimeout(c,500);});document.addEventListener("change",function(){setTimeout(c,500);});
+})();</script>"""
+
+def nxt(key, fields, have, m4_name, m4_lessons, m4_href, m4_label):
+    lis = "".join(f"<li>{x}</li>" for x in m4_lessons)
+    js = NEXT_JS.replace("%KEY%", '"' + key + '"').replace("%F%", "[" + ",".join('"%s"' % f for f in fields) + "]")
+    return f"""<h2>Keyingi qadam</h2>
+<div class="mv-k"><b>Sizda tayyor:</b> {have} Vositada töldirilgan maydonlar: <span data-fcount></span>. II bosqiç şu bilan tugadi.</div>
+<p>III bosqiçda <b>{m4_name}</b> oçiladi. Unda şu modulda yiğgan dalillaringizdan asosiy hujjatni yozasiz.</p>
+<ul class="mv-lock">{lis}</ul>
+<div class="mv-row"><a class="btn btn-p" href="{m4_href}">{m4_label} ga ötiş →</a></div>
+<p class="mv-small">“1 ta bosqiç” tarifida III bosqiç yangi tölov bilan 30 kunga oçiladi. “Töliq dastur”da hamma modul oçiq. Trekni almaştirmoqçi bölsangiz, <a href="https://t.me/yordam_klab_bot" target="_blank" rel="noopener">Telegram orqali</a> yozing: admin almaştirib beradi.</p>
+{js}"""
+
+STAR_MAIN = """<div class="tbl"><table><thead><tr><th>Qism</th><th>Savol</th></tr></thead><tbody>
+<tr><td><b>Vaziyat</b></td><td>Qayerda, qaçon, qanday şaroitda?</td></tr>
+<tr><td><b>Vazifa</b></td><td>Sizdan nima talab qilingan?</td></tr>
+<tr><td><b>Harakat</b></td><td>Aynan siz nima qildingiz?</td></tr>
+<tr><td><b>Natija</b></td><td>Nima özgardi: raqam, mukofot, mahsulot?</td></tr>
+</tbody></table></div>
+<p>Harakatni “men” bilan yozing: jamoa işida ham sizning hissangiz körinsin. Natija tekşiriladigan bölsin: sertifikat, havola yoki rahbar tasdiği bilan.</p>"""
+
+M3 = {
+ "m3-u": dict(
+  lead="Bakalavr nomzodidan tadqiqot kutilmaydi, lekin ösiş va qiziqiş dalili kutiladi. Bu modulda sizning şaxsiy bayonotingiz uçun material yiğasiz: nima qilgansiz, qiziqiş qayerdan kelgan, baholaringiz nimani körsatadi.",
+  weeks="2",
+  lessons=[
+   dict(min=10, kind="STAR yozuvi", t="Potensial qanday isbotlanadi?",
+        hook="“Men masʼuliyatli va tirişqoqman” jumlasini deyarli har nomzod yozadi. Bitta aniq voqea, raqam va natija esa komissiya esida qoladi. <b>Bu darsda</b> tajribalaringizni tekşiriladigan dalilga aylantirasiz.",
+        main=STAR_MAIN.replace("</p>", " Dalilni olimpiada, mustaqil loyiha, onlayn kurs, jamoaviy taşabbus yoki oilaviy masʼuliyatdan izlang.</p>"),
+        take="Har tajriba: <b>Vaziyat → Vazifa → Harakat → Natija</b>. Natija tekşiriladigan bölsin.",
+        task=["Kamida 3 ta tajribangizni STAR şaklida yozing.", "Har biri yoniga tasdiqlovçi hujjatni qöşing: sertifikat, havola yoki rahbar."]),
+   dict(min=12, kind="Profil izohi",
+        hook="Baholovçi sizning yölingizni körişi kerak: qayerdan qayerga ketyapsiz va bu yöl Koreyadagi dasturga qanday ulanadi? <b>Bu darsda</b> şu yölni bitta paragrafga yozasiz.",
+        main="""<p>Profil izohi tört qismdan iborat:</p>
+<ol><li><b>Bugungi nuqta</b>: daraja, soha, eng kuçli dalilingiz.</li>
+<li><b>Yöl</b>: 2–3 bosqiç, har birida nima örgangansiz.</li>
+<li><b>Böşliq</b>: hali nimani bilmaysiz yoki qila olmaysiz.</li>
+<li><b>Keyingi qadam</b>: Koreyadagi dastur şu böşliqni qanday yopadi.</li></ol>
+<p>Qiziqiş qayerdan kelganini “kuzatuv → savol → harakat” zanjiri bilan körsating. “Bolaligimdan orzu qilardim” kabi umumiy boşlanişdan qoçing.</p>""",
+        take="Şaxsiy bayonot va öquv rejasi şu paragrafga <b>tayanadi</b>. Har jumlasi dalil bilan bölsin.",
+        task=["Profil izohini 120–180 sözda yozing.", "Har jumla yoniga uni tasdiqlaydigan dalilni belgilang."]),
+   dict(min=12, kind="Mini-test",
+        hook="Baholovçi Özbekiston baholaş tizimini bilmasligi mumkin. Şkalasi körsatilmagan “4.6” raqami eng kuçli dalilingizni noaniq qilib qöyadi. <b>Bu darsda</b> bahoingizni GKS talabi bilan soliştirasiz.",
+        main="""<p>2027 GKS-U va 2026 GKS-G yöriqnomalarida quyidagilardan bittasi talab qilinadi:</p>
+<ol><li>100 ballik şkalada <b>80</b> va undan yuqori;</li>
+<li>sinf (kurs) böyiça <b>yuqori 20 foiz</b> içida;</li>
+<li>CGPA kamida <b>2.64/4.0</b>, 2.80/4.3, 2.91/4.5 yoki 3.23/5.0.</li></ol>
+<p>Bahoni asl şkalada yozing: “4.6/5.0”. Özingiz boşqa şkalaga aylantirmang: konvertatsiyani taʼlim muassasasi tasdiqlaydi.</p>""",
+        take="Talabning <b>bitta</b> şartiga mos kelişingiz kerak. Baho asl şkalada, konvertatsiya muassasa tasdiği bilan.",
+        task=["Qaysi şart bilan talabga javob berasiz (80/100, 20 foiz yoki CGPA)?", "Buni qaysi hujjat tasdiqlaşini yozing."]),
+   dict(min=10, kind="Zaif tomon",
+        hook="Past baho, böş yil yoki yönaliş özgarişini yaşirsangiz, komissiya uni hujjatlardan baribir köradi va özi izoh topadi. <b>Bu darsda</b> zaif tomoningizga qisqa va halol javob yozasiz.",
+        main="""<p>Zaif tomonga uç qadamli javob:</p>
+<ol><li><b>Fakt</b>: nima bölgan, qisqa va aniq.</li>
+<li><b>Tuzatiş</b>: nima qildingiz va qanday natija bilan.</li>
+<li><b>Hozirgi dalil</b>: muammo takrorlanmasligini körsatadigan yangi fakt.</li></ol>
+<p>Masalan: “Oiladagi vaziyat sababli bir semestr baholarim pasaygan; keyingi 3 semestr örtaçasi tiklangan (transkript).” Bayonotda bunga bir-ikki jumla yetadi.</p>""",
+        take="Zaif tomon: <b>fakt → tuzatiş → hozirgi dalil</b>. Yaşirmang, lekin markazga ham qöymang.",
+        task=["Profilingizdagi bitta zaif nuqtani aniqlang.", "Uç qadamli javobini 60–100 sözda yozing."]),
+  ],
+  next=nxt("kompas_gks_m3u_v1", ["tl", "weak", "prof"], "faoliyat vaqt çiziği, profil izohi va zaif tomon javobi.",
+           "M4-U Şaxsiy bayonot",
+           ["4.1 GKS şaxsiy bayonoti formasi", "4.2 Şaxsiy tajriba → Dalil → Maqsad → Dasturga moslik", "4.3 Birinçi qoralama", "4.4 Tahrir", "4.5 Özaro tahrir va yakuniy versiya"],
+           "gks-lab-o.html?m=m4-u", "M4-U"),
+  prev=("gks-lab-o.html?m=m2", "M2"), nextmod=("#keyingi", "Keyingi: M4-U"),
+ ),
+ "m3-m": dict(
+  lead="Magistratura nomzodi öquv rejasi bilan baholanadi, öquv rejasi esa sizning tajribangizga tayanadi. Bu modulda yönalişingizni bir jumlada yozasiz, dalillaringizni yiğasiz va akademik CV tayyorlaysiz.",
+  weeks="2",
+  lessons=[
+   dict(min=12, kind="Yönaliş bayoni",
+        hook="“Koreyada magistraturada öqimoqçiman” deb yozadigan nomzod köp. Komissiya esa boşqa savolga javob izlaydi: aynan nimani örganmoqçisiz va nega hozir? <b>Bu darsda</b> javobni bakalavr işlaringizdan topasiz.",
+        main="""<p>Bakalavr yillaringizdagi işlarni yonma-yon qöying: kurs işlari, bitiruv işi, amaliyot, işdagi loyihalar. Bir mavzu yoki usul 2–3 marta qaytadimi? Şu takror sizning yönalişingizning eng işonçli dalili.</p>
+<p>Keyin bitta jumla yozing:</p>
+<p><b>“Men [soha] böyiça [aniq yönaliş]ni örganmoqçiman, çunki [bakalavrdagi iş] davomida [oçiq qolgan savol]ga duç keldim; [dastur] uni [fan yoki laboratoriya] orqali yopadi.”</b></p>
+<p>Qavslarni öz faktlaringiz bilan töldiring.</p>""",
+        take="Magistratura arizasi “<b>nimani örganaman va nega hozir</b>” savoliga javob beradi.",
+        task=["Bakalavr işlaringizni röyxat qiling va takrorlanuvçi mavzuni toping.", "Yönaliş bayonini bir jumlada yozing."]),
+   dict(min=10, kind="STAR yozuvi",
+        hook="Kurs işi, bitiruv işi va amaliyotingiz bor, lekin ular arizada “qatnaşganman” degan bir qator bölib qolsa, komissiya sizning hissangizni körmaydi. <b>Bu darsda</b> har tajribani tekşiriladigan dalilga aylantirasiz.",
+        main=STAR_MAIN.replace("</p>", " Dalilni kurs işi, bitiruv işi, laboratoriya, amaliyot va taqdimotlardan izlang.</p>"),
+        take="Har tajriba: <b>Vaziyat → Vazifa → Harakat → Natija</b>. Natija tekşiriladigan bölsin.",
+        task=["Kamida 3 ta tajribangizni STAR şaklida yozing.", "Har biri yoniga tasdiqlovçi hujjatni qöşing."]),
+   dict(min=12, kind="Mini-test",
+        hook="Komissiya CV ni oçganda taʼlim pastda, bitiruv işi umuman yöq bölsa, asosiy savolga javob topa olmaydi: bu odam magistraturaga tayyormi? <b>Bu darsda</b> iş rezyumesini akademik CV ([[academic CV]]) ga aylantirasiz.",
+        main="""<p>Akademik CV böyimlari tartibi:</p>
+<ol><li><b>Taʼlim</b>: daraja, universitet, yillar, baho asl şkalada, bitiruv işi va rahbar, 4–6 tegişli kurs.</li>
+<li><b>Tadqiqot va loyiha tajribasi</b>: STAR yozuvlaringizdan, natija raqam bilan.</li>
+<li><b>Naşr va taqdimotlar</b> (bölsa).</li>
+<li><b>Mukofotlar</b>.</li>
+<li><b>Könikma va tillar</b>: sertifikat ball va sana bilan.</li></ol>
+<p>Hajm odatda 2 sahifagaça. CV dagi har maʼlumot GKS formalaridagi maʼlumot bilan bir xil bölsin.</p>""",
+        take="Akademik CV <b>taʼlimdan</b> boşlanadi va har qatori tekşiriladigan dalil.",
+        task=["Vositada CV ning taʼlim va tajriba böyimlarini ingliz tilida yozing."]),
+   dict(min=10, kind="Köprik",
+        hook="Geologiyadan maʼlumotlar fani magistraturasiga ötmoqçimisiz? Komissiya avval “bu odam yangi sohani uddalaydimi?” deb söraydi. <b>Bu darsda</b> javobni oldindan yozib qöyasiz.",
+        main="""<p>Yönaliş özgarişini uç qism bilan asoslang:</p>
+<ol><li><b>Olib keladigan könikma</b>: eski sohadan yangisiga ötadigan aniq bilim yoki usul.</li>
+<li><b>Böşliq</b>: yangi soha uçun hali yetişmaydigan asos.</li>
+<li><b>Qilingan qadamlar</b>: böşliqni yopiş uçun ötgan kurs, sertifikat yoki loyiha.</li></ol>
+<p>Yönaliş özgarmagan bölsa, “çuqurlaştiriş” bayonini yozing: bakalavrda nima örgandingiz va magistraturada qaysi qismini çuqurlaştirasiz.</p>""",
+        take="Köprik: <b>könikma, böşliq, qilingan qadamlar</b>. Dalil yöq bölsa, avval dalil yarating.",
+        task=["Yönaliş özgarişini asoslaydigan yoki çuqurlaştiriş bayonini 80–120 sözda yozing."]),
+  ],
+  next=nxt("kompas_gks_m3m_v1", ["s1", "s2", "bridge"], "yönaliş bayoni, STAR dalillari va akademik CV.",
+           "M4-M Öquv rejasi",
+           ["4.1 Nega öquv rejasi markaziy hujjat", "4.2 Tadqiqot savolini şakllantiriş", "4.3 Adabiyot bilan işlaş minimumi", "4.4 Töliq öquv rejasi", "4.5 Tahrir va özaro tahrir"],
+           "gks-lab-o.html?m=m4-m", "M4-M"),
+  prev=("gks-lab-o.html?m=m2", "M2"), nextmod=("#keyingi", "Keyingi: M4-M"),
+ ),
+ "m3-d": dict(
+  lead="PhD trekida sizni kiçik tadqiqotçi sifatida baholaşadi. Bu modulda ilmiy portfelingizni tekşirasiz, PhD darajasidagi CV yozasiz va magistrlik işingizdan doktorlik savollarini çiqarasiz.",
+  weeks="2–3",
+  lessons=[
+   dict(min=10, kind="Qiymat", t="PhD nomzodi nimani taklif qiladi?",
+        hook="Magistratura nomzodi “örganmoqçiman” deydi. PhD nomzodidan professor boşqa narsani kutadi: laboratoriyaga qanday usul, maʼlumot va iş qobiliyati olib kelasiz? <b>Bu darsda</b> şu savolga javob yozasiz.",
+        main="""<p>Laboratoriyaga olib keladigan qiymatingiz uç band böyiça:</p>
+<ol><li><b>Usul</b>: mustaqil bajara oladigan aniq usul yoki vosita.</li>
+<li><b>Maʼlumot yoki hudud</b>: laboratoriyada yöq, lekin sizda rasmiy kiriş imkoni bor maʼlumot.</li>
+<li><b>Mustaqillik</b>: öz savolingizni qöyib, loyihani oxirigaça yetkazganingiz dalili.</li></ol>
+<p>2026 GKS-G da PhD 1 yil til kursi va 3 yil öqişdan iborat. Har bandni hujjat yoki naşr bilan isbotlay olmasangiz, uni yozmang: suhbatda texnik savollar beriladi.</p>""",
+        take="PhD nomzodi laboratoriyaga <b>usul, maʼlumot va mustaqillik</b> olib keladi. Har band dalil bilan.",
+        task=["Qiymatingizni uç band böyiça yozing.", "Har bandga dalil qöşing: naşr, kod, sertifikat yoki rahbar."]),
+   dict(min=12, kind="Mini-test",
+        hook="Naşrlaringiz bor, lekin ular CV da holati va hissangiz körsatilmagan holda tartibsiz tursa, kuçli iş ham körinmay qoladi. <b>Bu darsda</b> ilmiy portfelingizni bitta jadvalga keltirasiz.",
+        main="""<p>Har element uçun: nima, qaçon, qanday holatda va sizning hissangiz.</p>
+<ol><li><b>Naşrlar</b>: mualliflar, yil, sarlavha, jurnal, DOI; holati: çop etilgan, qabul qilingan yoki körib çiqilmoqda.</li>
+<li><b>Konferensiyalar</b>: faqat haqiqatda taqdim etilgani.</li>
+<li><b>Preprint</b>: taqriz qilinmagani aniq aytiladi.</li>
+<li><b>Magistrlik işi</b>: mavzu, rahbar, asosiy natija.</li>
+<li><b>Kod va maʼlumotlar</b>: hissangiz aniq bölganlari.</li></ol>
+<p>Naşr bölmasa ham topşiriş mumkin: unda magistrlik işi va ilmiy reja sifati oğirroq vazn oladi.</p>""",
+        take="Portfelda har element <b>holati va hissangiz</b> bilan. “Körib çiqilmoqda”ni “çop etilgan” deb yozmang.",
+        task=["Portfel jadvalini töldiring: element, maʼlumot, holat, sizning hissangiz."]),
+   dict(min=10, kind="CV",
+        hook="PhD CV sida naşr va usullar birinçi sahifada körinişi kerak. Ular ikkinçi sahifaning oxirida qolsa, professor ularga yetib bormasligi mumkin. <b>Bu darsda</b> CV böyimlarini PhD tartibida joylaysiz.",
+        main="""<p>PhD CV böyimlari tartibi:</p>
+<ol><li><b>Taʼlim</b>: magistratura (dissertatsiya, rahbar), bakalavr; baho asl şkalada.</li>
+<li><b>Tadqiqot qiziqişlari</b>: 2–3 qator, ilmiy rejangiz atamalarida.</li>
+<li><b>Naşrlar</b>: bitta iqtibos uslubida, ismingiz qalin, holati bilan.</li>
+<li><b>Konferensiyalar</b>.</li>
+<li><b>Tadqiqot tajribasi</b>: loyiha, rol, usul, natija.</li>
+<li><b>Metodik könikmalar</b>: “mustaqil işlataman” yoki “tanişman” darajasi bilan.</li></ol>
+<p>CV dagi har naşr va könikma ilmiy reja va tavsiya xati bilan bir xil bölsin. Buni M5-D da tekşirasiz.</p>""",
+        take="PhD CV: taʼlim, qiziqişlar, <b>naşrlar</b>, konferensiyalar, tajriba, <b>metodik könikmalar</b>.",
+        task=["Vositada CV ning naşrlar va metodik könikmalar böyimlarini yozing."]),
+   dict(min=12, kind="Savollar",
+        hook="Eng işonçli doktorlik savoli köpinça magistrlik işingiz tugagan joydan boşlanadi: siz javob bera olmagan savol yoki işingizdagi çeklov. <b>Bu darsda</b> 3 ta potensial doktorlik savolini yozasiz.",
+        main="""<p>Magistrlik işingizni tört yöl bilan kengaytiring:</p>
+<ol><li><b>Çeklov</b>: işingizda nima ölçanmadi yoki soddalaştirildi?</li>
+<li><b>Javobsiz savol</b>: natijalar qaysi yangi savolni tuğdirdi?</li>
+<li><b>Kölam</b>: natija boşqa hudud, vaqt yoki maʼlumotda işlaydimi?</li>
+<li><b>Usul</b>: yangi usul natijani yaxşilaydimi?</li></ol>
+<p>Har savolga kerakli maʼlumot va usulni, Koreyadagi qaysi laboratoriya şu usulda işlaşini (M2 dan) yozing. Bittasini asosiy deb tanlang, qolganlari professor bilan suhbat uçun.</p>""",
+        take="Doktorlik savoli magistrlik işining <b>çeklovi, savoli, kölami yoki usulidan</b> çiqadi. Uçta savol, bittasi asosiy.",
+        task=["3 ta potensial doktorlik savolini yozing va har birining manbasini belgilang.", "Bittasini asosiy deb tanlang."]),
+  ],
+  next=nxt("kompas_gks_m3d_v1", ["val", "port", "qs"], "laboratoriyaga qiymatingiz, portfel auditi va 3 ta doktorlik savoli.",
+           "M4-D Ilmiy reja",
+           ["4.1 Tuzilma: Muammo → Yeçim → Yangilik → Taʼsir", "4.2 Muammo va adabiyotdagi böşliq", "4.3 Metodologiya", "4.4 Yangilik va taʼsir", "4.5 Vaqt va resurs rejasi", "4.6 Tahrir va özaro tahrir"],
+           "gks-lab-o.html?m=m4-d", "M4-D"),
+  prev=("gks-lab-o.html?m=m2", "M2"), nextmod=("#keyingi", "Keyingi: M4-D"),
+ ),
+}
+
+MODULES.update(M3)

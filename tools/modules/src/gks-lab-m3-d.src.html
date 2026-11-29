@@ -47,6 +47,30 @@
   body{background:#fff;} .artifact{border:none;padding:0;} .paper{border:none;padding:0;font-size:11pt;}
 }
 
+/* GKS v2 (2026-11-28): qisqa dars, ⓘ, video joyi, keyingi qadam */
+.mv-i{margin-top:12px;border:1px solid var(--border);border-radius:12px;background:var(--bg);font-size:14px}
+.mv-i>summary{cursor:pointer;list-style:none;padding:9px 12px;font-weight:700;color:var(--muted)}
+.mv-i>summary::-webkit-details-marker{display:none}
+.mv-i>summary::before{content:"\24D8";display:inline-block;margin-right:7px;color:var(--accent);font-weight:800}
+.mv-i[open]>summary{border-bottom:1px solid var(--border)}
+.mv-i>div{padding:10px 12px}
+.mv-i .box,.mv-i .tbl{margin:8px 0}
+.mv-take{font-size:16.5px;line-height:1.5}
+.mv-take ul,.mv-i ul{margin:6px 0 0;padding-left:20px}
+.mv-next{background:var(--surface);border:2px solid var(--accent);border-radius:20px;padding:20px 22px}
+.mv-next h2{margin-top:0}
+.mv-next .mv-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.mv-next .mv-k{background:var(--accent-lit);border-radius:14px;padding:12px 14px;margin:10px 0;font-size:15.5px}
+.mv-next ul.mv-lock{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.mv-next ul.mv-lock li{font-size:14.5px;color:var(--muted)}
+.mv-small{font-size:12.5px;color:var(--muted)}
+.mv-next details.mv-trk{border:1px solid var(--border);border-radius:14px;padding:10px 14px;margin:8px 0;background:var(--bg)}
+.mv-next details.mv-trk>summary{cursor:pointer;font-weight:700}
+.mv-next details.mv-mine{border:2px solid var(--accent)}
+[data-kvideo]:empty{display:none}
+.l-body .panel>ol,.l-body .panel>ul{padding-left:24px;margin:8px 0}
+.l-body .panel>ol>li,.l-body .panel>ul>li{margin:4px 0}
+
 .path.pn{--pn:7;}
 </style>
 </head>
@@ -63,7 +87,7 @@
   <div class="xp-bar"><i id="xpBar"></i></div>
 </header>
 
-<main>
+<main data-kv-lab="gks-lab" data-kv-mod="9">
 <div class="wrap">
 
   <div class="hero">
@@ -72,7 +96,7 @@
         <div class="crumb"><a href="index.html">Kompas Lab</a> · <a href="gks-lab.html">GKS dasturi</a> · Modul 3-D</div>
         <span class="badge" style="background:var(--accent-lit);color:var(--accent)">II bosqich · Trek D · PhD</span>
         <h1>Doktorantura nomzodining ilmiy yoʻnalishi</h1>
-        <p class="lead">Doktorantura trekida siz oʻquvchi emas, kichik tadqiqotchi sifatida baholanasiz. Bu modulda ilmiy portfelingizni tekshirasiz, PhD darajasidagi CV yozasiz va magistrlik ishingizdan doktorlik savollarini chiqarasiz.</p>
+        <p class="lead">PhD trekida sizni kichik tadqiqotchi sifatida baholashadi. Bu modulda ilmiy portfelingizni tekshirasiz, PhD darajasidagi CV yozasiz va magistrlik ishingizdan doktorlik savollarini chiqarasiz.</p>
         <div class="facts"><span class="fact"><b>4</b> dars</span><span class="fact">~<b>2–3</b> hafta</span><span class="fact">Trek: <b>D</b></span><span class="fact"><b>250</b> XP</span></div>
       </div>
       <img class="hero-art float" src="img/3d/telescope.webp" width="160" height="160" alt="" loading="lazy">
@@ -97,22 +121,30 @@
   <section id="darslar">
     <h2>Darslar</h2>
     <p class="sub">Har dars toʻrt qismdan iborat: Diqqat, Asosiy qism, Xulosa va Topshiriq. Javoblaringiz hisobingizda saqlanadi, Kompas Lab jamoasi ularni koʻra oladi.</p>
-    
+    <details class="mv-i"><summary>Bu modul nima qilmaydi</summary><div><ul><li>Hujjatlaringizni siz uchun toʻldirmaydi va tekshirmaydi.</li>
+<li>Tavsiya xatini yozib bermaydi.</li>
+<li>Yoʻriqnomaning oʻrnini bosmaydi. Faktlar 31.10.2026 holatiga; topshirishdan oldin oʻz siklingiz yoʻriqnomasini oʻqing.</li></ul></div></details>
     <div class="lessons">
 
       <!-- 3.1 -->
       <article class="lesson" id="l1">
         <button class="l-head" type="button" aria-expanded="false">
           <span class="l-ic"><img src="img/3d/telescope.webp" width="160" height="160" alt="" loading="lazy"><span class="ok">✓</span></span>
-          <span><span class="l-n">Dars 3.1</span><span class="l-t" style="display:block">PhD nomzodi nimani taklif qiladi</span>
-            <span class="l-m"><span class="tag">⏱ 30 daqiqa</span><span class="tag">✍ Bayon</span><span class="tag xp">+30 XP</span></span></span>
+          <span><span class="l-n">Dars 3.1</span><span class="l-t" style="display:block">PhD nomzodi nimani taklif qiladi?</span>
+            <span class="l-m"><span class="tag">~10 daqiqa</span><span class="tag">Qiymat</span><span class="tag xp">+30 XP</span></span></span>
           <span class="chev">▾</span>
         </button>
         <div class="l-body">
           <div class="tabs" role="tablist"><button class="tab" role="tab">Diqqat<i class="seen"></i></button><button class="tab" role="tab">Asosiy qism<i class="seen"></i></button><button class="tab" role="tab">Xulosa<i class="seen"></i></button><button class="tab" role="tab">Topshiriq<i class="seen"></i></button></div>
-          <div class="panel"><div class="hook">Magistratura nomzodi "oʻrganmoqchiman" deydi. Doktorantura nomzodidan komissiya va professor boshqa narsani kutadi: siz laboratoriyaga qanday bilim, usul va ish qobiliyati olib kelasiz?</div></div>
+          <div class="panel"><div class="hook">Magistratura nomzodi “oʻrganmoqchiman” deydi. PhD nomzodidan professor boshqa narsani kutadi: laboratoriyaga qanday usul, maʼlumot va ish qobiliyati olib kelasiz? <b>Bu darsda</b> shu savolga javob yozasiz.</div></div>
           <div class="panel">
-<h4>Magistratura va doktorantura arizasi farqi</h4>
+<div data-kvideo="l1"></div>
+<p>Laboratoriyaga olib keladigan qiymatingiz uch band boʻyicha:</p>
+<ol><li><b>Usul</b>: mustaqil bajara oladigan aniq usul yoki vosita.</li>
+<li><b>Maʼlumot yoki hudud</b>: laboratoriyada yoʻq, lekin sizda rasmiy kirish imkoni bor maʼlumot.</li>
+<li><b>Mustaqillik</b>: oʻz savolingizni qoʻyib, loyihani oxirigacha yetkazganingiz dalili.</li></ol>
+<p>2026 GKS-G dasturida PhD 1 yil til kursi va 3 yil oʻqishdan iborat. Har bandni hujjat yoki nashr bilan isbotlay olmasangiz, uni yozmang: suhbatda texnik savollar beriladi.</p>
+<details class="mv-i"><summary>Batafsil va manbalar</summary><div><h4>Magistratura va doktorantura arizasi farqi</h4>
 <div class="tbl"><table><thead><tr><th></th><th>Magistratura</th><th>Doktorantura</th></tr></thead><tbody>
 <tr><td>Asosiy savol</td><td>Nimani oʻrganadi?</td><td>Qanday yangi bilim yaratadi va uni uddalaydimi?</td></tr>
 <tr><td>Ogʻirlik markazi</td><td>Oʻquv rejasi</td><td>Ilmiy reja (oʻquv rejasi formasi ichida) va professor bilan moslik</td></tr>
@@ -124,10 +156,10 @@
 <li><b>Maʼlumot yoki hudud:</b> laboratoriyada yoʻq, lekin sizda kirish imkoni bor maʼlumot yoki tadqiqot hududi (rasmiy ruxsat bilan).</li>
 <li><b>Mustaqillik:</b> oʻz savolingizni qoʻyib, loyihani oxiriga yetkazganingiz dalili.</li></ul>
 <div class="box warn">Bu "oʻzingizni sotish" emas. Har bandni hujjat yoki nashr bilan isbotlay olmasangiz, uni yozmang: doktorantura suhbatida texnik savollar beriladi.</div>
-<div class="srcs">Manba: <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a>.</div>
+<div class="srcs">Manba: <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a>.</div></div></details>
           </div>
-          <div class="panel"><div class="take"><img src="img/3d/telescope.webp" width="160" height="160" alt="" loading="lazy"><p>Doktorantura nomzodi oʻqishni emas, laboratoriyaga qiymat taklif qiladi: usul, maʼlumot yoki hudud, mustaqillik dalili.</p></div></div>
-          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>Laboratoriyaga keltiradigan qiymatingizni uch band boʻyicha yozing; har bandga dalil qoʻshing.</li></ul>
+          <div class="panel"><div class="take"><img src="img/3d/telescope.webp" width="160" height="160" alt="" loading="lazy"><div class="mv-take">PhD nomzodi laboratoriyaga <b>usul, maʼlumot va mustaqillik</b> olib keladi. Har band dalil bilan.</div></div></div>
+          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>Qiymatingizni uch band boʻyicha yozing.</li><li>Har bandga dalil qoʻshing: nashr, kod, sertifikat yoki rahbar.</li></ul>
             <textarea data-save="a1" placeholder="Usul: ... (dalil) Maʼlumot: ... Mustaqillik: ..."></textarea></div></div>
           <div class="l-foot"><span class="hint" data-hint></span><button class="btn btn-p" type="button" data-complete="l1">Darsni yakunlash · +30 XP</button></div>
         </div>
@@ -137,14 +169,22 @@
         <button class="l-head" type="button" aria-expanded="false">
           <span class="l-ic"><img src="img/3d/scroll.webp" width="160" height="160" alt="" loading="lazy"><span class="ok">✓</span></span>
           <span><span class="l-n">Dars 3.2</span><span class="l-t" style="display:block">Ilmiy portfel auditi</span>
-            <span class="l-m"><span class="tag">⏱ 40 daqiqa</span><span class="tag">🎯 Qisqa test</span><span class="tag xp">+30 XP · test +30 XP</span></span></span>
+            <span class="l-m"><span class="tag">~12 daqiqa</span><span class="tag">Qisqa test</span><span class="tag xp">+30 XP · test +30 XP</span></span></span>
           <span class="chev">▾</span>
         </button>
         <div class="l-body">
           <div class="tabs" role="tablist"><button class="tab" role="tab">Diqqat<i class="seen"></i></button><button class="tab" role="tab">Asosiy qism<i class="seen"></i></button><button class="tab" role="tab">Xulosa<i class="seen"></i></button><button class="tab" role="tab">Topshiriq<i class="seen"></i></button></div>
-          <div class="panel"><div class="hook">Doktorantura nomzodining ilmiy portfeli professor va komissiya uchun eng ishonchli dalil. Lekin uni tartibsiz taqdim etsangiz, kuchli ish ham koʻrinmay qoladi.</div></div>
+          <div class="panel"><div class="hook">Nashrlaringiz bor, lekin ular CV da holati va hissangiz koʻrsatilmagan holda tartibsiz tursa, kuchli ish ham koʻrinmay qoladi. <b>Bu darsda</b> ilmiy portfelingizni bitta jadvalga keltirasiz.</div></div>
           <div class="panel">
-<h4>Portfel tarkibi</h4>
+<div data-kvideo="l2"></div>
+<p>Har element uchun: nima, qachon, qanday holatda va sizning hissangiz.</p>
+<ol><li><b>Nashrlar</b>: mualliflar, yil, sarlavha, jurnal, DOI; holati: chop etilgan, qabul qilingan yoki koʻrib chiqilmoqda.</li>
+<li><b>Konferensiyalar</b>: faqat haqiqatda taqdim etilgani.</li>
+<li><b>Preprint</b>: taqriz qilinmagani aniq aytiladi.</li>
+<li><b>Magistrlik ishi</b>: mavzu, rahbar, asosiy natija.</li>
+<li><b>Kod va maʼlumotlar</b>: hissangiz aniq boʻlganlari.</li></ol>
+<p>Nashr boʻlmasa ham topshirish mumkin: unda magistrlik ishi va ilmiy reja sifati ogʻirroq vazn oladi.</p>
+<details class="mv-i"><summary>Batafsil va manbalar</summary><div><h4>Portfel tarkibi</h4>
 <div class="tbl"><table><thead><tr><th>Element</th><th>Nima yoziladi</th><th>Holat</th></tr></thead><tbody>
 <tr><td>Nashrlar</td><td>Mualliflar (siz ajratilgan), yil, sarlavha, jurnal, DOI</td><td>Chop etilgan / qabul qilingan / koʻrib chiqilmoqda</td></tr>
 <tr><td>Konferensiyalar</td><td>Maʼruza yoki poster, nomi, joyi, yil</td><td>Faqat haqiqatda taqdim etilgan</td></tr>
@@ -154,10 +194,10 @@
 </tbody></table></div>
 <h4>Halollik qoidalari</h4>
 <ul><li>"Koʻrib chiqilmoqda" maqolani "chop etilgan" deb yozmang.</li><li>Mualliflik tartibini oʻzgartirmang; hissangizni bir jumlada aniq ayting.</li><li>Konferensiya tezislari toʻplamidagi qisqa matnni toʻliq maqola deb koʻrsatmang.</li></ul>
-<div class="box info">Nashr yoʻq boʻlsa ham doktoranturaga topshirish mumkin: u holda magistrlik ishi, kod va maʼlumotlar, ilmiy reja sifati ogʻirroq vazn oladi.</div>
+<div class="box info">Nashr yoʻq boʻlsa ham doktoranturaga topshirish mumkin: u holda magistrlik ishi, kod va maʼlumotlar, ilmiy reja sifati ogʻirroq vazn oladi.</div></div></details>
           </div>
-          <div class="panel"><div class="take"><img src="img/3d/scroll.webp" width="160" height="160" alt="" loading="lazy"><p>Portfel: nashrlar, konferensiyalar, preprint, magistrlik ishi, kod va maʼlumotlar; har biri aniq holati va hissangiz bilan.</p></div></div>
-          <div class="panel"><div class="assign"><b>Qisqa test: toʻgʻri yoki notoʻgʻri?</b><div class="quiz" id="quiz"><div class="qz" data-a="n"><p>“Koʻrib chiqilayotgan maqolani CV da "chop etilgan" deb yozish mumkin.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Notoʻgʻri: holatini aniq yozing.</div></div><div class="qz" data-a="t"><p>“2026 GKS-G dasturida doktorantura 1 yil til va 3 yil dasturdan iborat.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Toʻgʻri.</div></div><div class="qz" data-a="t"><p>“Preprint taqriz qilinmagan ish ekanini aniq koʻrsatish kerak.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Toʻgʻri.</div></div><div class="qz" data-a="n"><p>“Nashrsiz nomzod doktoranturaga umuman topshira olmaydi.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Notoʻgʻri: boshqa dalillar ogʻirroq vazn oladi.</div></div></div><div class="verdict" id="quizRes"></div><div style="margin-top:14px"><ul><li>Portfel auditi jadvalini toʻldiring: element · maʼlumot · holat · sizning hissangiz.</li></ul></div>
+          <div class="panel"><div class="take"><img src="img/3d/scroll.webp" width="160" height="160" alt="" loading="lazy"><div class="mv-take">Portfelda har element <b>holati va hissangiz</b> bilan. “Koʻrib chiqilmoqda”ni “chop etilgan” deb yozmang.</div></div></div>
+          <div class="panel"><div class="assign"><b>Qisqa test: toʻgʻri yoki notoʻgʻri?</b><div class="quiz" id="quiz"><div class="qz" data-a="n"><p>“Koʻrib chiqilayotgan maqolani CV da "chop etilgan" deb yozish mumkin.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Notoʻgʻri: holatini aniq yozing.</div></div><div class="qz" data-a="t"><p>“2026 GKS-G dasturida doktorantura 1 yil til va 3 yil dasturdan iborat.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Toʻgʻri.</div></div><div class="qz" data-a="t"><p>“Preprint taqriz qilinmagan ish ekanini aniq koʻrsatish kerak.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Toʻgʻri.</div></div><div class="qz" data-a="n"><p>“Nashrsiz nomzod doktoranturaga umuman topshira olmaydi.”</p><div class="row"><button type="button" data-v="t">✓ Toʻgʻri</button><button type="button" data-v="n">✗ Notoʻgʻri</button></div><div class="why">Notoʻgʻri: boshqa dalillar ogʻirroq vazn oladi.</div></div></div><div class="verdict" id="quizRes"></div><div style="margin-top:14px"><b>Topshiriq</b><ul><li>Portfel jadvalini toʻldiring: element, maʼlumot, holat, sizning hissangiz.</li></ul></div>
             <textarea data-save="a2" placeholder="Element · maʼlumot · holat · hissa"></textarea></div></div>
           <div class="l-foot"><span class="hint" data-hint></span><button class="btn btn-p" type="button" data-complete="l2">Darsni yakunlash · +30 XP</button></div>
         </div>
@@ -167,14 +207,23 @@
         <button class="l-head" type="button" aria-expanded="false">
           <span class="l-ic"><img src="img/3d/memo.webp" width="160" height="160" alt="" loading="lazy"><span class="ok">✓</span></span>
           <span><span class="l-n">Dars 3.3</span><span class="l-t" style="display:block">PhD darajasidagi CV</span>
-            <span class="l-m"><span class="tag">⏱ 35 daqiqa</span><span class="tag">🛠 CV</span><span class="tag xp">+30 XP</span></span></span>
+            <span class="l-m"><span class="tag">~10 daqiqa</span><span class="tag">CV</span><span class="tag xp">+30 XP</span></span></span>
           <span class="chev">▾</span>
         </button>
         <div class="l-body">
           <div class="tabs" role="tablist"><button class="tab" role="tab">Diqqat<i class="seen"></i></button><button class="tab" role="tab">Asosiy qism<i class="seen"></i></button><button class="tab" role="tab">Xulosa<i class="seen"></i></button><button class="tab" role="tab">Topshiriq<i class="seen"></i></button></div>
-          <div class="panel"><div class="hook">Doktorantura CV si magistratura CV sining kengaytmasi emas: unda nashrlar, usullar va ilmiy faoliyat birinchi qatorlarda turadi.</div></div>
+          <div class="panel"><div class="hook">PhD CV sida nashr va usullar birinchi sahifada koʻrinishi kerak. Ular ikkinchi sahifaning oxirida qolsa, professor ularga yetib bormasligi mumkin. <b>Bu darsda</b> CV boʻyimlarini PhD tartibida joylaysiz.</div></div>
           <div class="panel">
-<h4>Boʻlimlar tartibi</h4>
+<div data-kvideo="l3"></div>
+<p>PhD CV boʻyimlari tartibi:</p>
+<ol><li><b>Taʼlim</b>: magistratura (dissertatsiya, rahbar), bakalavr; baho asl shkalada.</li>
+<li><b>Tadqiqot qiziqishlari</b>: 2–3 qator, ilmiy rejangiz atamalarida.</li>
+<li><b>Nashrlar</b>: bitta iqtibos uslubida, ismingiz qalin, holati bilan.</li>
+<li><b>Konferensiyalar</b>.</li>
+<li><b>Tadqiqot tajribasi</b>: loyiha, rol, usul, natija.</li>
+<li><b>Metodik koʻnikmalar</b>: “mustaqil ishlataman” yoki “tanishman” darajasi bilan.</li></ol>
+<p>CV dagi har nashr va koʻnikma ilmiy reja va tavsiya xati bilan bir xil boʻlsin. Buni M5-D da tekshirasiz.</p>
+<details class="mv-i"><summary>Batafsil va manbalar</summary><div><h4>Boʻlimlar tartibi</h4>
 <ol><li><b>Taʼlim:</b> magistratura (dissertatsiya nomi, rahbar), bakalavriat; baho asl shkalada.</li>
 <li><b>Tadqiqot qiziqishlari:</b> 2–3 qator, ilmiy rejangiz bilan bir xil atamalarda.</li>
 <li><b>Nashrlar:</b> bitta iqtibos uslubi (masalan, APA yoki sohangiz jurnalining uslubi), ismingiz qalin, holati bilan.</li>
@@ -185,10 +234,10 @@
 <h4>Nashr qatori</h4>
 <div class="out" style="white-space:normal"><span lang="en">Karimov, A., <b>Surname, N.</b>, &amp; Lee, J. (2025). Title of the article. <i>Journal Name</i>, 12(3), 45–60. https://doi.org/...</span></div>
 <p style="margin-top:8px">Namuna Kompas tomonidan tuzilgan; mualliflar va jurnal shartli.</p>
-<div class="box warn">CV dagi har nashr, konferensiya va koʻnikma ilmiy reja, bayonot va tavsiya xati bilan bir xil boʻlsin. M5-D da hujjatlar izchilligini tekshirish qilasiz.</div>
+<div class="box warn">CV dagi har nashr, konferensiya va koʻnikma ilmiy reja, bayonot va tavsiya xati bilan bir xil boʻlsin. M5-D da hujjatlar izchilligini tekshirish qilasiz.</div></div></details>
           </div>
-          <div class="panel"><div class="take"><img src="img/3d/memo.webp" width="160" height="160" alt="" loading="lazy"><p>PhD CV: taʼlim, tadqiqot qiziqishlari, nashrlar (bitta uslub, holati bilan), konferensiyalar, tajriba, metodik koʻnikmalar.</p></div></div>
-          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>Vositada CV ning nashrlar va metodik koʻnikmalar boʻlimlarini yozing.</li></ul>
+          <div class="panel"><div class="take"><img src="img/3d/memo.webp" width="160" height="160" alt="" loading="lazy"><div class="mv-take">PhD CV: taʼlim, qiziqishlar, <b>nashrlar</b>, konferensiyalar, tajriba, <b>metodik koʻnikmalar</b>.</div></div></div>
+          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>Vositada CV ning nashrlar va metodik koʻnikmalar boʻyimlarini yozing.</li></ul>
             <textarea data-save="a3" placeholder="CV boʻyicha qaydlar: ..."></textarea></div></div>
           <div class="l-foot"><span class="hint" data-hint></span><button class="btn btn-p" type="button" data-complete="l3">Darsni yakunlash · +30 XP</button></div>
         </div>
@@ -198,14 +247,21 @@
         <button class="l-head" type="button" aria-expanded="false">
           <span class="l-ic"><img src="img/3d/bulb.webp" width="160" height="160" alt="" loading="lazy"><span class="ok">✓</span></span>
           <span><span class="l-n">Dars 3.4</span><span class="l-t" style="display:block">Magistrlik ishidan doktorlik yoʻnalishiga</span>
-            <span class="l-m"><span class="tag">⏱ 40 daqiqa</span><span class="tag">🔬 Savol</span><span class="tag xp">+30 XP</span></span></span>
+            <span class="l-m"><span class="tag">~12 daqiqa</span><span class="tag">Savollar</span><span class="tag xp">+30 XP</span></span></span>
           <span class="chev">▾</span>
         </button>
         <div class="l-body">
           <div class="tabs" role="tablist"><button class="tab" role="tab">Diqqat<i class="seen"></i></button><button class="tab" role="tab">Asosiy qism<i class="seen"></i></button><button class="tab" role="tab">Xulosa<i class="seen"></i></button><button class="tab" role="tab">Topshiriq<i class="seen"></i></button></div>
-          <div class="panel"><div class="hook">Eng ishonchli doktorlik savoli koʻpincha magistrlik ishingiz tugagan joydan boshlanadi: siz javob bera olmagan savol yoki cheklov.</div></div>
+          <div class="panel"><div class="hook">Eng ishonchli doktorlik savoli koʻpincha magistrlik ishingiz tugagan joydan boshlanadi: siz javob bera olmagan savol yoki ishingizdagi cheklov. <b>Bu darsda</b> 3 ta potensial doktorlik savolini yozasiz.</div></div>
           <div class="panel">
-<h4>Kengaytirish yoʻllari</h4>
+<div data-kvideo="l4"></div>
+<p>Magistrlik ishingizni toʻrt yoʻl bilan kengaytiring:</p>
+<ol><li><b>Cheklov</b>: ishingizda nima oʻlchanmadi yoki soddalashtirildi?</li>
+<li><b>Javobsiz savol</b>: natijalar qaysi yangi savolni tugʻdirdi?</li>
+<li><b>Koʻlam</b>: natija boshqa hudud, vaqt yoki maʼlumotda ishlaydimi?</li>
+<li><b>Usul</b>: yangi usul natijani yaxshilaydimi?</li></ol>
+<p>Har savolga kerakli maʼlumot va usulni, Koreyadagi qaysi laboratoriya shu usulda ishlashini (M2 dan) yozing. Bittasini asosiy deb tanlang, qolganlari professor bilan suhbat uchun.</p>
+<details class="mv-i"><summary>Batafsil va manbalar</summary><div><h4>Kengaytirish yoʻllari</h4>
 <div class="tbl"><table><thead><tr><th>Manba</th><th>Savol</th><th>Doktorlik yoʻnalishi</th></tr></thead><tbody>
 <tr><td>Cheklov</td><td>Ishimda nima oʻlchanmadi yoki soddalashtirildi?</td><td>Cheklovni olib tashlaydigan usul</td></tr>
 <tr><td>Javobsiz savol</td><td>Natijalar qaysi yangi savolni tugʻdirdi?</td><td>Shu savolga bagʻishlangan tadqiqot</td></tr>
@@ -214,10 +270,10 @@
 </tbody></table></div>
 <h4>3 ta potensial doktorlik savoli</h4>
 <p>Uchta savol yozing va har biri uchun: qaysi kengaytirish yoʻlidan kelgani, javob uchun kerakli maʼlumot va usul, Koreyadagi qaysi laboratoriya shu usulda ishlaydi (M2 dan). Keyin bittasini asosiy deb tanlang, qolganlari professor bilan suhbatda zaxira.</p>
-<div class="box info">Savolni hozir yakuniy qilmang. Doktoranturada mavzu professor va laboratoriya resurslari bilan birga aniqlashadi; ilmiy rejada buni ochiq ayting.</div>
+<div class="box info">Savolni hozir yakuniy qilmang. Doktoranturada mavzu professor va laboratoriya resurslari bilan birga aniqlashadi; ilmiy rejada buni ochiq ayting.</div></div></details>
           </div>
-          <div class="panel"><div class="take"><img src="img/3d/bulb.webp" width="160" height="160" alt="" loading="lazy"><p>Doktorlik savoli magistrlik ishining cheklovi, javobsiz savoli, koʻlami yoki usulidan kengaytiriladi. Uchta savol, bittasi asosiy.</p></div></div>
-          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>3 ta potensial doktorlik savolini yozing va har birining manbasini (cheklov, savol, koʻlam, usul) belgilang.</li></ul>
+          <div class="panel"><div class="take"><img src="img/3d/bulb.webp" width="160" height="160" alt="" loading="lazy"><div class="mv-take">Doktorlik savoli magistrlik ishining <b>cheklovi, savoli, koʻlami yoki usulidan</b> chiqadi. Uchta savol, bittasi asosiy.</div></div></div>
+          <div class="panel"><div class="assign"><b>Topshiriq</b><ul><li>3 ta potensial doktorlik savolini yozing va har birining manbasini belgilang.</li><li>Bittasini asosiy deb tanlang.</li></ul>
             <textarea data-save="a4" placeholder="1) ... (cheklovdan) 2) ... 3) ..."></textarea></div></div>
           <div class="l-foot"><span class="hint" data-hint></span><button class="btn btn-p" type="button" data-complete="l4">Darsni yakunlash · +30 XP</button></div>
         </div>
@@ -256,7 +312,7 @@
   </section>
 
   <section id="artefakt">
-    
+    <div data-kvideo="res"></div>
     <h2 id="artTitle">Ilmiy pozitsiya: portfel, CV va savollar</h2>
     <p class="sub">Darslardagi javoblar va vositadan avtomatik yigʻiladi. PDF uchun “Chop etish” → “PDF sifatida saqlash”.</p>
     <div class="artifact">
@@ -291,20 +347,30 @@
     </div>
     <p class="srcs">Faktlar: <a href="https://www.mofa.go.kr/ca-en/brd/m_5231/view.do?seq=761813" target="_blank" rel="noopener">2027 GKS-U eʼloni va yoʻriqnomasi (Koreya TIV sayti, 10.09.2026)</a>; <a href="https://www.mofa.go.kr/gr-en/brd/m_6940/view.do?seq=761664" target="_blank" rel="noopener">2026 GKS-G eʼloni va yoʻriqnomasi (Koreya TIV sayti, 03.02.2026)</a>; <a href="https://www.studyinkorea.go.kr" target="_blank" rel="noopener">Study in Korea (NIIED rasmiy portali)</a>. Faktlar 31.10.2026 holatiga; har sikl yangi yoʻriqnoma bilan qayta tekshiring. Koreyscha va inglizcha matn farq qilsa, koreyscha versiya ustun.</p>
   </section>
-
+  <section id="keyingi"><div class="mv-next"><h2>Keyingi qadam</h2>
+<div class="mv-k"><b>Sizda tayyor:</b> laboratoriyaga qiymatingiz, portfel auditi va 3 ta doktorlik savoli. Vositada toʻldirilgan maydonlar: <span data-fcount></span>. II bosqich shu bilan tugadi.</div>
+<p>III bosqichda <b>M4-D Ilmiy reja</b> ochiladi. Unda shu modulda yigʻgan dalillaringizdan asosiy hujjatni yozasiz.</p>
+<ul class="mv-lock"><li>4.1 Tuzilma: Muammo → Yechim → Yangilik → Taʼsir</li><li>4.2 Muammo va adabiyotdagi boʻshliq</li><li>4.3 Metodologiya</li><li>4.4 Yangilik va taʼsir</li><li>4.5 Vaqt va resurs rejasi</li><li>4.6 Tahrir va oʻzaro tahrir</li></ul>
+<div class="mv-row"><a class="btn btn-p" href="gks-lab-o.html?m=m4-d">M4-D ga oʻtish →</a></div>
+<p class="mv-small">“1 ta bosqich” tarifida III bosqich yangi toʻlov bilan 30 kunga ochiladi. “Toʻliq dastur”da hamma modul ochiq. Trekni almashtirmoqchi boʻlsangiz, <a href="https://t.me/yordam_klab_bot" target="_blank" rel="noopener">Telegram orqali</a> yozing: admin almashtirib beradi.</p>
+<script>(function(){
+var K="kompas_gks_m3d_v1",F=["val","port","qs"];function c(){var n=(window.KG&&KG.S&&KG.S.notes)||{};if(!window.KG){try{n=(JSON.parse(localStorage.getItem(K)||"{}").notes)||{};}catch(e){}}
+var k=0;F.forEach(function(f){if(n[f]&&String(n[f]).trim())k++;});var el=document.querySelector("#keyingi [data-fcount]");if(el)el.textContent=k+" / "+F.length;}
+c();document.addEventListener("input",function(){setTimeout(c,500);});document.addEventListener("change",function(){setTimeout(c,500);});
+})();</script></div></section>
 </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <a class="btn btn-g" href="gks-lab.html">← GKS dasturi</a>
-    <a class="btn btn-p" href="gks-lab-m4-d.html">Keyingi: M4-D Ilmiy reja →</a>
+    <a class="btn btn-g" href="gks-lab-o.html?m=m2">← M2</a>
+    <a class="btn btn-p" href="#keyingi">Keyingi: M4-D →</a>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status"><img id="toastImg" src="img/3d/bulb.webp" width="160" height="160" alt=""><span id="toastT"></span></div>
 <script src="js/sfx.js"></script>
-
+<script src="js/module-video.js" defer></script>
 <script>
 (function () {
   var KEY = "kompas_gks_m3d_v1", MOD = "3-D", LXP = 30, NL = 4, FINXP = 40;
