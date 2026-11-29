@@ -12,8 +12,9 @@ const MS = (() => {
   const esc = (x) => String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
   const SEG = {
     checkout_left: 'Toʻlov sahifasida qolgan', pay_failed: 'Toʻlov oʻtmadi', m0_done: 'M0 tugadi, toʻlov yoʻq',
-    m0_stalled: 'M0 da toʻxtagan', reg_no_m0: 'Roʻyxatdan oʻtgan, M0 ochmagan', all: 'Hamma talabalar',
-    no_tg: 'Telegram ulanmaganlar', paid: 'Faol obunachilar'
+    m0_stalled: 'M0 da toʻxtagan', reg_no_m0: 'Roʻyxatdan oʻtgan, M0 ochmagan', all: 'Hammasi',
+    no_tg: 'Telegram ulanmaganlar', paid: 'Obunachilar', subs: 'Obunachilar',
+    free: 'Bepul (M0)', hot: 'Issiq lidlar (M0 ≥ 60%)', idle: 'Boshlamaganlar', soon: 'Tugayotgan (7 kun)', expired: 'Muddati tugagan'
   }
   const KIND = {
     payment_user: 'Toʻlov tasdigʻi', expiry_3d: 'Obuna tugashiga 3 kun', expiry_0d: 'Obuna tugadi',
@@ -33,6 +34,20 @@ const MS = (() => {
     docs: 'Hujjat tayyorlayapti', other: 'Boshqa', card: 'Karta yoki SMS', mind: 'Fikridan qaytdi'
   }
   const TPL = {
+    all: { kind: 'marketing', channel: 'email', subject: 'Kompas Labda yangilik',
+      body: 'Salom, {ism}!\n\n[Bir jumla: nima oʻzgardi va kimga foydali.]\nBatafsil: https://www.kompaslab.uz/\n\nXat qisqa, chunki uzun xatni oʻzimiz ham oxirigacha oʻqimaymiz.' },
+    paid: { kind: 'service', channel: 'email', subject: 'Dasturingiz qayerda turibdi?',
+      body: 'Salom, {ism}!\n\nObunangiz faol, ochilgan modullar kabinetingizda turibdi. Qaysi darsda toʻxtaganingiz u yerda belgilangan, davom etish uchun bitta tugmani bosasiz.\nhttps://www.kompaslab.uz/dashboard.html\n\nBiror dars tushunarsiz boʻlsa, botga yozing: https://t.me/yordam_klab_bot' },
+    free: { kind: 'marketing', channel: 'email', subject: 'M0 dan keyingi qadam',
+      body: 'Salom, {ism}!\n\nMaʼlumot koʻp, lekin aniq muddat va reja boʻlmasa, ariza tayyorlash choʻzilib ketadi. M0 bepul: oxirida sizning muddatingiz va tayyorgarlik darajangiz boʻyicha bosqichma-bosqich reja chiqadi. M0 ni tugatgan boʻlsangiz, rejaning I bosqichi "1 ta bosqich" tarifi bilan ochiladi.\n\nKabinet: https://www.kompaslab.uz/dashboard.html\nNarxlar: https://www.kompaslab.uz/narxlar.html\n\nBepul M0 ni ochmaslik choyxonaga kirib, faqat suv ichib chiqqanday gap.' },
+    hot: { kind: 'marketing', channel: 'email', subject: 'Rejangizga oxirgi qadam qoldi',
+      body: 'Salom, {ism}!\n\nM0 ning katta qismini oʻtgansiz. Yakun sahifasida tayyorgarlik darajangiz, ariza kalendaringiz va I bosqich darslari turibdi.\nYakun sahifasi sizni anchadan beri kutyapti, xafa boʻlmasin.\n\nKeyingi qadam uchun "1 ta bosqich" tarifi yetadi: u 30 kunga I bosqich modullarini ochadi.\nKabinet: https://www.kompaslab.uz/dashboard.html\nNarxlar: https://www.kompaslab.uz/narxlar.html' },
+    idle: { kind: 'marketing', channel: 'email', subject: 'Qayerdan boshlaysiz?',
+      body: 'Salom, {ism}!\n\nHisob ochgansiz, lekin hali birorta dasturni boshlamagansiz. Qaysi biri sizga mos ekanini bilmasangiz, M0 dan boshlang: u bepul, natijada keyingi qadamingiz chiqadi.\nhttps://www.kompaslab.uz/dashboard.html\n\nBoshlash uchun dushanbani kutmang, bugungi kun ham yomon emas.' },
+    soon: { kind: 'service', channel: 'email', subject: 'Obunangiz muddati tugayapti',
+      body: 'Salom, {ism}!\n\nObunangiz 7 kun ichida tugaydi, aniq sana kabinetingizda yozilgan. Muddat tugagach ochilgan modullar yopiladi, javoblaringiz esa hisobingizda saqlanib qoladi.\n\n"1 ta bosqich" tarifida yangi toʻlov navbatdagi bosqichni ochadi va toʻlov kunidan 30 kun hisoblanadi. Eski muddatdan qolgan kunlar qoʻshilmaydi, shuning uchun toʻlovni muddat tugagan kuni qilsangiz, bir kun ham yoʻqotmaysiz.\nhttps://www.kompaslab.uz/dashboard.html' },
+    expired: { kind: 'marketing', channel: 'email', subject: 'Javoblaringiz joyida turibdi',
+      body: 'Salom, {ism}!\n\nObunangiz muddati tugadi va modullar yopildi. Yozgan javoblaringiz hisobingizda saqlanib turibdi: qayta ochsangiz, toʻxtagan joyingizdan davom etasiz.\nQayta ochish: https://www.kompaslab.uz/narxlar.html\n\nHozir kerak boʻlmasa, hech narsa qilishingiz shart emas.' },
     no_tg: { kind: 'service', channel: 'email', subject: 'Kompas Lab xabarlari Telegramda',
       body: 'Salom, {ism}!\n\nKompas Lab hisobingizni Telegram botga ulasangiz, toʻlov, obuna muddati va savollaringizga javob shu yerga keladi. Ulash bir daqiqa oladi: kabinetdagi "Telegramni ulash" tugmasi.\nhttps://www.kompaslab.uz/dashboard.html\n\nUlamasangiz ham hammasi saytda ishlayveradi.' },
     m0_stalled: { kind: 'marketing', channel: 'both', subject: 'M0 siz toʻxtagan joyda turibdi',
@@ -222,7 +237,9 @@ const MS = (() => {
   // ── Yuborish ──
   async function send(b) {
     const labs = ((await supabase.from('courses').select('slug,title,status').eq('status', 'active')).data || []).filter((c) => c.slug !== 'test-lab')
-    const segOpts = ['all', 'no_tg', 'reg_no_m0', 'm0_stalled', 'm0_done', 'checkout_left', 'paid'].map((k) => `<option value="${k}">${SEG[k]}</option>`).join('')
+    const o = (k) => `<option value="${k}">${SEG[k]}</option>`
+    const segOpts = `<optgroup label="Foydalanuvchilar filtri">${['all', 'paid', 'free', 'hot', 'idle', 'soon', 'expired'].map(o).join('')}</optgroup>`
+      + `<optgroup label="Voronka">${['reg_no_m0', 'm0_stalled', 'm0_done', 'checkout_left', 'no_tg'].map(o).join('')}</optgroup>`
       + labs.map((c) => `<option value="lab:${esc(c.slug)}">M0 ochganlar: ${esc(c.title || c.slug)}</option>`).join('')
     b.innerHTML = `<div class="ch"><h2>Xabar yuborish</h2></div>
       <details class="ms-note"><summary>ⓘ Qoidalar</summary>
@@ -245,7 +262,8 @@ const MS = (() => {
       <div class="ms-prev" id="msPrev"></div>
       <div class="ch" style="border-top:1px solid var(--border)"><h2>Yuborilgan eʼlonlar</h2></div>
       <div id="msBc"></div>`
-    tpl(); prev(); bcList()
+    if (preSeg && $('msSeg').querySelector(`option[value="${preSeg}"]`)) { $('msSeg').value = preSeg; preSeg = null; tpl(true) } else tpl()
+    prev(); bcList()
   }
   function tpl(force) {
     const t = TPL[$('msSeg').value]
@@ -381,7 +399,8 @@ const MS = (() => {
   // Menyu belgisi sahifa ochilishida
   setTimeout(() => { supabase.rpc('kompas_admin_msg_overview').then(({ data }) => { const p = $('pMsg'); if (p && data) p.textContent = (data.cards || 0) + (data.checkouts7 || 0) }) }, 1500)
 
-  function preset(t) { tab = t }
+  let preSeg = null
+  function preset(t, seg) { tab = t; preSeg = seg || null }
 
   return { open, preset, go, qsend, qcopy, qmark, tpl, prev, go2, hf, job, adm, unb }
 })()

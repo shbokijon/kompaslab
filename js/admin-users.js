@@ -193,8 +193,11 @@
       var n = all.filter(function (r) { return match(r, f[0]); }).length;
       if (f[0] === 'sus' && !n && _flt !== 'sus') return '';
       return '<button type="button" class="chip' + (_flt === f[0] ? ' on' : '') + '" data-f="' + f[0] + '">' + f[1] + ' <b>' + n + '</b></button>';
-    }).join('');
-    box.querySelectorAll('.chip').forEach(function (b) { b.addEventListener('click', function () { _flt = b.getAttribute('data-f'); window.renderRegs(); }); });
+    }).join('')
+      + (_flt !== 'sus' && typeof MS !== 'undefined' ? '<button type="button" class="chip" data-mail="1" title="Xabarlar → Yuborish: shu filtr va andoza bilan">✉ Shu guruhga xabar</button>' : '');
+    var mb = box.querySelector('[data-mail]');
+    if (mb) mb.addEventListener('click', function () { MS.preset('send', _flt === 'subs' ? 'paid' : _flt); nav('announce', document.getElementById('msNav')); });
+    box.querySelectorAll('.chip:not([data-mail])').forEach(function (b) { b.addEventListener('click', function () { _flt = b.getAttribute('data-f'); window.renderRegs(); }); });
   }
 
   function courseCell(r) {
