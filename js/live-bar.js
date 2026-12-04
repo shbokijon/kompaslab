@@ -35,6 +35,8 @@
     ".klb-c:focus-visible{outline:2px solid #e9a27a;outline-offset:2px}" +
     // Aloqa (2026-11-13): email, Telegram, Instagram — panelning oʻng tomoni
     ".klb-st{display:flex;align-items:center;gap:inherit;margin:0 auto;flex:none}" +
+    // Keng ekranda panel sahifa konteyneri (--kl-wrap, css/kompas-ui.css) bilan bir chiziqda (2026-12-04)
+    "@media(min-width:1180px){.klb{display:grid;grid-template-columns:1fr auto 1fr;padding:0 max(10px,calc((100% - var(--kl-wrap,1120px))/2 + 20px))}.klb-st{grid-column:2;margin:0}.klb-k{grid-column:3;justify-self:end;margin:0}}" +
     ".klb-k{display:flex;align-items:center;gap:6px;flex:none;margin-left:auto;padding-left:6px}" +
     ".klb-kl{color:rgba(255,255,255,.75);font-size:13px;font-weight:700;margin-right:2px}" +
     ".klb-a{display:inline-flex;align-items:center;gap:6px;height:30px;min-width:30px;justify-content:center;padding:0 8px;border-radius:99px;color:#fff;text-decoration:none;font-size:13px;font-weight:700;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.2);transition:background .15s}" +

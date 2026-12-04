@@ -140,6 +140,8 @@
     var css = getComputedStyle(root);
     function tok(n, d) { return css.getPropertyValue(n).trim() || d; }
     var C = { land: tok("--kg-land", "#2d4a3e"), sea: tok("--kg-sea", "#e8f0ec"), arc: tok("--kg-arc", "#c4622d"), dim: tok("--kg-dim", "#9fb3aa"), night: tok("--kg-night", "#6f7f99") };
+    // Tungi rejim almashsa ranglar qayta olinadi (2026-12-04)
+    try { new MutationObserver(function () { css = getComputedStyle(root); C.land = tok("--kg-land", "#2d4a3e"); C.sea = tok("--kg-sea", "#e8f0ec"); C.arc = tok("--kg-arc", "#c4622d"); C.dim = tok("--kg-dim", "#9fb3aa"); C.night = tok("--kg-night", "#6f7f99"); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] }); } catch (e) {}
     var W = 0, H = 0, r0 = 0, r = 0, dpr = 1, lon0 = 40, lat0 = 30, zoom = 1, zt = 1, sel = null, t0 = performance.now(), running = false, raf = 0, drag = null, pinch = null, idleAt = 0, target = null, D = null;
     var destIdx = {}, pointers = {};
     var sp0 = 0, cp0 = 0, sun = sunPos(), sunAt = 0;
@@ -165,7 +167,7 @@
       return [Math.atan2(z, Math.sqrt(x * x + y * y)), Math.atan2(y, x), h];
     }
     function label(txt, x, y, size, weight, color) {
-      ctx.font = weight + " " + size + "px Outfit, sans-serif"; ctx.lineWidth = 3; ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.strokeText(txt, x, y); ctx.fillStyle = color; ctx.fillText(txt, x, y);
+      ctx.font = weight + " " + size + "px Outfit, sans-serif"; ctx.lineWidth = 3; ctx.strokeStyle = document.documentElement.getAttribute("data-theme") === "dark" ? "rgba(15,21,18,.9)" : "rgba(255,255,255,.85)"; ctx.strokeText(txt, x, y); ctx.fillStyle = color; ctx.fillText(txt, x, y);
     }
     // Joriy qatlamdagi qiymat (°C) va iqlim saralashiga mosligi; i — PTS indeksi
     function val(i) {

@@ -150,6 +150,10 @@ def process_rules(rules, out, varsout):
     for r in rules:
         if r.type == "qualified-rule":
             sel = tinycss2.serialize(r.prelude).strip()
+            # Qoʻlda yozilgan tungi qoidalar (2026-12-04): qayta "aylantirilmaydi".
+            # Avval html[data-theme="dark"] body .btn-p dagi toʻq matn yana ochiq rangga
+            # oʻgirilib, yashil tugmada oq-yashil yozuv chiqardi (Kabinet, Boshlash).
+            if "data-theme" in sel: continue
             decls = tinycss2.parse_declaration_list(r.content, skip_whitespace=True, skip_comments=True)
             new = []
             for d in decls:
@@ -252,11 +256,16 @@ html[data-theme="dark"] footer{background:#0a0f0c}
 html[data-theme="dark"] img.i3d,html[data-theme="dark"] .st-i{filter:none}
 html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background-color:var(--surface);color:var(--text);border-color:var(--border)}
 html[data-theme="dark"] ::placeholder{color:var(--muted2)}
-html[data-theme="dark"] #globus canvas{filter:brightness(.8) contrast(1.05)}
+html[data-theme="dark"] .kglobe{--kg-land:#8fc4a8;--kg-sea:#1a2a23;--kg-dim:#5d7a6d;--kg-night:#0b1210}
 html[data-theme="dark"] .k4x-trav circle:first-child{fill:#f4f3ef}
 html[data-theme="dark"] .k4x-bg{background-image:radial-gradient(circle at 1px 1px,rgba(159,208,182,.14) 1px,transparent 1.6px),radial-gradient(ellipse 60% 50% at 15% 30%,rgba(159,208,182,.06),transparent 70%),radial-gradient(ellipse 50% 45% at 85% 70%,rgba(224,135,79,.07),transparent 70%)}
 html[data-theme="dark"] .k4x-s.on:not(.later) .k4x-dot{background:#2d4a3e;color:#fff}
 html[data-theme="dark"] .nav .kl-tabs a.kl-ico span{color:#10201a}
+html[data-theme="dark"] body .dark .btn-p,html[data-theme="dark"] body .kl-lock .btn-p,html[data-theme="dark"] body .decide .btn-p{background:var(--accent,#9fd0b6);color:#10201a}
+html[data-theme="dark"] body .dark .btn-p:hover,html[data-theme="dark"] body .kl-lock .btn-p:hover,html[data-theme="dark"] body .decide .btn-p:hover{background:var(--accent-h,#bfe3cf)}
+html[data-theme="dark"] .kl-ph button.phase[aria-pressed="true"] small{color:#e9c977}
+html[data-theme="dark"] .mx-layer[aria-pressed="true"],html[data-theme="dark"] .mx-chip[aria-pressed="true"],html[data-theme="dark"] .mx-zoom button[aria-pressed="true"]{color:#10201a}
+html[data-theme="dark"] .kl-info.kl-title,html[data-theme="dark"] .pay-status .kl-info{background:none;border:0}
 .kl-theme{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;border:1px solid var(--border,#e0e8e2);background:var(--surface,#fff);color:var(--text,#1a2e26);cursor:pointer;font-size:16px;line-height:1;flex:none;padding:0}
 .kl-theme:hover{border-color:var(--accent,#2d4a3e)}
 .kl-theme svg{width:18px;height:18px}

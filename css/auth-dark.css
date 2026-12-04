@@ -1,0 +1,10 @@
+/* Kirish sahifalari uchun tungi rejim (2026-12-04, asoschi: "dark mode da ranglar yaxshi emas").
+   login, register, reset-password, tg-callback kompas-ui.css ni yuklamaydi; mavzuni
+   js/theme-init.js qoʻyadi (saytdagi "kompas_theme" tanlovi yoki tizim sozlamasi).
+   Urgʻu rangi (--accent) ochiq yashil; undagi tugmalar toʻq yozuvli; chap panel toʻq yashil. */
+html[data-theme="dark"]{color-scheme:dark;--bg:#0f1512;--surface:#17201b;--border:#2a3731;--text:#e5ece7;--muted:#a2b4aa;--accent:#9fd0b6;--accent-hover:#bfe3cf;--accent-light:#1c2b24;--green:#6fcf9a;--green-light:#15291e;--red:#f19a90;--red-light:#2e1816;--gold:#d9b65a;--gold-light:#2a2412}
+html[data-theme="dark"] .nav,html[data-theme="dark"] .right-panel{background:var(--surface)}
+html[data-theme="dark"] .field-input,html[data-theme="dark"] .phone-group,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background-color:var(--bg);color:var(--text);border-color:var(--border)}
+html[data-theme="dark"] .field-input:focus,html[data-theme="dark"] .phone-group:focus-within{background:var(--bg);border-color:#9fd0b6;box-shadow:0 0 0 3px rgba(159,208,182,.15)}
+html[data-theme="dark"] .left-panel{background:#16261f}
+html[data-theme="dark"] .btn-submit,html[data-theme="dark"] .btn-next,html[data-theme="dark"] .btn-tg,html[data-theme="dark"] .ps-dot.active,html[data-theme="dark"] .sp-avatar,html[data-theme="dark"] .nav-logo-mark{color:#10201a}
