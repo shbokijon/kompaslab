@@ -512,12 +512,15 @@ function togglePwd(id, btn) {
   btn.textContent = inp.type === 'password' ? '👁' : '🙈'
 }
 
+// Xato turi: 'srv' (server 5xx, masalan xat yuborilmadi), 'net' (internet), '' (boshqa)
+function authErrKind(e){if(!e)return'';var s=e.status||0,n=e.name||'',m=e.message||'';if(s>=500)return'srv';if(!s&&(/Fetch|Network/i.test(n)||/fetch|network|Load failed/i.test(m)))return'net';return''}
+
 // ─── TASDIQLASH XATINI QAYTA YUBORISH ─────────────────
 async function resendConfirm(b) {
   if (!regEmail) return
   b.disabled = true; b.textContent = 'Yuborilmoqda...'
   const { error } = await supabase.auth.resend({ type: 'signup', email: regEmail, options: { emailRedirectTo: `${APP_CONFIG.baseUrl}/${APP_CONFIG.routes.dashboard}` } })
-  b.textContent = error ? 'Bir necha daqiqadan keyin urinib koʻring' : 'Yangi kod yuborildi ✓'
+  b.textContent = error ? (authErrKind(error) === 'srv' ? "Texnik nosozlik, t.me/yordam_klab_bot ga yozing" : 'Bir necha daqiqadan keyin urinib koʻring') : 'Yangi kod yuborildi ✓'
   setTimeout(() => { b.disabled = false; b.textContent = 'Yangi kod yuborish' }, 60000)
 }
 // ─── KOD BILAN TASDIQLASH (OTP) ───────────────────────
@@ -668,13 +671,16 @@ async function handleRegister() {
     if (error) {
       const msgs = {
         'User already registered':      'Bu email allaqachon roʻyxatdan oʻtgan. Kiring yoki parolni tiklang.',
-        'Password should be at least 6 characters': 'Parol kamida 6 belgi bo\'lishi kerak.',
-        'Invalid email':                'Email manzil noto\'g\'ri.',
-        'Signup is disabled':           'Ro\'yxatdan o\'tish vaqtincha o\'chirilgan.',
+        'Password should be at least 6 characters': "Parol kamida 6 belgi boʻlishi kerak.",
+        'Invalid email':                "Email manzil notoʻgʻri.",
+        'Signup is disabled':           "Roʻyxatdan oʻtish vaqtincha oʻchirilgan.",
       }
       document.getElementById('errorAlert').classList.add('show')
       document.getElementById('errorMsg').textContent =
-        msgs[error.message] || (/rate|seconds/i.test(error.message) ? 'Juda koʻp urinish. Bir necha daqiqadan keyin qayta urinib koʻring.' : 'Hisob yaratib boʻlmadi. Internetni tekshirib, qayta urinib koʻring.')
+        msgs[error.message] || (/rate|seconds/i.test(error.message) ? 'Juda koʻp urinish. Bir necha daqiqadan keyin qayta urinib koʻring.'
+          : authErrKind(error) === 'srv' ? "Bizning tomonda texnik nosozlik boʻldi, siz hech narsani notoʻgʻri qilmadingiz. Bir necha daqiqadan keyin qayta urinib koʻring yoki t.me/yordam_klab_bot ga yozing."
+          : authErrKind(error) === 'net' ? "Internetga ulanib boʻlmadi. Aloqani tekshirib, qayta urinib koʻring."
+          : "Hisob yaratib boʻlmadi. Qayta urinib koʻring. Muammo qolsa, t.me/yordam_klab_bot ga yozing.")
       btn.disabled = false
       btn.innerHTML = '<span>Hisob yaratish</span>'
       return
@@ -690,7 +696,7 @@ async function handleRegister() {
 
   } catch(err) {
     document.getElementById('errorAlert').classList.add('show')
-    document.getElementById('errorMsg').textContent = 'Xatolik: ' + err.message
+    document.getElementById('errorMsg').textContent = "Internetga ulanib boʻlmadi. Aloqani tekshirib, qayta urinib koʻring."
     btn.disabled = false
     btn.innerHTML = '<span>Hisob yaratish</span>'
   }
