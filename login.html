@@ -97,6 +97,9 @@ body{font-family:'Outfit','IBM Plex Sans',sans-serif;background:var(--bg);color:
 .btn-submit:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
 
 /* DIVIDER */
+.btn-tg{width:100%;padding:14px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:800;font-family:'Outfit','IBM Plex Sans',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .2s;}
+.btn-tg:hover{background:var(--accent-hover);transform:translateY(-1px);}
+.btn-tg:disabled{opacity:.6;cursor:not-allowed;transform:none;}
 .or-divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--muted);font-size:13px;}
 .or-divider::before,.or-divider::after{content:'';flex:1;height:1px;background:var(--border);}
 
@@ -201,6 +204,12 @@ body{font-family:'Outfit','IBM Plex Sans',sans-serif;background:var(--bg);color:
         <div class="field-error" id="otpError">Kod notoʻgʻri yoki eskirgan. "Xatni qayta yuborish" ni bosing.</div>
       </div>
 
+      <!-- Telegram orqali kirish (2026-12-04, js/tg-login.js; sirlar qoʻyilmaguncha yashirin) -->
+      <div id="tgBox" hidden>
+        <button type="button" class="btn-tg" id="tgBtn"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.2 4.4 2.9 11.5c-.9.4-.9 1.6.1 1.9l4.6 1.4 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 4.7 3.5c.7.5 1.7.1 1.9-.7L23 5.8c.2-1-.8-1.8-1.8-1.4Z"/><path d="m7.6 14.8 9.9-6.9"/></svg><span>Telegram orqali kirish</span></button>
+        <div class="or-divider">yoki email bilan</div>
+      </div>
+
       <form id="loginForm" onsubmit="handleLogin(event)">
 
         <div class="field">
@@ -260,6 +269,7 @@ body{font-family:'Outfit','IBM Plex Sans',sans-serif;background:var(--bg);color:
 
 <!-- ── SUPABASE SDK ── -->
 <script src="js/utm.js"></script>
+<script src="js/tg-login.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 // ─── SUPABASE INIT (inline) ───────────────────────────────────
@@ -423,6 +433,31 @@ async function handleLogin(e) {
     btn.innerHTML = '<span id="btnText">Kirish</span><span>→</span>'
   }
 }
+
+// ─── TELEGRAM ORQALI KIRISH (2026-12-04) ───────────────
+// Hisob yoʻq boʻlsa, tg-callback rozilik soʻraydi va roʻyxatdan oʻtkazadi.
+function kompasPeekReturn() {
+  var to = null
+  try { to = sessionStorage.getItem('returnTo') } catch (e) {}
+  if (!to) { try { var o = JSON.parse(localStorage.getItem('kompas_return') || 'null'); if (o && Date.now() - o.at < 7 * 86400000) to = o.to } catch (e) {} }
+  to = (to || '').replace(/^\/+/, '')
+  return /^[a-z0-9-]+(\.html)?([?#].*)?$/i.test(to) ? to : ''
+}
+document.addEventListener('DOMContentLoaded', async () => {
+  if (!window.KompasTgLogin) return
+  if (!(await KompasTgLogin.config())) return
+  document.getElementById('tgBox').hidden = false
+  document.getElementById('tgBtn').addEventListener('click', async (e) => {
+    const b = e.currentTarget
+    b.disabled = true
+    try { await KompasTgLogin.start({ consent: false, next: kompasPeekReturn() }) }
+    catch (err) {
+      b.disabled = false
+      document.getElementById('errorAlert').classList.add('show')
+      document.getElementById('errorMsg').textContent = "Telegram orqali kirish hozir ishlamayapti. Email bilan kiring."
+    }
+  })
+})
 </script>
 
 </body>

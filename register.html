@@ -105,6 +105,17 @@ body{font-family:'Outfit','IBM Plex Sans',sans-serif;background:var(--bg);color:
 .pwd-label{font-size:11px;color:var(--muted);}
 
 /* TERMS */
+.tg-box{margin-bottom:8px;}
+.btn-tg{width:100%;padding:14px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:800;font-family:'Outfit','IBM Plex Sans',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .2s;}
+.btn-tg:hover{background:var(--accent-hover);transform:translateY(-1px);box-shadow:0 4px 16px rgba(45,74,62,.25);}
+.btn-tg:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+.tg-hint{font-size:12px;color:var(--muted);text-align:center;margin:8px 0 14px;}
+.tg-box .terms-wrap{margin-bottom:0;}
+.or-divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--muted);font-size:13px;}
+.or-divider::before,.or-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.email-toggle{display:block;width:100%;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:10px;padding:12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;}
+.email-toggle[hidden],.or-divider[hidden]{display:none;}
+.email-toggle:hover{border-color:var(--accent);color:var(--accent);}
 .terms-wrap{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:16px;}
 .terms-check{display:flex;align-items:flex-start;gap:10px;font-size:12px;color:var(--muted);}
 .terms-check input{margin-top:2px;accent-color:var(--accent);flex-shrink:0;}
@@ -183,7 +194,7 @@ body{font-family:'Outfit','IBM Plex Sans',sans-serif;background:var(--bg);color:
           <div class="step-num">1</div>
           <div class="step-content">
             <div class="step-title">Hisob yarating</div>
-            <div class="step-desc">Email va parol bilan</div>
+            <div class="step-desc">Telegram orqali bir bosishda yoki email bilan</div>
           </div>
         </div>
         <div class="step">
@@ -197,7 +208,7 @@ body{font-family:'Outfit','IBM Plex Sans',sans-serif;background:var(--bg);color:
           <div class="step-num">3</div>
           <div class="step-content">
             <div class="step-title">Obunani tanlang</div>
-            <div class="step-desc">Oylik yoki 6 oylik, Click orqali toʻlanadi</div>
+            <div class="step-desc">1 ta bosqich yoki toʻliq dastur, Click orqali toʻlanadi</div>
           </div>
         </div>
       </div>
@@ -219,21 +230,35 @@ body{font-family:'Outfit','IBM Plex Sans',sans-serif;background:var(--bg);color:
         <a href="login.html">Kiring →</a>
       </p>
 
+      <div class="alert error" id="tgAlert" role="alert">
+        <span>⚠️</span><span id="tgMsg"></span>
+      </div>
+
+      <!-- ─── TELEGRAM (2026-12-04, js/tg-login.js; sirlar qoʻyilmaguncha yashirin) ─── -->
+      <div class="tg-box" id="tgBox" hidden>
+        <button type="button" class="btn-tg" id="tgBtn"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.2 4.4 2.9 11.5c-.9.4-.9 1.6.1 1.9l4.6 1.4 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 4.7 3.5c.7.5 1.7.1 1.9-.7L23 5.8c.2-1-.8-1.8-1.8-1.4Z"/><path d="m7.6 14.8 9.9-6.9"/></svg><span>Telegram orqali roʻyxatdan oʻtish</span></button>
+        <div class="tg-hint">Ism va telefon raqamingiz Telegramdan olinadi, parol kerak emas.</div>
+        <div class="terms-wrap">
+          <label class="terms-check">
+            <input type="checkbox" id="tgTerms">
+            <span>18 yoshgacha boʻlsam, ota-onam yoki vasiyim roziligi bor. Ismim, telefonim va Telegram hisobim Kompas Lab xizmatini koʻrsatish va men bilan bogʻlanish uchun <a href="maxfiylik.html" target="_blank">maxfiylik siyosatiga</a> muvofiq saqlanishiga roziman.</span>
+          </label>
+        </div>
+        <div class="or-divider" id="orDiv">yoki</div>
+        <button type="button" class="email-toggle" id="emailToggle">Email bilan roʻyxatdan oʻtish</button>
+      </div>
+
+      <div id="emailWrap">
       <!-- PROGRESS STEPS -->
       <div class="progress-steps" id="progressSteps">
         <div class="ps-step">
           <div class="ps-dot active" id="dot1">1</div>
-          <div class="ps-label active" id="lbl1">Shaxsiy</div>
+          <div class="ps-label active" id="lbl1">Hisob</div>
         </div>
         <div class="ps-line" id="line1"></div>
         <div class="ps-step">
           <div class="ps-dot" id="dot2">2</div>
-          <div class="ps-label" id="lbl2">Hisob</div>
-        </div>
-        <div class="ps-line" id="line2"></div>
-        <div class="ps-step">
-          <div class="ps-dot" id="dot3">3</div>
-          <div class="ps-label" id="lbl3">Tasdiqlash</div>
+          <div class="ps-label" id="lbl2">Tasdiqlash</div>
         </div>
       </div>
 
@@ -241,7 +266,7 @@ body{font-family:'Outfit','IBM Plex Sans',sans-serif;background:var(--bg);color:
         <span>⚠️</span><span id="errorMsg">Xatolik yuz berdi</span>
       </div>
 
-      <!-- ─── STEP 1: SHAXSIY MA'LUMOTLAR ─── -->
+      <!-- ─── STEP 1: HISOB (2026-12-04: bitta qadam, 5 maydon) ─── -->
       <div class="form-step active" id="step1">
         <div class="field-row">
           <div class="field">
@@ -267,43 +292,6 @@ body{font-family:'Outfit','IBM Plex Sans',sans-serif;background:var(--bg);color:
         </div>
 
         <div class="field">
-          <label class="field-label" for="education">Taʼlim darajasi</label>
-          <select id="education" class="field-select">
-            <option value="">Tanlang...</option>
-            <option value="school">Maktab, litsey yoki kollej</option>
-            <option value="bachelor">Bakalavr (hozir oʻqimoqdaman)</option>
-            <option value="bachelor_done">Bakalavr (bitirganman)</option>
-            <option value="master">Magistratura</option>
-            <option value="phd">Doktorantura</option>
-            <option value="other">Boshqa</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label class="field-label" for="goal">Maqsad</label>
-          <select id="goal" class="field-select">
-            <option value="">Tanlang...</option>
-            <option value="bachelor">Xorijda bakalavriat</option>
-            <option value="masters">Xorijda magistratura (MSc/MA)</option>
-            <option value="phd">PhD qabul (xorij)</option>
-            <option value="grant">Davlat stipendiyasi (GKS, DAAD va boshqalar)</option>
-            <option value="research">Tadqiqot tajribasi (Research)</option>
-            <option value="work">Xorijda rasmiy ish</option>
-            <option value="business">Oʻqish bilan birga biznes</option>
-            <option value="multiple">Bir nechtasi</option>
-          </select>
-        </div>
-
-        <div class="btn-row">
-          <button class="btn-next" onclick="goStep2()">
-            Davom etish <span>→</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- ─── STEP 2: HISOB MA'LUMOTLARI ─── -->
-      <div class="form-step" id="step2">
-        <div class="field">
           <label class="field-label" for="email">Email manzil *</label>
           <input type="email" id="email" class="field-input" placeholder="example@gmail.com" autocomplete="email" required>
           <div class="field-error" id="emailError">Email notoʻgʻri formatda</div>
@@ -327,15 +315,6 @@ body{font-family:'Outfit','IBM Plex Sans',sans-serif;background:var(--bg);color:
           <div class="field-error" id="passwordError">Kamida 8 ta belgi, 1 raqam boʻlishi kerak</div>
         </div>
 
-        <div class="field">
-          <label class="field-label" for="confirmPassword">Parolni tasdiqlang *</label>
-          <div class="field-input-wrap">
-            <input type="password" id="confirmPassword" class="field-input" placeholder="Parolni qayta kiriting" autocomplete="new-password" required>
-            <button type="button" class="field-eye" onclick="togglePwd('confirmPassword',this)">👁</button>
-          </div>
-          <div class="field-error" id="confirmError">Parollar mos kelmadi</div>
-        </div>
-
         <div class="terms-wrap">
           <label class="terms-check">
             <input type="checkbox" id="termsCheck">
@@ -351,7 +330,6 @@ body{font-family:'Outfit','IBM Plex Sans',sans-serif;background:var(--bg);color:
         </div>
 
         <div class="btn-row">
-          <button class="btn-back" onclick="goStep1()">← Orqaga</button>
           <button class="btn-next" onclick="handleRegister()" id="registerBtn">
             <span id="regBtnText">Hisob yaratish</span>
           </button>
@@ -383,6 +361,8 @@ body{font-family:'Outfit','IBM Plex Sans',sans-serif;background:var(--bg);color:
           </div>
         </div>
       </div>
+
+      </div><!-- /emailWrap -->
 
       <!-- ─── STEP 4: TELEGRAM BOT (2026-11-12, js/tg-link.js) ─── -->
       <div class="form-step" id="step4">
@@ -424,6 +404,7 @@ const APP_CONFIG = {
 </script>
 <script src="js/auth.js"></script>
 <script src="js/tg-link.js"></script>
+<script src="js/tg-login.js"></script>
 <script>
 // ─── SESSION CHECK ── Allaqachon kirgan bo'lsa → dashboard
 document.addEventListener('DOMContentLoaded', () => {
@@ -438,20 +419,18 @@ let regMkt = false
 function goStep(n) {
   document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'))
   document.getElementById('step' + n).classList.add('active')
-
-  for (let i = 1; i <= 3; i++) {
+  // Qadam → nuqta: 1 Hisob, 3 Tasdiqlash, 4 (Telegram bot) hammasi tayyor
+  const pos = n === 1 ? 1 : n === 3 ? 2 : 3
+  for (let i = 1; i <= 2; i++) {
     const dot = document.getElementById('dot' + i)
     const lbl = document.getElementById('lbl' + i)
     dot.classList.remove('active','done')
     lbl.classList.remove('active')
-    if (i < n) { dot.classList.add('done'); dot.textContent = '✓'; }
-    else if (i === n) { dot.classList.add('active'); dot.textContent = i; lbl.classList.add('active'); }
+    if (i < pos) { dot.classList.add('done'); dot.textContent = '✓'; }
+    else if (i === pos) { dot.classList.add('active'); dot.textContent = i; lbl.classList.add('active'); }
     else { dot.textContent = i; }
   }
-  for (let i = 1; i <= 2; i++) {
-    const line = document.getElementById('line' + i)
-    line.classList.toggle('done', i < n)
-  }
+  document.getElementById('line1').classList.toggle('done', pos > 1)
   currentStep = n
   document.getElementById('errorAlert').classList.remove('show')
 }
@@ -473,27 +452,12 @@ function clearAll() {
   document.getElementById('errorAlert').classList.remove('show')
 }
 
-// ─── STEP 1 → 2 ────────────────────────────────────
-function goStep1() { goStep(1) }
-
-function goStep2() {
-  clearAll()
-  const firstName = document.getElementById('firstName').value.trim()
-  const lastName  = document.getElementById('lastName').value.trim()
-  const phone     = document.getElementById('phone').value.trim()
-  let ok = true
-  if (!firstName) { showErr('firstName','firstNameError'); ok = false }
-  if (!lastName)  { showErr('lastName','lastNameError');  ok = false }
-  if (!KompasPhone.valid(phone)) { showErr('phone','phoneError'); ok = false }
-  if (ok) goStep(2)
-}
-
 // ─── PASSWORD STRENGTH ──────────────────────────────
 function checkPasswordStrength(pwd) {
   const bars  = [1,2,3,4].map(i => document.getElementById('bar' + i))
   const label = document.getElementById('pwdLabel')
   const colors = { 1:'#e74c3c', 2:'#e67e22', 3:'#f1c40f', 4:'#1a7a4a' }
-  const labels = { 1:'Juda zaif', 2:'Zaif', 3:'O\'rtacha', 4:'Kuchli 💪' }
+  const labels = { 1:'Juda zaif', 2:'Zaif', 3:"Oʻrtacha", 4:'Kuchli' }
   let score = 0
   if (pwd.length >= 8) score++
   if (/[A-Z]/.test(pwd)) score++
@@ -502,7 +466,7 @@ function checkPasswordStrength(pwd) {
   bars.forEach((b,i) => {
     b.style.background = i < score ? colors[score] : 'var(--border)'
   })
-  label.textContent = score ? labels[score] : 'Parol kuchini ko\'rsatadi'
+  label.textContent = score ? labels[score] : "Parol kuchini koʻrsatadi"
   label.style.color = score ? colors[score] : 'var(--muted)'
 }
 
@@ -541,7 +505,6 @@ function kompasNextAfterAuth() {
   return 'dashboard.html'
 }
 const M0_LABS = ["bachelor-lab", "master-lab", "phd-lab", "gks-lab", "usa-lab", "musofir-lab", "tadbirkor-talaba"]
-const GOAL_LAB = { bachelor: "bachelor-lab", masters: "master-lab", phd: "phd-lab", grant: "gks-lab", work: "musofir-lab", business: "tadbirkor-talaba" }
 function kompasLabFromPath(p) {
   const m = String(p || "").match(/^\/?([a-z-]+?)(?:-(?:m\d+|dastur|narxlar|savollar|test|o)\b[^/]*)?(?:\.html)?$/i)
   const s = m && m[1].toLowerCase()
@@ -556,8 +519,7 @@ function kompasStartLab() {
     const r = document.referrer ? new URL(document.referrer) : null
     if (r && r.host === location.host) { const s = kompasLabFromPath(r.pathname); if (s) return s }
   } catch (e) {}
-  const g = (document.getElementById("goal") || {}).value
-  return GOAL_LAB[g] || null
+  return null
 }
 document.addEventListener('DOMContentLoaded', () => {
   const ph = document.getElementById('phone')
@@ -623,22 +585,21 @@ async function handleRegister() {
   clearAll()
   const email     = document.getElementById('email').value.trim().toLowerCase()
   const password  = document.getElementById('password').value
-  const confirm   = document.getElementById('confirmPassword').value
   const terms     = document.getElementById('termsCheck').checked
   const mkt       = document.getElementById('mktCheck').checked
   const firstName = document.getElementById('firstName').value.trim()
   const lastName  = document.getElementById('lastName').value.trim()
   const phone     = KompasPhone.value(document.getElementById('phone').value)
-  const education = document.getElementById('education').value
-  const goal      = document.getElementById('goal').value
 
   let ok = true
+  if (!firstName) { showErr('firstName','firstNameError'); ok = false }
+  if (!lastName)  { showErr('lastName','lastNameError');  ok = false }
+  if (!KompasPhone.valid(document.getElementById('phone').value.trim())) { showErr('phone','phoneError'); ok = false }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showErr('email','emailError'); ok = false }
   if (password.length < 8 || !/[0-9]/.test(password)) { showErr('password','passwordError'); ok = false }
-  if (password !== confirm) { showErr('confirmPassword','confirmError'); ok = false }
   if (!terms) {
     document.getElementById('errorAlert').classList.add('show')
-    document.getElementById('errorMsg').textContent = 'Foydalanish shartlarini tasdiqlang'
+    document.getElementById('errorMsg').textContent = 'Roziligingizni belgilang: pastdagi birinchi katakcha'
     ok = false
   }
   if (!ok) return
@@ -658,8 +619,6 @@ async function handleRegister() {
           first_name: firstName,
           last_name:  lastName,
           phone,
-          education: education || null,
-          goal:      goal || null,
           marketing_consent:    mkt,
           marketing_consent_at: mkt ? new Date().toISOString() : null,
           utm:      (window.KompasUTM && window.KompasUTM.get()) || null,
@@ -721,6 +680,36 @@ async function handleRegister() {
     document.getElementById("liveProof").hidden = false;
   });
 })();
+
+// ─── TELEGRAM ORQALI (2026-12-04, js/tg-login.js) ──────────
+// Sirlar (TG_LOGIN_CLIENT_*) qoʻyilmaguncha config null: Telegram bloki koʻrinmaydi, email formasi ochiq.
+function tgErr(t) {
+  const a = document.getElementById('tgAlert')
+  document.getElementById('tgMsg').textContent = t
+  a.classList.toggle('show', !!t)
+}
+document.addEventListener('DOMContentLoaded', async () => {
+  if (!window.KompasTgLogin) return
+  const id = await KompasTgLogin.config()
+  if (!id) return
+  const box = document.getElementById('tgBox'), wrap = document.getElementById('emailWrap')
+  box.hidden = false
+  wrap.hidden = true
+  document.getElementById('emailToggle').addEventListener('click', () => {
+    wrap.hidden = false
+    document.getElementById('emailToggle').hidden = true
+    document.getElementById('orDiv').hidden = true
+    document.getElementById('firstName').focus()
+  })
+  document.getElementById('tgTerms').addEventListener('change', () => tgErr(''))
+  document.getElementById('tgBtn').addEventListener('click', async (e) => {
+    if (!document.getElementById('tgTerms').checked) { tgErr("Davom etish uchun roziligingizni belgilang."); return }
+    const b = e.currentTarget
+    b.disabled = true
+    try { await KompasTgLogin.start({ consent: true, next: kompasNextAfterAuth() }) }
+    catch (err) { b.disabled = false; tgErr("Telegram orqali kirish hozir ishlamayapti. Email bilan roʻyxatdan oʻting.") }
+  })
+})
 </script>
 </body>
 </html>
