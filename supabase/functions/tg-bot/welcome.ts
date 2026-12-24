@@ -31,7 +31,7 @@ const url = (path: string) => SITE + path + (path.includes("?") ? "&" : "?") + U
 
 export type Welcome = { text: string; button?: { text: string; url: string }; adminLine: string };
 
-export async function buildWelcome(sb: any, userId: string, tgUsername: string | null): Promise<Welcome> {
+export async function buildWelcome(sb: any, userId: string, tgUsername: string | null, again = false): Promise<Welcome> {
   const { data: p } = await sb.from("profiles").select("first_name, full_name").eq("id", userId).maybeSingle();
   const name = (p?.first_name || (p?.full_name ?? "").split(" ")[0] || "").trim();
   const hello = name ? `${name}, Kompas Lab botiga xush kelibsiz.` : "Kompas Lab botiga xush kelibsiz.";
@@ -65,7 +65,8 @@ export async function buildWelcome(sb: any, userId: string, tgUsername: string |
     slug = GOAL[au?.user?.user_metadata?.goal ?? ""] ?? null;
   }
 
-  const lines: string[] = [hello, "Hisobingiz ulandi.", ""];
+  // again: hisob avval ulangan, /start qayta bosilgan
+  const lines: string[] = again ? [name ? `Salom, ${name}!` : "Salom!", ""] : [hello, "Hisobingiz ulandi.", ""];
   let button: Welcome["button"];
 
   if (active) {

@@ -2,7 +2,7 @@
 //   POST /tg-bot/webhook  — Telegram update (X-Telegram-Bot-Api-Secret-Token tekshiriladi)
 //   POST /tg-bot/flush    — tg_outbox navbatini yuborish (x-kompas-flush tekshiriladi)
 //   POST /tg-bot/outreach — outreach_queue dagi yangi nomzodlarni admin chatiga karta qilib yuborish
-//   POST /tg-bot/setup    — webhookka callback_query ni yoqish (bir martalik)
+//   POST /tg-bot/setup    — webhookka callback_query ni yoqish va buyruqlar menyusi (bir martalik)
 // Deploy: verify_jwt = false (Telegram va pg_net JWT yubormaydi; haqiqiylik sirlar bilan).
 // Secrets (asoschi oʻzi kiritadi):
 //   TG_USER_BOT_TOKEN   — talabalar boti tokeni
@@ -11,11 +11,13 @@
 //   TG_FLUSH_SECRET     — Vault dagi tg_flush_secret bilan bir xil
 // Matnlar manbada amaldagi alifboda (oʻ, gʻ U+02BB; tutuq U+02BC). Yuborishda toNew() yangi alifboga oʻgiradi.
 // Botda sotuv, pullik kontent va AI yoʻq. Murojaat matnlari andoza; har biri admin tasdigʻi bilan ketadi.
+// 2026-12-24: yangi odamga dastur tanlovi (start.ts), rasm/ovoz/fayl jamoaga yetadi, /start oʻlchovi.
 // 2026-11-20: bir necha admin (tg_admins); karta, yordam soʻrovi va javoblar har adminga.
 // 2026-11-12: hisob ulanganda shaxsiy salomlashuv (welcome.ts); saytda ulash: js/tg-link.js
 // (register.html 4-qadam va dashboard.html kartasi).
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { buildWelcome } from "./welcome.ts";
+import { DEST, destReply, srcOf, START_TEXT, startKb } from "./start.ts";
 
 const USER_TOKEN = Deno.env.get("TG_USER_BOT_TOKEN") ?? "";
 const ADMIN_TOKEN = Deno.env.get("TG_ADMIN_BOT_TOKEN") ?? "";
@@ -25,6 +27,8 @@ const OWNER_CHAT = 255077744; // asoschi; tg_admins boʻsh yoki oʻqilmasa ham d
 const SITE = "https://kompaslab.uz/";
 const PRIVACY_URL = Deno.env.get("TG_PRIVACY_URL") ?? "https://kompaslab.uz/maxfiylik.html";
 const SUPPORT_LIMIT_PER_HOUR = 5;
+// Sinov bosqichi: false boʻlsa yangi /start va fayl qabul qilish faqat adminlarda ishlaydi. Hammaga: true.
+const LIVE_FOR_ALL = false;
 const WEBHOOK_URL = "https://usxpkmbjrdllnitlzdpq.supabase.co/functions/v1/tg-bot/webhook";
 
 const sb = createClient(
@@ -108,6 +112,7 @@ function safeEq(a: string, b: string): boolean {
 
 // ---------- Matnlar ----------
 const T = {
+  // Eski salom: LIVE_FOR_ALL = true boʻlgach ishlatilmaydi
   welcome:
     "Assalomu alaykum. Bu Kompas Lab boti.\n\n" +
     "Bot nima qiladi: toʻlov qabul qilinganini va obuna muddati tugashini xabar qiladi, savolingizni jamoaga yetkazadi.\n" +
@@ -124,8 +129,10 @@ const T = {
   noSubs: "Faol obuna topilmadi. M0 har dasturda bepul: " + SITE,
   help:
     "Savolingizni bitta xabarda yozing, jamoaga yetkazaman. Odatda 1–2 ish kunida javob beramiz.\n" +
+    "Xato chiqqan boʻlsa, ekran rasmini ham yuborishingiz mumkin.\n" +
     "Toʻlov boʻyicha savolda toʻlov raqamini (masalan, T12) ham yozing.",
   received: "Xabaringiz yetkazildi. Javob shu yerga keladi.",
+  badKind: "Buni jamoaga yetkaza olmayman. Matn, rasm, video, ovozli xabar yoki fayl yuboring.",
   limit: "Bir soatda koʻpi bilan 5 ta xabar yuborish mumkin. Keyinroq yozing.",
   remOff: "Muddat eslatmalari oʻchirildi. Qayta yoqish: /yoqish\nToʻlov xabarlari kelaveradi.",
   remOn: "Muddat eslatmalari yoqildi.",
@@ -150,6 +157,35 @@ async function sendLinkedWelcome(chatId: number, userId: string, username: strin
   } catch (e) {
     console.error("welcome", e instanceof Error ? e.message : e);
     await send(chatId, T.linked);
+  }
+}
+
+// ---------- Yangi odam: dastur tanlovi ----------
+// deno-lint-ignore no-explicit-any
+function sendKb(chatId: number, textSrc: string, kb: any[][]) {
+  return tg(USER_TOKEN, "sendMessage", {
+    chat_id: chatId, text: toNew(textSrc), disable_web_page_preview: true,
+    reply_markup: { inline_keyboard: kb.map((row) => row.map((b) => ({ ...b, text: toNew(b.text) }))) },
+  });
+}
+
+// Oʻlchov: bir odam bir qadamda kuniga bitta yozuv. Telegram ID yozilmaydi, faqat kalitli HMAC.
+async function track(chatId: number, step: "start" | "dest", src: string, dest?: string): Promise<void> {
+  try {
+    if (!WEBHOOK_SECRET || (await isAdmin(chatId))) return; // admin sinovi hisobga kirmaydi
+    const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(WEBHOOK_SECRET),
+      { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    const mac = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode("tgv:" + chatId)));
+    const vid = "tg_" + Array.from(mac.slice(0, 12), (b) => b.toString(16).padStart(2, "0")).join("");
+    const day = new Date().toISOString().slice(0, 10);
+    const { error } = await sb.from("conversion_events").upsert({
+      event_name: "cta_clicked", happened_at: new Date().toISOString(), visitor_id: vid, source: "server",
+      trust_level: "self_reported", course_slug: dest ? DEST[dest][2] : null,
+      properties: { place: "tg_bot", step, src }, dedup_key: `tgbot:${step}:${dest ?? "-"}:${vid}:${day}`,
+    }, { onConflict: "dedup_key", ignoreDuplicates: true });
+    if (error) console.error("track", error.message);
+  } catch (e) {
+    console.error("track", e instanceof Error ? e.message : e);
   }
 }
 
@@ -361,35 +397,72 @@ async function onCallback(cq: any): Promise<void> {
     return;
   }
 
+  // Yangi odam: d:<dastur>:<manba> tanlov, b:<manba> qayta tanlash, q savol
+  const chat = cq.message?.chat;
+  if (chat?.type === "private" && (LIVE_FOR_ALL || (await isAdmin(chat.id)))) {
+    m = /^d:([a-z]{3}):([a-z]{2,10})$/.exec(data);
+    if (m && Object.hasOwn(DEST, m[1])) {
+      const src = srcOf(m[2]);
+      const d = destReply(m[1], src);
+      await sendKb(chat.id, d.text, d.kb);
+      await ack();
+      await track(chat.id, "dest", src, m[1]);
+      return;
+    }
+    m = /^b:([a-z]{2,10})$/.exec(data);
+    if (m) { await sendKb(chat.id, "Qayerga topshirmoqchisiz?", startKb(m[1])); await ack(); return; }
+    if (data === "q") { await send(chat.id, T.help); await ack(); return; }
+  }
+
   await ack();
 }
 
 // ---------- Webhook ----------
+// Matni (caption) bilan nusxalanadigan xabar turlari
+const FILE_KINDS = ["photo", "video", "document", "voice", "audio", "animation"];
+const seenAlbums = new Set<string>(); // bitta albomga bitta "yetkazildi" javobi
+
 // deno-lint-ignore no-explicit-any
 async function onUpdate(u: any): Promise<void> {
   if (u.callback_query) { await onCallback(u.callback_query); return; }
   const m = u.message;
-  if (!m || !m.chat || typeof m.text !== "string") return;
+  if (!m || !m.chat) return;
   const chatId: number = m.chat.id;
-  const text: string = m.text.trim();
+  const isText = typeof m.text === "string";
+  if (!isText && !LIVE_FOR_ALL && !(await isAdmin(chatId))) return;
+  const isFile = FILE_KINDS.some((k) => m[k]);
+  const text: string = (isText ? m.text : m.caption ?? "").trim();
 
   // Admin javobi: admin uzatilgan xabarga "Reply" qiladi.
   if (m.reply_to_message && (await isAdmin(chatId))) {
     const { data } = await sb.from("tg_support").select("user_chat_id")
       .eq("admin_chat_id", chatId).eq("admin_message_id", m.reply_to_message.message_id).maybeSingle();
     if (data) {
-      const r = await send(data.user_chat_id, "Kompas Lab javobi:\n\n" + text);
+      if (!isText && !isFile) { await send(chatId, T.badKind); return; }
+      const r = isFile
+        ? await tg(USER_TOKEN, "copyMessage", {
+          chat_id: data.user_chat_id, from_chat_id: chatId, message_id: m.message_id,
+          caption: toNew("Kompas Lab javobi:\n\n" + text).slice(0, 1024),
+        })
+        : await send(data.user_chat_id, "Kompas Lab javobi:\n\n" + text);
       await send(chatId, r.ok ? "Yuborildi." : "Yuborilmadi: " + (r.description ?? r.status));
       return;
     }
   }
   if (m.chat.type !== "private") return;
+  if (!isText && !isFile) {
+    // Stiker, joylashuv, kontakt. Xizmat xabarlariga (pin va h.k.) javob yoʻq.
+    if (m.sticker || m.video_note || m.location || m.contact || m.poll) await send(chatId, T.badKind);
+    return;
+  }
 
   const [cmdRaw, ...rest] = text.split(/\s+/);
-  const cmd = cmdRaw.startsWith("/") ? cmdRaw.split("@")[0].toLowerCase() : "";
+  const cmd = isText && cmdRaw.startsWith("/") ? cmdRaw.split("@")[0].toLowerCase() : "";
   const arg = rest.join(" ");
 
-  const { data: link } = await sb.from("tg_links").select("user_id").eq("chat_id", chatId).maybeSingle();
+  const { data: link } = await sb.from("tg_links").select("user_id, tg_username, blocked_at").eq("chat_id", chatId).maybeSingle();
+  // Yozgan odam botni blokdan chiqargan: eslatmalar yana yetadi.
+  if (link?.blocked_at) await sb.from("tg_links").update({ blocked_at: null }).eq("chat_id", chatId);
 
   switch (cmd) {
     case "/start": {
@@ -400,6 +473,19 @@ async function onUpdate(u: any): Promise<void> {
         });
         if (!error && uid) await sendLinkedWelcome(chatId, uid as string, username);
         else await send(chatId, T.badToken);
+        return;
+      }
+      if (LIVE_FOR_ALL || (await isAdmin(chatId))) {
+        // Admin "/start sinov" yozsa, hisobi ulangan boʻlsa ham yangi odam koʻrinishini koʻradi.
+        const sinov = arg === "sinov" && (await isAdmin(chatId));
+        const src = srcOf(arg);
+        if (link && !sinov) {
+          const w = await buildWelcome(sb, link.user_id, link.tg_username, true);
+          await sendKb(chatId, w.text, w.button ? [[w.button]] : []);
+        } else {
+          await sendKb(chatId, START_TEXT, startKb(src));
+        }
+        await track(chatId, "start", src);
         return;
       }
       await send(chatId, link ? T.linked : T.welcome);
@@ -426,13 +512,14 @@ async function onUpdate(u: any): Promise<void> {
   }
   if (cmd) { await send(chatId, T.unknown); return; }
 
-  // Oddiy matn = yordam soʻrovi. Soatiga cheklov.
+  // Oddiy matn yoki fayl = yordam soʻrovi. Soatiga cheklov.
   const since = new Date(Date.now() - 3600_000).toISOString();
   const { count } = await sb.from("tg_support").select("admin_message_id", { count: "exact", head: true })
     .eq("user_chat_id", chatId).gte("created_at", since);
   // Har soʻrov har admin uchun alohida qator: soni adminlar soniga boʻlinadi.
   const nAdm = (await admins()).length || 1;
   if (Math.ceil((count ?? 0) / nAdm) >= SUPPORT_LIMIT_PER_HOUR) { await send(chatId, T.limit); return; }
+  if (isText && !text) return;
 
   let who = "Ulanmagan foydalanuvchi";
   if (link) {
@@ -445,13 +532,20 @@ async function onUpdate(u: any): Promise<void> {
   let delivered = 0;
   let r: TgResult = { ok: false, status: 0 };
   for (const aid of await admins()) {
-    r = await tg(USER_TOKEN, "sendMessage", { chat_id: aid, text: toNew(head) + text });
+    r = isFile
+      ? await tg(USER_TOKEN, "copyMessage", {
+        chat_id: aid, from_chat_id: chatId, message_id: m.message_id, caption: (toNew(head) + text).slice(0, 1024),
+      })
+      : await tg(USER_TOKEN, "sendMessage", { chat_id: aid, text: (toNew(head) + text).slice(0, 4096) });
     if (r.ok && r.result) {
       await sb.from("tg_support").insert({ admin_chat_id: aid, admin_message_id: r.result.message_id, user_chat_id: chatId });
       delivered++;
     }
   }
   if (delivered > 0) {
+    const album = m.media_group_id ? `${chatId}:${m.media_group_id}` : "";
+    if (album && seenAlbums.has(album)) return;
+    if (album) { if (seenAlbums.size > 200) seenAlbums.clear(); seenAlbums.add(album); }
     await send(chatId, T.received);
   } else {
     console.error("support forward failed", r.status, r.description);
@@ -497,9 +591,15 @@ async function setup(): Promise<Record<string, unknown>> {
   const r = await tg(USER_TOKEN, "setWebhook", {
     url, secret_token: WEBHOOK_SECRET, allowed_updates: ["message", "callback_query"],
   });
+  const cmds = await tg(USER_TOKEN, "setMyCommands", {
+    commands: [
+      ["start", "Dastur tanlash"], ["holat", "Obuna holati"], ["yordam", "Savol yuborish"],
+      ["toxtat", "Eslatmalarni oʻchirish"], ["yoqish", "Eslatmalarni yoqish"], ["maxfiylik", "Maxfiylik siyosati"],
+    ].map(([command, description]) => ({ command, description: toNew(description) })),
+  });
   const after = await tg(USER_TOKEN, "getWebhookInfo", {});
   return {
-    ok: r.ok, description: r.description ?? null, prev,
+    ok: r.ok && cmds.ok, description: r.description ?? cmds.description ?? null, prev,
     now: { url: after.result?.url ?? null, allowed_updates: after.result?.allowed_updates ?? null,
            last_error: after.result?.last_error_message ?? null },
   };
