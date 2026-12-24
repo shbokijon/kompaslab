@@ -28,7 +28,7 @@ const SITE = "https://kompaslab.uz/";
 const PRIVACY_URL = Deno.env.get("TG_PRIVACY_URL") ?? "https://kompaslab.uz/maxfiylik.html";
 const SUPPORT_LIMIT_PER_HOUR = 5;
 // Sinov bosqichi: false boʻlsa yangi /start va fayl qabul qilish faqat adminlarda ishlaydi. Hammaga: true.
-const LIVE_FOR_ALL = false;
+const LIVE_FOR_ALL = true;
 const WEBHOOK_URL = "https://usxpkmbjrdllnitlzdpq.supabase.co/functions/v1/tg-bot/webhook";
 
 const sb = createClient(
