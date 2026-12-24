@@ -316,6 +316,9 @@ body{font-family:'Outfit','IBM Plex Sans',sans-serif;background:var(--bg);color:
       <span class="sb-icon">👥</span><span class="sb-label">Foydalanuvchilar</span>
       <span class="sb-pill sp-gray" id="pRegs">—</span>
     </button>
+    <button class="sb-item" id="orNav" onclick="nav('orgs',this)">
+      <span class="sb-icon">🏫</span><span class="sb-label">Muassasalar</span>
+    </button>
     <button class="sb-item" onclick="nav('payments',this)">
       <span class="sb-icon">💳</span><span class="sb-label">Toʻlovlar</span>
       <span class="sb-pill sp-red" id="pPending">—</span>
@@ -584,6 +587,7 @@ body{font-family:'Outfit','IBM Plex Sans',sans-serif;background:var(--bg);color:
 
     <!-- XABARLAR (2026-11-29): js/admin-msg.js toʻldiradi -->
     <div class="sec" id="sec-announce"></div>
+    <div class="sec" id="sec-orgs"></div>
 
     <!-- ANALYTICS -->
     <div class="sec" id="sec-analytics">
@@ -1965,7 +1969,7 @@ function nav(name, el) {
   const titles = {
     overview: 'Umumiy holat', students: 'Foydalanuvchilar',
     lessons: 'Darslar', payments: "Toʻlovlar", waitlist: 'Kutish roʻyxati',
-    announce: "Xabarlar", analytics: 'Analitika', regs: 'Foydalanuvchilar', labs: 'Dasturlar va narxlar', system: 'Tizim', website: 'Vebsayt', look: 'Dizayn', videos: 'Videolar'
+    announce: "Xabarlar", analytics: 'Analitika', regs: 'Foydalanuvchilar', labs: 'Dasturlar va narxlar', system: 'Tizim', website: 'Vebsayt', look: 'Dizayn', videos: 'Videolar', orgs: 'Muassasalar'
   }
   document.getElementById('pgTitle').textContent = titles[name] || name
   const tbAdd = document.getElementById('tbAdd'); if (tbAdd) tbAdd.style.display = name === 'lessons' ? '' : 'none'
@@ -1987,6 +1991,7 @@ function nav(name, el) {
   if (name === 'look') LK.open()
   if (name === 'videos') VD.open()
   if (name === 'announce') MS.open()
+  if (name === 'orgs') OR.open()
   // Kurs statistikasi
   if (name === 'analytics') loadCourseStats()
   if (name === 'system') { loadSystemStats(); window.klxLoadAudit && window.klxLoadAudit() }
@@ -2648,5 +2653,6 @@ document.addEventListener('DOMContentLoaded', () => {
 <script src="js/admin-look.js"></script>
 <script src="js/admin-videos.js"></script>
 <script src="js/admin-msg.js"></script>
+<script src="js/admin-orgs.js"></script>
 </body>
 </html>

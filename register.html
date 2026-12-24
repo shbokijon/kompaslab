@@ -500,6 +500,8 @@ function kompasNextAfterAuth() {
   if (to && /-m0(?:-[1-9]\d*|-yakun)?(?:\.html)?(?:\?.*)?$/i.test(to)) return 'm0-access.html?next=' + encodeURIComponent(to.startsWith('/') ? to : '/' + to)
   // Toʻlov sahifasidan kelgan boʻlsa, oʻsha yerga qaytadi (xarid niyati yoʻqolmasin)
   if (to && /^\/?tolov(?:\.html)?\?lab=[a-z-]+(?:&plan=[a-z0-9]+)?(?:&track=[a-z])?$/i.test(to)) return to.replace(/^\//, '')
+  // Maktab havolasidan kelgan boʻlsa (2026-12-25): sinf tanlash sahifasiga qaytadi
+  if (to && /^\/?maktab(?:\.html)?\?k=[a-z0-9]{6,20}$/i.test(to)) return to.replace(/^\//, '')
   // 2026-11-12: M0 sahifasidan kelmagan boʻlsa ham kabinetga emas, toʻgʻridan-toʻgʻri M0 1-darsiga.
   // dastur tartibi: ?lab= → kelgan dastur sahifasi (referrer) → "Maqsad" tanlovi. Topilmasa kabinet.
   const lab = kompasStartLab()

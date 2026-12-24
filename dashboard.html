@@ -477,6 +477,7 @@ body{font-family:'Outfit','IBM Plex Sans',sans-serif;background:var(--bg);color:
 
       <!-- OʻNG USTUN -->
       <div class="right-col">
+        <div class="side-card" id="orgCard" hidden></div>
         <div class="side-card" id="subCard">
           <h3>💳 Obuna</h3>
           <div id="subBody"><div class="side-muted">Yuklanmoqda…</div></div>
@@ -586,6 +587,7 @@ async function init() {
     renderLocalStats()
     _enrollments = await getUserEnrollments(_user.id)
     initOnboarding()
+    renderOrg()
     await renderSubscriptions()
     if (!_enrollments.length) { renderNoCourse(); return }
     _activeCourse = _enrollments[0]
@@ -616,8 +618,25 @@ function renderCourseLinks() {
 }
 
 // ════════════════════════════════════════════════════════
-//  3. OBUNA (serverdan)
+//  3. MAKTAB (2026-12-25, fn_my_orgs) VA OBUNA (serverdan)
 // ════════════════════════════════════════════════════════
+async function renderOrg() {
+  try {
+    const { data, error } = await supabase.rpc('fn_my_orgs')
+    if (error || !data) return
+    const m = (data.member || []).filter(o => o.status !== 'removed' && new Date(o.expires_at) > new Date()), g = data.manager || []
+    let code = ''
+    try { code = localStorage.getItem('kompas_org_code') || '' } catch (e) {}
+    if (!/^[a-z0-9]{6,20}$/.test(code) || (data.member || []).length || g.length) code = ''
+    if (!m.length && !g.length && !code) return
+    const box = document.getElementById('orgCard')
+    box.innerHTML = '<h3>🏫 Maktab</h3>' + m.map(o => `<p class="side-muted"><b>${esc(o.name)}</b><br>${o.open ? 'Hamma modullar ' + esc(fmtDate(new Date(new Date(o.expires_at) - 1000))) + ' gacha ochiq.' : 'Masʼul tasdigʻi kutilmoqda.'}</p><a class="side-btn" href="maktab.html">${o.open ? 'Modullarni ochish' : 'Holatni koʻrish'}</a>`).join('') +
+      g.map(o => `<p class="side-muted"><b>${esc(o.name)}</b><br>Siz masʼulsiz.</p><a class="side-btn" href="maktab-panel.html?o=${esc(o.id)}">Masʼul paneli</a>`).join('') +
+      (code ? `<p class="side-muted">Maktabingizga qoʻshilish tugallanmagan.</p><a class="side-btn" href="maktab.html?k=${esc(code)}">Davom etish</a>` : '')
+    box.hidden = false
+    if (m.some(o => o.open) && !_enrollments.length) { document.getElementById('subCard').hidden = true; document.getElementById('sidebarPlan').textContent = 'Maktab orqali ochiq' }
+  } catch (e) {}
+}
 async function renderSubscriptions() {
   const body = document.getElementById('subBody')
   if (!_enrollments.length) {
