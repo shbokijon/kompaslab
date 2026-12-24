@@ -129,7 +129,7 @@ const T = {
   noSubs: "Faol obuna topilmadi. M0 har dasturda bepul: " + SITE,
   help:
     "Savolingizni bitta xabarda yozing, jamoaga yetkazaman. Odatda 1–2 ish kunida javob beramiz.\n" +
-    "Xato chiqqan boʻlsa, ekran rasmini ham yuborishingiz mumkin.\n" +
+    (LIVE_FOR_ALL ? "Xato chiqqan boʻlsa, ekran rasmini ham yuborishingiz mumkin.\n" : "") +
     "Toʻlov boʻyicha savolda toʻlov raqamini (masalan, T12) ham yozing.",
   received: "Xabaringiz yetkazildi. Javob shu yerga keladi.",
   badKind: "Buni jamoaga yetkaza olmayman. Matn, rasm, video, ovozli xabar yoki fayl yuboring.",

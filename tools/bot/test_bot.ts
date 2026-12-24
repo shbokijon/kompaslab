@@ -66,6 +66,8 @@ for (const live of [false, true]) {
     ok(to(NEW).length === 0, "nomaʼlum tugma eʼtiborsiz");
   }
 
+  await hook(msg(NEW, { text: "/yordam" }));
+  ok(to(NEW)[0]?.b.text.includes("ekran rasmini") === live, "/yordam rasm haqida faqat rasm qabul qilinganda aytadi");
   await hook(msg(NEW, { photo: [{}], caption: "Click xato berdi" }));
   const cp = calls.filter((c) => c.m === "copyMessage");
   ok(cp.length === (live ? 2 : 0), "rasm adminlarga: " + (live ? "2 ta" : "sinovda yoʻq"));
